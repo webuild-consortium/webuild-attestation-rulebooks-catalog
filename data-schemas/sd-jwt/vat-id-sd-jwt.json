@@ -319,33 +319,16 @@
                 ]
               },
               "description": {
-                "type": "array",
-                "description": "Localised descriptions of the economic activity.",
-                "items": {
-                  "type": "object",
-                  "properties": {
-                    "language": {
-                      "type": "string",
-                      "description": "Language code of the description.",
-                      "examples": [
-                        "en-GB"
-                      ]
-                    },
-                    "value": {
-                      "type": "string",
-                      "description": "Localised description of the economic activity.",
-                      "examples": [
-                        "Passenger air transport"
-                      ]
-                    }
-                  },
-                  "required": [
-                    "language",
-                    "value"
-                  ],
-                  "additionalProperties": false
+                "type": "object",
+                "minProperties": 1,
+                "patternProperties": {
+                  "^[a-z]{2,3}(-[A-Z]{2})?$": {
+                  "type": "string",
+                  "minLength": 1
                 }
-              }
+              },
+              "additionalProperties": false
+            }
             },
             "required": [
               "nomenclature",
