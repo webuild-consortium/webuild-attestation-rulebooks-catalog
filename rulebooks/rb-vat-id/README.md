@@ -248,6 +248,7 @@ Mandatory attributes are stated per object of the data model in section 3.1.
 | VAT_registered_unit.name | [VATRegistrationUnit](https://w3id.org/ebwv#VATRegistrationUnit).[schema:name](https://schema.org/name) | Name of the unit responsible for VAT | String | Siemens |
 | VAT_registered_unit.validity_period | [cred:validFrom](https://www.w3.org/2018/credentials/#validFrom)<br>[cred:validUntil](https://www.w3.org/2018/credentials/#validUntil) | Duration during which the data is valid | Date Range | 2026-01-01 to 2026-12-31 |
 | VAT_registered_unit.economic_operator | [EconomicOperator](https://w3id.org/ebwv#EconomicOperator) | Entity responsible for economic operations | Economic Operator object | .. |
+| VAT_registered_unit. registered_eu_cross_border_transactions | [VATRegistrationUnit](https://w3id.org/ebwv#VATRegistrationUnit).[references](https://w3id.org/ebwv#references) | Boolean to indicate that the VAT-identification number of the economic operator registered in the European Union for cross border transactions on goods or services | Boolean | TRUE |
 
 #### 3.2.3 Economic Operator
 
@@ -297,7 +298,6 @@ Optional attributes are stated per object of the data model in section 3.1.
 | VAT_registered_unit.organisation_type | [type](https://w3id.org/ebwv#type) | Type (e.g., Government, Local Authority, B.V, GmbH) | String | GmbH |
 | VAT_registered_unit.address | [VATRegistrationUnit](https://w3id.org/ebwv#VATRegistrationUnit).[address](https://w3id.org/ebwv#address) | The address where the company is located based on the information from the authentic source of the VAT-ID. This address may differ from the address in the business register. | Address Object | ... |
 | VAT_registered_unit.economic_activity | [VATRegistrationUnit](https://w3id.org/ebwv#VATRegistrationUnit).[activity](https://w3id.org/ebwv#activity) | Type of business this administrative unit is registered | Economic Activity Type Object | ... |
-| VAT_registered_unit. registered_eu_cross_border_transactions | [VATRegistrationUnit](https://w3id.org/ebwv#VATRegistrationUnit).[references](https://w3id.org/ebwv#references) | Boolean to indicate that the VAT-identification number of the economic operator registered in the European Union for cross border transactions on goods or services | Boolean | TRUE |
 
 #### 3.3.2 Economic Operator
 
