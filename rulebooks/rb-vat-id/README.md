@@ -196,9 +196,9 @@ This document defines the attestation "VAT-ID" which SHALL either be issued as Q
 ````
 vat_id_attestation
 ├─ VAT_registered_unit                            [1]
-│   ├─ vat_id                                     [1]       (VAT-ID of the administrative unit)
-│   ├─ name                                       [1]       (name of the administrative unit)
-│   ├─ organisation_type                          [0]       (type of organisation in free text)
+│   ├─ vat_id                                     [1]       (VAT-ID of the VAT registered unit)
+│   ├─ name                                       [1]       (name of the VAT registered unit)
+│   ├─ organisation_type                          [0]       (type of VAT registered in free text)
 │   ├─ validity_period                            [1..n]    (period(s) for which the vat-id is valid)
 │   │   ├─ start_date                             [1]       (start date of the validity period of the vat-id)
 │   │   └─ end_date                               [0]       (end date of the validity period of the vat-id)
