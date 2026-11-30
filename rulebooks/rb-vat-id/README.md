@@ -445,7 +445,7 @@ The VAT-ID attestation uses the SD-JWT VC format to allow for selective disclosu
 | VAT_registered_unit. economic_activity_type | economic_activity_type | Array | .. | MUST |
 | VAT_registered_unit. economic_activity_type. nomenclature | economic_activity_type. nomenclature | String one of(NACE, NACE-BEL, CZ‑NACE, DB07, WZ, KAD, CNAE, NAF, NKD, ATECO, TEAOR, SBI, ONACE, PKD, CAE, CAEN, SKD, OKEC, TOL, SNI, UK SIC, NOGA) | .. | MUST NOT |
 | VAT_registered_unit. economic_activity_type. id | economic_activity_type.id | String | .. | MUST |
-| VAT_registered_unit. economic_activity_type. description | economic_activity_type. description | object ("langue code iso 639-1": "description") | .. | MUST |
+| VAT_registered_unit. economic_activity_type. description | economic_activity_type. description | object ("language code BCP-47": "description") | .. | MUST |
 | issuer.authentic_source_country | issuer.authentic_source_country | String (ISO 3166-1 alpha-2) | .. | MUST NOT |
 | issuer.vat_id_authenticsource | issuer.vat_id_authenticsource | String | .. | MUST NOT |
 | issuer.country | issuer.country | String | .. | MUST NOT |
