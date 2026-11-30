@@ -115,16 +115,11 @@
           "nomenclature": "NACE",
           "nomenclature_version": "Rev 2.1",
           "id": "51.10",
-          "description": [
-            {
-              "language": "en-GB",
-              "value": "Passenger air transport"
-            },
-            {
-              "language": "nl-NL",
-              "value": "Luchtvervoer van passagiers"
-            }
-          ]
+          "description":{
+            "en-GB": "Passenger air transport",
+            "nl-NL": "Luchtvervoer van passagiers"
+          }
+          
         }
       ],
       "claim_name": "economic_activity",
