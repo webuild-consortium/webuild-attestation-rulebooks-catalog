@@ -233,17 +233,17 @@ This attestation type is classified as:
 
 | **Data Identifier** | **Semantic Reference** | **Definition** | **Optionality** | **Encoding format** |
 | --- | --- | --- | --- | --- |
-| name | [givenName](https://w3id.org/ebwv#givenName)<br>[givenName – Schema.org Property](https://schema.org/givenName) | Given name of the employee. | M | tstr |
-| surname | [familyName](https://w3id.org/ebwv#familyName)<br>[familyName – Schema.org Property](https://schema.org/familyName) | Family name of the employee. | M | tstr |
+| name | [givenName](https://w3id.org/ebwv#givenName) | Given name of the employee. | M | tstr |
+| surname | [familyName](https://w3id.org/ebwv#familyName) | Family name of the employee. | M | tstr |
 | employee_id | [identifier](https://w3id.org/ebwv#identifier) | An alphanumeric identifier of the employee assigned by the employing organization. | M | tstr |
 
 #### 3.2.2 Company Info Attributes
 
 | **Data Identifier** | **Semantic Reference** | **Definition** | **Optionality** | **Encoding format** |
 | --- | --- | --- | --- | --- |
-| company_info | [employer](https://w3id.org/ebwv#employer) <br>add Domain:EmployeeAttestation? | Object encapsulating the identity of the employing organization. | M | Object |
-| company_info.euid | [legalIdentifier](https://w3id.org/ebwv#legalIdentifier) | European Unique Identifier (EUID) of the employing legal entity. | M | tstr |
-| company_info.name | [legalName](https://w3id.org/ebwv#legalName) | Registered name of the employing legal entity. | M | tstr |
+| company_info | [cred:issuer](https://w3.org/2018/credentials#issuer) | Object encapsulating the identity of the employing organization. | M | Object |
+| company_info.euid | [cred:issuer](https://w3.org/2018/credentials#issuer).[legalIdentifier](https://w3id.org/ebwv#legalIdentifier) | European Unique Identifier (EUID) of the employing legal entity. | M | tstr |
+| company_info.name | [cred:issuer](https://w3.org/2018/credentials#issuer).[legalName](https://w3id.org/ebwv#legalName) | Registered name of the employing legal entity. | M | tstr |
 
 #### 3.2.3 Employment Attributes (when `employment` object is present)
 
@@ -252,16 +252,16 @@ within it:
 
 | **Data Identifier** | **Semantic Reference** | **Definition** | **Optionality** | **Encoding format** |
 | --- | --- | --- | --- | --- |
-| employment.start_date | -- | The date on which the employment relationship started (ISO 8601 format). | M (if `employment` is present) | tstr (ISO 8601) |
-| employment.type | -- | The type of employment (e.g., full-time, part-time, temporary, permanent). | M (if `employment` is present) | tstr |
-| employment.country | -- | The country in which the employee performs their work (ISO 3166-1 alpha-2). | M (if `employment` is present) | tstr |
+| employment.start_date | [Employment](https://w3id.org/ebwv#Employment).[startDate](https://w3id.org/ebwv#startDate) | The date on which the employment relationship started (ISO 8601 format). | M (if `employment` is present) | tstr (ISO 8601) |
+| employment.type | [Employment](https://w3id.org/ebwv#Employment).[employmentType](https://w3id.org/ebwv#employmentType) | The type of employment (e.g., full-time, part-time, temporary, permanent). | M (if `employment` is present) | tstr |
+| employment.country | [Employment](https://w3id.org/ebwv#Employment).[employmentCountry](https://w3id.org/ebwv#employmentCountry) | The country in which the employee performs their work (ISO 3166-1 alpha-2). | M (if `employment` is present) | tstr |
 
 ### 3.3 Optional attributes
 
 | **Data Identifier** | **Semantic Reference** | **Definition** | **Optionality** | **Encoding format** |
 | --- | --- | --- | --- | --- |
-| birth_date | [employee](https://w3id.org/ebwv#employee).[dateOfBirth](https://w3id.org/ebwv#dateOfBirth) | Date of birth of the employee (ISO 8601 format, YYYY-MM-DD) | O | tstr (ISO 8601) |
-| employment | -- | Object providing details about the employee's employment. | O | Object |
+| birth_date | [hasEmployee](https://w3id.org/ebwv#hasemployee).[dateOfBirth](https://w3id.org/ebwv#dateOfBirth) | Date of birth of the employee (ISO 8601 format, YYYY-MM-DD) | O | tstr (ISO 8601) |
+| employment | [Employment](https://w3id.org/ebwv#Employment) | Object providing details about the employee's employment. | O | Object |
 
 ### 3.4 Conditional attributes
 
@@ -275,10 +275,10 @@ Metadata describes the attestation rather than its subject.
 
 ### 4.1 Mandatory metadata
 
-| **Data Identifier** | **Definition** | **Data type** |
-| --- | --- | --- |
-| attestation_legal_category | Indicates the legal category of the AuthorisedSignatories Attestation ("EAA") | String |
-| cnf | cryptographic Key Binding | String |
+| **Data Identifier** |  **Semantic Reference** | **Definition** | **Data type** |
+| --- | --- | --- | --- |
+| attestation_legal_category | [attestationLegalCategory](https://w3id.org/ebwv#attestationLegalCategory) | Indicates the legal category of the AuthorisedSignatories Attestation ("EAA") | String |
+| cnf |  |  cryptographic Key Binding | String |
 
 *Note*: Only the additional mandatory attributes are listed; the mandatory attributes defined by the protocol are not specified.
 
