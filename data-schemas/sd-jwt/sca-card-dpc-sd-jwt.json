@@ -8,7 +8,12 @@
   "additionalProperties": true,
   "required": ["vct", "iss", "cnf", "iat", "exp", "attestation_legal_category", "credential_id", "network"],
   "properties": {
-    "vct": { "type": "string", "format": "uri" },
+    "vct": {
+      "type": "string",
+      "format": "uri",
+      "description": "Issuer-specific VCT URL whose type metadata extends the WE BUILD base VCT for SCA-Card (DPC).",
+      "examples": ["https://webuildconsortium.eu/sca/sca-card-dpc/1.0"]
+    },
     "iss": { "type": "string", "format": "uri" },
     "cnf": {
       "type": "object",
