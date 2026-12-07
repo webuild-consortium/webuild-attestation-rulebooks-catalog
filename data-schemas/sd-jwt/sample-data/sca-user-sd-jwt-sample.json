@@ -1,0 +1,22 @@
+{
+  "vct": "https://issuer.bank.cz/credentials/sca/user/1.0",
+  "extends": "https://webuildconsortium.eu/sca/sca-user/1.0",
+  "iss": "https://issuer.bank.cz",
+  "iat": 1748736000,
+  "exp": 1751328000,
+  "sub": "urn:uuid:123e4567-e89b-12d3-a456-426614174000",
+  "cnf": {
+    "jwk": {
+      "kty": "EC",
+      "crv": "P-256",
+      "x": "TCAER19Zvu3OHF4j4W4vfSVoHIP1ILilDls7vCeGemc",
+      "y": "ZxjiWWbZMQGHVWKVQ4hbSIirsVfuecCE6t4jT9F2HZQ"
+    }
+  },
+  "attestation_legal_category": "non-qualified-EAA",
+  "status_list": {
+    "idx": 12,
+    "uri": "https://issuer.bank.cz/statuslists/1"
+  },
+  "masked_psu_id": "DE89****3000"
+}

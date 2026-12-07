@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://webuildconsortium.eu/sca/sca-user/1.0/schema",
+  "title": "WE BUILD SCA-User SD-JWT VC payload",
+  "description": "Resolved SD-JWT VC claim set for the WE BUILD SCA-User attestation, used for authentication and transaction authorisation in the 2-party banking model. SCA-User has no selectively disclosable claims. The payload is open (additionalProperties true) because issued credentials also carry vct#integrity, extends and extends#integrity.",
+  "version": "1.2",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "vct",
+    "iss",
+    "iat",
+    "exp",
+    "sub",
+    "cnf",
+    "attestation_legal_category"
+  ],
+  "properties": {
+    "vct": {
+      "type": "string",
+      "format": "uri",
+      "description": "Issuer-specific VCT URL whose type metadata extends the WE BUILD base VCT for SCA-User.",
+      "examples": [
+        "https://webuildconsortium.eu/sca/sca-user/1.0"
+      ]
+    },
+    "iss": {
+      "type": "string",
+      "format": "uri"
+    },
+    "iat": {
+      "type": "integer"
+    },
+    "exp": {
+      "type": "integer"
+    },
+    "nbf": {
+      "type": "integer"
+    },
+    "sub": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Random unique value identifying the attestation subject in the authentic source (UUID or prefixed UUID recommended)."
+    },
+    "cnf": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "jwk"
+      ],
+      "properties": {
+        "jwk": {
+          "type": "object",
+          "additionalProperties": true,
+          "required": [
+            "kty"
+          ],
+          "properties": {
+            "kty": {
+              "type": "string"
+            },
+            "kid": {
+              "type": "string"
+            },
+            "use": {
+              "type": "string"
+            },
+            "alg": {
+              "type": "string"
+            },
+            "crv": {
+              "type": "string"
+            },
+            "x": {
+              "type": "string"
+            },
+            "y": {
+              "type": "string"
+            },
+            "n": {
+              "type": "string"
+            },
+            "e": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "status_list": {
+      "type": "object",
+      "description": "Status list reference (draft-ietf-oauth-status-list).",
+      "required": [
+        "idx",
+        "uri"
+      ],
+      "properties": {
+        "idx": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "uri": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    },
+    "attestation_legal_category": {
+      "type": "string",
+      "const": "non-qualified-EAA"
+    },
+    "masked_psu_id": {
+      "type": "string",
+      "description": "Masked identifier of the PSU (Payment Service User) of the credential in the bank."
+    }
+  }
+}
