@@ -438,7 +438,7 @@ Example:
 ```
 
 #### 5.1.2 Example Payload
-Sample payloads provided under `../../data-schemas/sd-jwt-vc/sample-data/ds004-eucc-sd-jwt-sample.json`
+Sample payloads provided under `../../data-schemas/sd-jwt/sample-data/ds004-eucc-sd-jwt-sample.json`
 
 ### 5.2 ISO/IEC 18013-5-compliant encoding
 

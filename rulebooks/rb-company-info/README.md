@@ -602,7 +602,7 @@ The following example shows the payload of the attestation in SD-JWT VC format b
   }
 }
 ```
-Sample payloads are provided under ../data-schemas/sd-jwt/sample-data/company-info-sd-jwt-sample.json
+Sample payloads are provided under ../../data-schemas/sd-jwt/sample-data/company-info-sd-jwt-sample.json
 
 ### 5.2 ISO/IEC 18013-5-compliant encoding
 
