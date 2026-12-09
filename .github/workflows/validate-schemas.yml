@@ -191,9 +191,28 @@ jobs:
                       # Heuristic: only consider files that look like schema definitions, not samples
                       if not (fn.endswith('-sd-jwt.json') or fn.endswith('-mdoc.json') or fn.endswith('.schema.json')):
                           continue
-                      prefix = os.path.basename(fn)[:5]
-                      mapping[prefix] = os.path.join(dirpath, fn)
+                      mapping[schema_stem(fn)] = os.path.join(dirpath, fn)
               return mapping
+
+          def schema_stem(fn):
+              # "pid-sd-jwt.json" -> "pid-sd-jwt"; "x-display-meta.schema.json" -> "x-display-meta"
+              stem = fn[:-len('.json')]
+              return stem[:-len('.schema')] if stem.endswith('.schema') else stem
+
+          def common_prefix_len(a, b):
+              n = 0
+              while n < min(len(a), len(b)) and a[n] == b[n]:
+                  n += 1
+              return n
+
+          def match_schema(sample_fn, mapping):
+              # The schema whose name shares the longest prefix with the
+              # sample's ("pid-sd-jwt-sample.json" -> "pid-sd-jwt"). A tie,
+              # or fewer than 3 shared characters, is no match.
+              scored = sorted(((common_prefix_len(sample_fn, stem), stem) for stem in mapping), reverse=True)
+              if not scored or scored[0][0] < 3 or (len(scored) > 1 and scored[1][0] == scored[0][0]):
+                  return None, None
+              return scored[0][1], mapping[scored[0][1]]
 
           schema_root = 'data-schemas/${{ matrix.folder }}'
           sample_root = os.path.join(schema_root, 'sample-data')
@@ -213,11 +232,11 @@ jobs:
                           continue
                       found_any_samples = True
                       sample_path = os.path.join(dirpath, fn)
-                      prefix = os.path.basename(fn)[:5]
-                      sample_prefixes.add(prefix)
-                      schema_path = schema_map.get(prefix)
+                      prefix, schema_path = match_schema(os.path.basename(fn), schema_map)
+                      if prefix:
+                          sample_prefixes.add(prefix)
                       if not schema_path:
-                          print(f" {sample_path}: No matching schema found in '{schema_root}' using prefix '{prefix}'.")
+                          print(f" {sample_path}: No single schema in '{schema_root}' matches this sample's name.")
                           failed = True
                           continue
 
