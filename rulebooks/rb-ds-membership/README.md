@@ -183,32 +183,32 @@ and point e through the validity metadata of each format (chapter 5).
 Every applicable requirement mapped to the section that satisfies it. Mark a
 requirement not applicable only with a stated reason. No blank rows at submission.
 
-| Requirement | Legacy ID | Applies | Satisfied in section | Note |
-| --- | --- | --- | --- | --- |
-| EW-DM-12-001 | ARB_01a | yes | 5.3 | W3C VCDM is the primary format; permitted because this is a non-qualified EAA |
-| EW-DM-12-002 | ARB_01b | yes | 5.1 | SD-JWT VC following the HAIP profile, as an additional flow |
-| EW-DM-12-003 | ARB_02 | no |  | Proximity presentation is not in scope; no mdoc encoding, see section 5.2 |
-| EW-DM-12-005 | ARB_04 | yes | 5.3 | W3C VCDM v2.0 with the European Business Wallet Vocabulary context |
-| EW-DM-12-006 | ARB_05 | yes | 5.1, 5.3 | Unique vct and credential type for this attestation type |
-| EW-DM-12-007 | ARB_06 | yes | 3 | Attributes defined independently of encoding |
-| EW-DM-12-008 | ARB_06a | no |  | No mdoc encoding is defined |
-| EW-DM-12-009 | ARB_06b | yes | 5.1 | SD-JWT VC claim naming |
-| EW-DM-12-010 | ARB_07 | yes | 3 | Attributes taken from the European Business Wallet Vocabulary |
-| EW-DM-12-012 | ARB_09 | yes | 3, 4 | Mandatory, optional and conditional stated per attribute |
-| EW-DM-12-013 | ARB_10 | no |  | No domestic namespace is defined |
-| EW-DM-12-014 | ARB_11 | no |  | Annex V and VII point a apply to QEAA and PuB-EAA |
-| EW-DM-12-015 | ARB_12 | yes | 4.1 | EAA indication through `attestationLegalCategory` |
-| EW-DM-12-016 / EW-DM-12-017 / EW-DM-12-018 | ARB_13 / ARB_14 / ARB_15 | yes | 2.2, 5 | Point b through the issuer metadata of each format |
-| EW-DM-12-019 / EW-DM-12-020 | ARB_16 / ARB_17 | yes | 2.2, 3.2 | Point c, recommendation for non-qualified EAA, through the member attributes |
-| EW-DM-12-021 / EW-DM-12-022 | ARB_18 / ARB_19 | yes | 2.2, 5 | Point e through the validity metadata of each format |
-| EW-DM-12-023 / EW-DM-12-024 | ARB_20 / ARB_21 | yes | 10 | Trust anchor resolved from the issuer DID |
-| EW-DM-12-029 | ARB_25 | yes | 4.1 | Legal category attribute; see the note in section 4.1 |
-| EW-DM-12-030 | ARB_26 | yes | 10 | Trust anchor published through the issuer DID document |
-| EW-DM-12-031 | ARB_27 | no |  | The holder is a legal person identified through the EUBWOID; no PID verification, see section 7.1 |
-| EW-DM-12-032 | ARB_28 | no |  | `cryptographically_bound_to` is not used, see section 7.1 |
-| EW-DM-12-034 | ARB_30 | yes | 3.2, 3.3, 4.1, 4.2 | Selective disclosure stated per attribute; per claim for SD-JWT VC, ZKP-based for W3C VCDM |
-| EW-DM-12-035 | ARB_31 | no |  | No Claim Selective Disclosure Metadata document is used |
-| EW-DM-12-038 | ARB_34 | yes | 7.1 | Binding to the holder organisation's EU Business Wallet |
+| Requirement | Legacy ID | Applies | Satisfied in section | Note                                                                                             |
+| --- | --- |---------|----------------------|--------------------------------------------------------------------------------------------------|
+| EW-DM-12-001 | ARB_01a | yes     | 5.3                  | W3C VCDM is the primary format; permitted because this is a non-qualified EAA                    |
+| EW-DM-12-002 | ARB_01b | yes     | 5.1                  | SD-JWT VC following the HAIP profile, as an additional flow                                      |
+| EW-DM-12-003 | ARB_02 | no      |                      | Proximity presentation is not in scope; no mdoc encoding, see section 5.2                        |
+| EW-DM-12-005 | ARB_04 | yes     | 5.3                  | W3C VCDM v2.0 with the European Business Wallet Vocabulary context                               |
+| EW-DM-12-006 | ARB_05 | yes     | 5.1, 5.3             | Unique vct and credential type for this attestation type                                         |
+| EW-DM-12-007 | ARB_06 | yes     | 3                    | Attributes defined independently of encoding                                                     |
+| EW-DM-12-008 | ARB_06a | no      |                      | No mdoc encoding is defined                                                                      |
+| EW-DM-12-009 | ARB_06b | yes     | 5.1                  | SD-JWT VC claim naming                                                                           |
+| EW-DM-12-010 | ARB_07 | yes     | 3                    | Attributes taken from the European Business Wallet Vocabulary                                    |
+| EW-DM-12-012 | ARB_09 | yes     | 3, 4                 | Mandatory, optional and conditional stated per attribute                                         |
+| EW-DM-12-013 | ARB_10 | no      |                      | No domestic namespace is defined                                                                 |
+| EW-DM-12-014 | ARB_11 | no      |                      | Annex V and VII point a apply to QEAA and PuB-EAA                                                |
+| EW-DM-12-015 | ARB_12 | yes     | 4.1                  | EAA indication through `attestationLegalCategory`                                                |
+| EW-DM-12-016 / EW-DM-12-017 / EW-DM-12-018 | ARB_13 / ARB_14 / ARB_15 | yes     | 2.2, 5               | Point b through the issuer metadata of each format                                               |
+| EW-DM-12-019 / EW-DM-12-020 | ARB_16 / ARB_17 | yes     | 2.2, 3.2             | Point c, recommendation for non-qualified EAA, through the member attributes                     |
+| EW-DM-12-021 / EW-DM-12-022 | ARB_18 / ARB_19 | yes     | 2.2, 5               | Point e through the validity metadata of each format                                             |
+| EW-DM-12-023 / EW-DM-12-024 | ARB_20 / ARB_21 | yes     | 10                   | Trust anchor resolved from the issuer DID                                                        |
+| EW-DM-12-029 | ARB_25 | yes     | 4.1                  | Legal category attribute; see the note in section 4.1                                            |
+| EW-DM-12-030 | ARB_26 | yes     | 10                   | Trust anchor published through the issuer DID document                                           |
+| EW-DM-12-031 | ARB_27 | n.a.    |                      |                                                                                                  |
+| EW-DM-12-032 | ARB_28 | n.a.    |                      | attestation is bound to the decentralised identifier of the dataspace participant, see section 7.1 |
+| EW-DM-12-034 | ARB_30 | n.a.    |                      | membership credential is of type W3C VCDM2.0
+| EW-DM-12-035 | ARB_31 | n.a.    |                      | membership credential is of type W3C VCDM2.0                                          |
+| EW-DM-12-038 | ARB_34 | n.a.    | 7.1                  | attestation is bound to the decentralised identifier of the dataspace participant, see section 7.1                           |
 
 ## 3 Attestation attributes
 
@@ -1085,23 +1085,9 @@ Rulebook does not profile these protocols beyond what is stated in the table.
 
 ### 7.1 Holder Key Binding at Issuance (Wallet Binding)
 
-This is a fundamental security requirement that prevents credential theft and ensures an attestation is bound to a specific wallet.
-*   **What it is:** Where the attestation is device-bound (see table below), the Holder's wallet **MUST** perform a "proof-of-possession" challenge to prove it controls a specific private key. The Attestation Provider then embeds the corresponding public key into the attestation payload before signing it.
-*   **Why it matters:** This process creates a permanent, cryptographic link between the attestation and the Holder's wallet. During presentation (as described in Chapter 9), a Relying Party can then challenge the presenting wallet to prove it still controls that same private key. This verification step makes stolen or copied attestation files useless to a thief, as they will not have the required private key.
-
-| Field | Value | Source |
-| --- | --- | --- |
-| Device-bound | MAY | EW-DM-12-038 |
-| Cryptographically bound to | none | EW-DM-12-032 |
-| Relying Party must also verify a PID | no | EW-DM-12-031 |
-| Binding subject | legal person |  |
-
-The attestation is bound to an organisation (legal person) holding an EU Business Wallet, not to
-a natural person's device. The holder is identified through the EUBWOID and its EUID, not through a
-PID, so a Relying Party does not request and verify a PID (EW-DM-12-031), and the MVP requires no
-cryptographic binding: `cryptographically_bound_to` (EW-DM-12-032) is not included. If a future
-scenario requires binding to the EUBWOID, `cryptographically_bound_to` is to be added as optional
-metadata in section 4.2, with the corresponding attestation type or `vct` value.
+This is a fundamental security requirement that prevents credential theft.
+The attestation is bound to the decentralised identifier of the dataspace participant, not to
+a natural person's device. For this purpose the issuer is embedding the decentralised identifier as credentialSubject.id into the VC.
 
 ### 7.2 Issuance Policy
 
