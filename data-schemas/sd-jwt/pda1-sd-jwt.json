@@ -461,6 +461,75 @@
             "type": "string",
             "const": "eu.we-build.pda1.1"
         },
+        "iss": {
+            "description": "Issuer identifier: the competent institution issuing the attestation (RFC 7519). Not selectively disclosable.",
+            "type": "string",
+            "format": "uri"
+        },
+        "iat": {
+            "description": "Issuance time, seconds since the epoch (RFC 7519). Not selectively disclosable.",
+            "type": "integer",
+            "minimum": 0
+        },
+        "exp": {
+            "description": "Expiry time, seconds since the epoch; MUST be later than iat (RFC 7519). Not selectively disclosable.",
+            "type": "integer",
+            "minimum": 0
+        },
+        "jti": {
+            "description": "Unique identifier of this attestation instance (RFC 7519). Not selectively disclosable.",
+            "type": "string"
+        },
+        "cnf": {
+            "description": "Holder key-binding confirmation claim (RFC 7800). Not selectively disclosable.",
+            "type": "object"
+        },
+        "attestation_legal_category": {
+            "description": "eIDAS 2.0 legal category of the attestation (see rulebook §2.11). Not selectively disclosable.",
+            "type": "string",
+            "enum": [
+                "QEAA",
+                "PuB-EAA",
+                "EAA"
+            ]
+        },
+        "binding": {
+            "description": "Holder binding type, e.g. PID binding, Wallet Instance binding or no binding. Not selectively disclosable.",
+            "type": "string"
+        },
+        "status": {
+            "description": "Revocation status via the Token Status List (rulebook §5.1.2). Not selectively disclosable.",
+            "type": "object",
+            "properties": {
+                "status_list": {
+                    "type": "object",
+                    "properties": {
+                        "idx": {
+                            "description": "Position of this attestation in the status list.",
+                            "type": "integer",
+                            "minimum": 0
+                        },
+                        "uri": {
+                            "description": "URI of the Status List Token.",
+                            "type": "string",
+                            "format": "uri"
+                        }
+                    },
+                    "required": [
+                        "idx",
+                        "uri"
+                    ]
+                }
+            },
+            "required": [
+                "status_list"
+            ]
+        },
+        "trust_anchor_url": {
+            "description": "Optional URL from which the trust anchor for verifying this attestation can be retrieved.",
+            "type": "string",
+            "format": "uri"
+        },
         "subject": {
             "title": "1. Subject",
             "description": "Personal details of the PD A1 certificate holder.",
