@@ -1,0 +1,46 @@
+{
+  "_comment": "Known findings of .github/scripts/check_catalogue.py, by check and subject, each with the issue or PR that resolves it. Remove an entry in the change that fixes it; the check fails on entries that no longer occur.",
+  "link": {
+    "employee:../data-schemas/sd-jwt/sample-data/employee-sd-jwt-sample.json": "sample not written yet, #355 item 10",
+    "lei:../../data-schemas/sd-jwt-vc/sample-data/rb-lei-sd-jwt-sample.json": "sample not written yet, #355 item 8",
+    "pwn:../data-schemas/sd-jwt/sample-data/pwn-sd-jwt-sample.json": "sample not written yet, #355 item 10"
+  },
+  "schema": {
+    "a1": "named pda1-sd-jwt.json, #358",
+    "authorized-service-provider": "named service-provider-authorization-sd-jwt.json, #358",
+    "esg": "named esg-certificate-sd-jwt.json, #358",
+    "microcredential": "named microcredentials-sd-jwt.json, #358",
+    "boarding-pass": "no data schema yet, #355 item 9",
+    "employee": "no data schema yet, #355 item 9",
+    "etrc": "no data schema yet, #355 item 9",
+    "lei": "no data schema yet, #355 item 9",
+    "loyalty-card": "no data schema yet, #355 item 9",
+    "pwn": "no data schema yet, #355 item 9",
+    "residence": "no data schema yet, #355 item 9",
+    "sca-iban": "no data schema yet, #355 item 9",
+    "sca-user": "no data schema yet, #355 item 9",
+    "social-security-contribution": "no data schema yet, #355 item 9",
+    "student": "no data schema yet, #355 item 9",
+    "taxid": "no data schema yet, #355 item 9",
+    "verified-skill": "no data schema yet, #355 item 9"
+  },
+  "rulebook": {
+    "esg-certificate": "rulebook is rb-esg, #358",
+    "microcredentials": "rulebook is rb-microcredential, #358",
+    "pda1": "rulebook is rb-a1, #358",
+    "service-provider-authorization": "rulebook is rb-authorized-service-provider, #358"
+  },
+  "rulebook-vct": {
+    "etrc": "no vct defined, #355 item 7",
+    "poa-pox": "vct undecided, #355 item 6",
+    "social-security-contribution": "no vct defined, #355 item 7"
+  },
+  "vct": {
+    "poa-pox": "vct undecided, #355 item 6",
+    "sca-card-dpc": "by design: the vct is issuer-specific and extends the WE BUILD base type"
+  },
+  "vct-match": {
+    "eucc": "rulebook and sample say uri:eu.eudi.eucc.1, the schema urn:eudi:eucc:1, #355 item 11",
+    "vat-id": "rulebook says .1, schema .3, #356"
+  }
+}

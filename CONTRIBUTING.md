@@ -57,6 +57,27 @@ Schemas live under [`data-schemas/`](data-schemas), organised by format, current
   `type` and `version` present.
 - Reference the schema from chapter 3 of the rulebook it belongs to, so a reader can
   find it from the document.
+- Fix `vct` with `const` in an SD-JWT VC schema, to the same value the rulebook states
+  in chapter 5.
+- For a new attestation type, use a `vct` of the form
+  `https://webuildconsortium.eu/credentials/<slug>/<major>.<minor>`, as the
+  microcredential and SCA types do. A URI under a domain the consortium controls
+  cannot collide with another issuer's type, and an `https` vct lets a wallet fetch
+  the type metadata from it. Existing types keep their `vct`; changing one breaks the
+  issuers and verifiers that use it.
+
+## Consistency check
+
+`python3 .github/scripts/check_catalogue.py` checks that:
+
+- every rulebook folder holds a `README.md`;
+- every rulebook has a schema of the same name, and every schema a rulebook;
+- the rulebook and the schema state the same `vct`;
+- every relative link from a rulebook into `data-schemas/` resolves.
+
+It runs on every pull request. Findings that wait on a decision are listed, each with
+its issue, in `.github/catalogue-exceptions.json`. Remove an entry in the change that
+fixes it: the check fails on an entry that no longer occurs.
 
 ## What runs on your pull request
 

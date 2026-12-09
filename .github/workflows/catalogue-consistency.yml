@@ -1,0 +1,30 @@
+name: Catalogue consistency
+
+on:
+  pull_request:
+    paths:
+      - 'rulebooks/**'
+      - 'data-schemas/**'
+      - '.github/scripts/check_catalogue.py'
+      - '.github/catalogue-exceptions.json'
+      - '.github/workflows/catalogue-consistency.yml'
+  push:
+    branches: [ main ]
+    paths:
+      - 'rulebooks/**'
+      - 'data-schemas/**'
+      - '.github/scripts/check_catalogue.py'
+      - '.github/catalogue-exceptions.json'
+      - '.github/workflows/catalogue-consistency.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Rulebooks, schemas and links agree
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the catalogue
+        run: python3 .github/scripts/check_catalogue.py
