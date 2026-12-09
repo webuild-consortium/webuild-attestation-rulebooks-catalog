@@ -336,8 +336,8 @@ the claim selectively disclosable (ARB_30). A Type Metadata Document SHOULD be d
 Chapter 6 of [SD-JWT VC] (ARB_31).
 
 A JSON Schema for this encoding is published in the catalog at
-`data-schemas/sd-jwt/service-provider-authorization-sd-jwt.json`, with sample data at
-`data-schemas/sd-jwt/sample-data/service-provider-authorization-sd-jwt-sample.json`.
+`data-schemas/sd-jwt/authorized-service-provider-sd-jwt.json`, with sample data at
+`data-schemas/sd-jwt/sample-data/authorized-service-provider-sd-jwt-sample.json`.
 
 **Registered / standard claims:**
 
