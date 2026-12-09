@@ -456,6 +456,11 @@
     },
     "type": "object",
     "properties": {
+        "vct": {
+            "description": "Verifiable Credential Type of the PD A1 attestation.",
+            "type": "string",
+            "const": "eu.we-build.pda1.1"
+        },
         "subject": {
             "title": "1. Subject",
             "description": "Personal details of the PD A1 certificate holder.",
@@ -780,6 +785,7 @@
         }
     },
     "required": [
+        "vct",
         "subject",
         "memberstateAppliedLegislation",
         "employmentSituations",
