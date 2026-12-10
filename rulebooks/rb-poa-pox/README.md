@@ -148,7 +148,7 @@ Category: non-qualified EAA, QEAA or PuB-EAA, see section 3.1
 
 This rulebook provides a common conceptual and operational foundation for the use of Power of Attorney and Power of Representation within the WeBUILD ecosystem. It explains how legal authority can be expressed, issued, presented, and verified in a digital context, enabling trusted business and public-sector processes across organizational and national boundaries.
 
-Power of Attorney refers to a legally granted authority by which an economic operator authorizes another to act on its behalf within a defined scope. Power of Representation dcertifies a specific position or role held by the representative within an organization to operate with unliminted capacity in a given transaction or process, based on law, internal governance, mandate, or delegated authority. In digital wallet-based ecosystems such as EUBW and EUDI, these concepts need to be represented in a machine-readable, verifiable, and selective-disclosure-friendly form so that relying parties can validate both the existence and the limits of the authority.
+Power of Attorney refers to a legally granted authority by which an economic operator authorizes another to act on its behalf within a defined scope. Power of Representation certifies a specific position or role held by the representative within an organization to operate with unliminted capacity in a given transaction or process, based on law, internal governance, mandate, or delegated authority. In digital wallet-based ecosystems such as EUBW and EUDI, these concepts need to be represented in a machine-readable, verifiable, and selective-disclosure-friendly form so that relying parties can validate both the existence and the limits of the authority.
 
 The rulebook aims to align legal meaning, technical implementation, and operational trust requirements. It supports interoperable issuance and presentation flows, consistent terminology, and reliable validation of representation claims in cross-border use cases such as business-to-government interactions, tax-related procedures, and other regulated transactions. By establishing shared rules and reference patterns, the rulebook helps create a scalable foundation for trustworthy digital representation in the European business wallet environment.
 
@@ -201,10 +201,17 @@ This attestation expresses that the holder (the attorney-in-fact in the case of 
 #### Which issuers, holders, and relying parties are expected to use it
 
 Role	Expected Actors
-- Issuers. In EUDI and EUBW context: Qualified Trust Service Providers (QTSPs) issuing digitally signed attestations with QES/QEAA. Economic operators wanting to attest authorizations to act on its behalf (self-issued). The attestation SHALL be issued by actors within the trust framework who are authorised to do so, whether they are a Trust Service Provider that has an agreement with the authentic source responsible for the data, a public sector body responsible for an authentic source, or an organisation acting on its behalf.
-- Holders.	The appointed attorney-in-fact (natural or legal person), who may be a family member, legal advisor, company representative, or professional agent (PoA) or a person having a position within the company that entitles unlimited representation capacities (PoR). The holder stores the attestation in their EUBW wallet.
-- Relying. Parties	Government agencies (e.g., courts, tax authorities, DPMA), financial institutions, notaries, businesses, or any third party requiring proof of representation authority before accepting actions taken by the holder.
-- Authentic Sources. Repository or system, held under the responsibility of a public sector body or private entity, that contains and provides attributes about a natural or legal person or object and that is considered to be a primary source of that information or recognised as authentic in accordance with Union or national law, including administrative practice;
+- Issuers. In EUDI and EUBW context:
+  - Qualified Trust Service Providers (QTSPs) issuing digitally signed attestations with QES/QEAA.
+  - Economic operators wanting to attest authorizations to act on its behalf (self-issued).
+  - Non-Qualified Trust Service Providers.
+  - The attestation SHALL be issued by actors within the trust framework who are authorised to do so, whether they are a Trust Service Provider that has an agreement with the authentic source responsible for the data, a public sector body responsible for an authentic source, or an organisation acting on its behalf.
+- Holders.	The appointed attorney-in-fact (natural or legal person), who may be a family member, legal advisor, company representative, or professional agent (PoA) or a person having a position within the company that entitles unlimited representation capacities (PoR). The holder stores the attestation in their EUBW or EUDI wallet.
+- Relying parties.	Government agencies (e.g., courts, tax authorities, DPMA), financial institutions, notaries, businesses, or any third party requiring proof of representation authority before accepting actions taken by the holder.
+- Authentic Sources. Repository or system, that contains and provides attributes about a natural or legal person or object and that is considered to be a primary source of that information or recognised as authentic in accordance with Union or national law, including administrative practice. The authentic source can be:
+  -    held under the responsibility of a public sector body
+  -    a third party private entity or
+  -    the economic operator itself.
 
 
 #### Which use case or user journey the attestation supports
