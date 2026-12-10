@@ -186,6 +186,8 @@ Unlike SCA-User, SCA-IBAN does support selective disclosure.
 This document defines the attribute `attestation_legal_category` which SHALL have the value `"QEAA"`,
 `"PuB-EAA"`, or `"non-qualified-EAA"`.
 
+The SD-JWT VC encoding of these attributes has a machine-readable JSON Schema; see [5.1](#51-sd-jwt-vc-based-encoding).
+
 ### 3.2 Mandatory attributes
 
 | **Data Identifier** | **Semantic Reference** | **Definition** | **Data type** | **Example value** |
@@ -278,6 +280,11 @@ The SCA-IBAN attestation supports the SD-JWT VC format as specified in [SD-JWT V
 **VCT (Verifiable Credential Type):** `https://issuer.bank.cz/credentials/sca/iban/1.0`
 (issuer-specific; MUST extend `https://webuildconsortium.eu/sca/sca-iban/1.0` via `"extends"` and
 `"extends#integrity"` claims in VCT metadata)
+
+The machine-readable JSON Schema of the resolved claim set is published in this catalogue at
+[`data-schemas/sd-jwt/sca-iban-sd-jwt.json`](../../data-schemas/sd-jwt/sca-iban-sd-jwt.json),
+with a sample at
+[`data-schemas/sd-jwt/sample-data/sca-iban-sd-jwt-sample.json`](../../data-schemas/sd-jwt/sample-data/sca-iban-sd-jwt-sample.json).
 
 **IANA-registered JWT claims (not selectively disclosable):**
 
