@@ -221,7 +221,7 @@ Legal Proceedings: representation against 3rd parties, public sector and other r
 
 > Example
 >
-> This attestation enables a relying party (e.a. a tax authority) to verify, in plain language, that the holder (e.g. a tax advisor) is
+> This attestation enables a relying party (e.a. a tax authority) to verify, in a human-readable presentation (the underlying data format remains machine-readable, see chapter 5), that the holder (e.g. a tax advisor) is
 > authorised to act in a specific project role (e.g. to file a tax declaration on behalf of a company in a another EU member state). 
 > It is intended for project operators, service providers, and supervisory relying parties in the WE BUILD ecosystem. The functional description
 > and actor terminology can be reused from the corresponding use-case attestation description and
@@ -270,13 +270,11 @@ This Rulebook is intended for:
 Within the WE BUILD ecosystem, **Power of X (PoX)** is the common semantic model used to describe the authority of a natural or legal person to act on behalf of a Economic Operator in a legally meaningful and verifiable manner.
 Rather than defining a separate attestation type, PoX provides a common representation framework for different forms of delegated or inherent authority. It establishes a shared conceptual model that can be specialized according to the legal origin of the authority.
 
-The WE BUILD PoX model currently distinguishes three authority models:
+The WE BUILD PoX model currently specifies two authority models:
 
 - **Power of Attorney (PoA)** – authority explicitly delegated by a principal through a legally valid artifact defining the scope, duration and limitations of the delegated powers.
 - **Power of Representation (PoR)** – authority derived directly from law, company statutes or an official register. The representative acts by virtue of holding an organizational position recorded by an authentic source.
-- **Power of Employee (PoE)** – authority granted by an organization to an employee or contractor to perform defined operational activities or access specific services on behalf of the organization. Support for PoE may be specified in future versions of this Rulebook.
-
-> REMARK: As a BU4 Onsite Berlin decission, PoE will **NOT** be covered in MVP Pilot scenarios. 
+> SCOPE: Power of Employee (PoE) is not specified in this version of the Rulebook. As a BU4 Onsite Berlin decision, PoE will **NOT** be covered in MVP Pilot scenarios. 
 > It might be covered in MVP+ scenarios.
 
 #### Common Representation Model
@@ -345,7 +343,6 @@ Power of X provides the common semantic foundation for authority-based attestati
 
 - WE BUILD Attestation Rulebook – Power of Attorney
 - WE BUILD Attestation Rulebook – Power of Representation
-- WE BUILD Attestation Rulebook - Power of Employee Specification (future work - for transparency but will not be covered)
 plus
 - WE BUILD Operational Rulebook – Access to Service
 
@@ -638,7 +635,12 @@ encoding of each attribute is given in chapter 5.
 
 This chapter defines the semantic model of the **Power of X (PoA, PoR)**  attestation independently of any attestation encoding format.
 
-Every Power of Attorney SHALL express a legally valid delegation of authority between a **Principal** and a **Position** or an **Attorney-in-Fact**. The attestation SHALL allow a Relying Party to determine:
+A Power of X attestation SHALL be either a Power of Attorney or a Power of Representation, never both (see IR-05). The authority it expresses depends on this choice:
+
+- A **Power of Attorney** SHALL express a legally valid delegation of authority from a **Principal** (the represented economic operator) to an **Attorney-in-Fact**.
+- A **Power of Representation** SHALL express the legal capacity of a **Position** held within the **Principal** (the represented economic operator), recorded in an authentic source.
+
+In both cases, the attestation SHALL allow a Relying Party to determine:
 
 - who delegated authority;
 - who received authority;
@@ -686,7 +688,12 @@ Depending on the selected authority model, the **Authority** domain is represent
 
 This chapter defines the semantic model of the **Power of X (PoA, PoR)** attestation independently of any credential encoding format.
 
-Every Power of Attorney SHALL express a legally valid delegation of authority between a **Principal** and a **Position** or an **Attorney-in-Fact**. The attestation SHALL allow a Relying Party to determine:
+A Power of X attestation SHALL be either a Power of Attorney or a Power of Representation, never both (see IR-05). The authority it expresses depends on this choice:
+
+- A **Power of Attorney** SHALL express a legally valid delegation of authority from a **Principal** (the represented economic operator) to an **Attorney-in-Fact**.
+- A **Power of Representation** SHALL express the legal capacity of a **Position** held within the **Principal** (the represented economic operator), recorded in an authentic source.
+
+In both cases, the attestation SHALL allow a Relying Party to determine:
 
 - who delegated authority;
 - who received authority;
@@ -803,7 +810,7 @@ Depending on the attestation type, exactly one Authority specialization SHALL be
 
 The Authority domain is specialized according to the legal origin of the authority while preserving a common representation model.
 
-Three authority models are defined:
+Two authority models are defined:
 
 | Authority Model | Purpose |
 | --- | --- |
@@ -1243,6 +1250,8 @@ The revocation authority SHALL be defined by applicable legislation.
 | Short-lived Attestation | Revocation avoided through short lifetime. |
 
 Implementations SHOULD support real-time status verification whenever technically feasible.
+
+Signature and claim verification is performed locally by the Relying Party and does not require an online call. Throughput, caching and scaling requirements for high-volume verification are not specified in this version and are subject to future revision.
 
 ### 8.9 Atestation Status Values
 
