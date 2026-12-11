@@ -1,0 +1,62 @@
+{
+  "iss": "urn:euid:NLNHR.12345678",
+  "sub": "urn:euid:BEEBR.0745123456",
+  "jti": "urn:uuid:4f1c8a02-91de-4a61-9a2f-0b7c5d3e1a44",
+  "iat": 1790931600,
+  "nbf": 1790931600,
+  "exp": 1822467600,
+  "vct": "https://schemas.ishare.eu/vct/v3/dataspace-participant",
+  "attestation_legal_category": "EAA",
+  "cnf": {
+    "jwk": {
+      "kty": "EC",
+      "crv": "P-256",
+      "x": "...",
+      "y": "..."
+    }
+  },
+  "status": {
+    "status_list": {
+      "idx": 1487,
+      "uri": "https://issuer.ishare.example/status-list/2026"
+    }
+  },
+  "dataspaces": [
+    {
+      "id": "https://agri-x.eu/",
+      "legalAdherence": "yes",
+      "validFrom": "2026-10-02T09:00:00Z",
+      "rulebook": {
+        "id": "https://agri-x.eu/rulebook/v1.0/index.html",
+        "name": "Agri-X Data Space Rulebook",
+        "version": "v1.0",
+        "url": "https://agri-x.eu/rulebook/v1.0/index.html"
+      },
+      "roles": [
+        {
+          "id": "urn:uuid:5b7e1d22-0c4a-4f8b-9e63-2d81a7c0f519",
+          "registrarId": "urn:euid:BEEBR.0123456789",
+          "type": "https://w3id.org/ebwv#DataRightsHolder",
+          "typeName": "Data Rights Holder",
+          "loa": "substantial",
+          "compliancyVerified": "yes",
+          "legalAdherence": "yes",
+          "validFrom": "2026-10-02T09:00:00Z",
+          "validUntil": "2027-10-02T09:00:00Z"
+        }
+      ],
+      "agreements": [
+        {
+          "id": "urn:uuid:7d3c9a41-2e85-4b10-a6f2-4c09e8b1d376",
+          "registrarId": "urn:euid:BEEBR.0123456789",
+          "typeName": "Agri-X Rulebook Acceptance",
+          "type": "https://agri-x.eu/rulebook#RulebookAcceptance",
+          "title": "Agri-X Data Space Rulebook v1.0",
+          "verificationHash": "4e07a3c19b52d8f6e1a09c74b3d2f58e6a1c0b97d48e25f3a6c91b0e7d4f2a83",
+          "validFrom": "2026-10-02T08:59:00Z",
+          "validUntil": "2027-10-02T09:00:00Z"
+        }
+      ]
+    }
+  ]
+}
