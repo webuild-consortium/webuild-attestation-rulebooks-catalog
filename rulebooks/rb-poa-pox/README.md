@@ -759,7 +759,7 @@ An economic operator that has legal rights and obligations. An economic operator
 
 | **Data Identifier** | **Semantic Reference** | **Definition** | **Data type** | **Example value** |
 | --- | --- | --- | --- | --- |
-| *EconomicOperator.EBWOID* | *TBD* | *A unique identifier constructed by the sending Member State in accordance with the technical specifications for the purposes of cross-border identification and which is as persistent as possible in time.* | *String* | *EU-DE-HRB-123456* |
+| *EconomicOperator.EUID* | *TBD* | *A unique identifier constructed by the sending Member State in accordance with the technical specifications for the purposes of cross-border identification and which is as persistent as possible in time.* | *String* | *EU-DE-HRB-123456* |
 | *EconomicOperator.LegalName* | *TBD* | *The name under which the Legal Entity is legally registered* | *String* | *Mustermann GmbH* |
 
 #### Domain 2 – Proxy
@@ -777,7 +777,7 @@ It will contain the minimum mandatory information for legal person identificatio
 
 | **Data Identifier** | **Semantic Reference** | **Definition** | **Data type** | **Example value** |
 | --- | --- | --- | --- | --- |
-| *LegalEntityProxy.EBWOID* | *TBD* | *A unique identifier constructed by the sending Member State in accordance with the technical specifications for the purposes of cross-border identification and which is as persistent as possible in time.* | *String* | *EU-DE-HRB-123456* |
+| *LegalEntityProxy.EUID* | *TBD* | *A unique identifier constructed by the sending Member State in accordance with the technical specifications for the purposes of cross-border identification and which is as persistent as possible in time.* | *String* | *EU-DE-HRB-123456* |
 | *LegalEntityProxy.LegalName* | *TBD* | *The name under which the Economic Operator is legally registered* | *String* | *Mustermann GmbH* |
 
 #### Domain 2.2 – Natural Entity Proxy
