@@ -275,7 +275,7 @@ The WE BUILD PoX model currently distinguishes three authority models:
 - **Power of Representation (PoR)** – authority derived directly from law, company statutes or an official register. The representative acts by virtue of holding an organizational position recorded by an authentic source.
 - **Power of Employee (PoE)** – authority granted by an organization to an employee or contractor to perform defined operational activities or access specific services on behalf of the organization. Support for PoE may be specified in future versions of this Rulebook.
 
-> REMARK: As a BU4 Onsite Berlin decission, PoE will **NOT** be covered in MVP Pilot scenarios. 
+> REMARK: As a BU4 Onsite Berlin decission, PoE will **NOT** be covered in BU4 MVP Pilot scenarios. 
 > It might be covered in MVP+ scenarios.
 
 #### Common Representation Model
@@ -404,14 +404,14 @@ This Rulebook adopts terminology defined by the European Digital Identity Regula
 | Principal | Entity granting authority. |
 | Position | specific position or role held by the representative of an economic operator, in accordance with the data entered in the official register authorised by each Member State. |
 | Attorney-in-Fact | Entity receiving delegated authority. |
-| Holder | Wallet owner storing the PoR or PoA. |
-| Issuer | Organization issuing the PoR or PoA. |
+| Holder | Wallet owner storing the PoX. |
+| Issuer | Organization issuing the PoX. |
 | Authentic Source | Source providing legally reliable information. |
 | QTSP | Qualified Trust Service Provider. |
-| Relying Party | Organization verifying the PoR or PoA. |
+| Relying Party | Organization verifying the PoX. |
 | Mandate | Delegated authorization relationship. |
-| Scope | Business activities authorized by the PoR or PoA. |
-| Validity | Time interval during which the PoR or PoA may be exercised. |
+| Scope | Business activities authorized by the PoX. |
+| Validity | Time interval during which the PoX may be exercised. |
 | Revocation | Withdrawal of delegated authority. |
 | economic operator | wider definition which is either a natural person (also soletrader) or a legal entity |
 
@@ -656,7 +656,7 @@ The semantic model defined in this chapter SHALL remain independent of the chose
 
 A Power of X attestation is composed of four common semantic domains.
 
-```text
+```
 Power of X
 │
 ├── Represented Economic Operator (Legal Entity)
