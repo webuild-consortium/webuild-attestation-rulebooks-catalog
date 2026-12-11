@@ -1,0 +1,217 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://webuildconsortium.eu/schemas/dataspace-participant-sd-jwt.json",
+  "title": "WE BUILD - Data Space Membership Credential (iSHARE Dataspace Participant Credential) - SD-JWT VC payload",
+  "description": "Schema for the SD-JWT VC payload of the Data Space Membership Credential as defined in the rb-dataspace-participant Rulebook (chapters 3 to 5). It models the JSON claim set before SD-JWT processing, that is with every role and every agreement in clear. The data model is the iSHARE version 3 Dataspace Participant Credential, https://schemas.ishare.eu/v3/dataspace-participant/schema.json, with the presence rules of the Rulebook: exactly one data space entry per credential.",
+  "type": "object",
+  "version": "0.1.0",
+  "required": ["iss", "sub", "jti", "iat", "nbf", "exp", "vct", "attestation_legal_category", "cnf", "status", "dataspaces"],
+  "properties": {
+    "iss": {
+      "type": "string",
+      "pattern": "^urn:euid:.+$",
+      "description": "The Provider, identified by its EUID written as a URN.",
+      "examples": ["urn:euid:NLNHR.12345678"]
+    },
+    "sub": {
+      "type": "string",
+      "pattern": "^urn:euid:.+$",
+      "description": "The organisation that holds the membership, identified by its EUID, taken from the EBW-OID and written as a URN. Rulebook attribute id.",
+      "examples": ["urn:euid:BEEBR.0745123456"]
+    },
+    "jti": {
+      "type": "string",
+      "pattern": "^urn:uuid:[0-9a-fA-F-]{36}$",
+      "description": "Unique identifier of this credential."
+    },
+    "iat": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Time of issuance, as a NumericDate."
+    },
+    "nbf": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Start of the validity period, as a NumericDate."
+    },
+    "exp": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "End of the validity period, as a NumericDate. Not later than the earliest validUntil of any item in the credential."
+    },
+    "vct": {
+      "type": "string",
+      "const": "https://schemas.ishare.eu/vct/v3/dataspace-participant",
+      "description": "Verifiable credential type of the iSHARE Dataspace Participant Credential."
+    },
+    "attestation_legal_category": {
+      "type": "string",
+      "const": "EAA",
+      "description": "Legal category of the attestation: a non-qualified EAA. Never selectively disclosable."
+    },
+    "cnf": {
+      "type": "object",
+      "description": "The holder key to which the credential is bound.",
+      "required": ["jwk"],
+      "properties": {
+        "jwk": {
+          "type": "object",
+          "required": ["kty"],
+          "properties": {
+            "kty": { "type": "string" },
+            "crv": { "type": "string" },
+            "x": { "type": "string" },
+            "y": { "type": "string" }
+          }
+        }
+      }
+    },
+    "status": {
+      "type": "object",
+      "description": "Reference to the IETF Token Status List in which the revocation status of this credential is published.",
+      "required": ["status_list"],
+      "properties": {
+        "status_list": {
+          "type": "object",
+          "required": ["idx", "uri"],
+          "properties": {
+            "idx": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Index of this credential in the status list."
+            },
+            "uri": {
+              "type": "string",
+              "format": "uri",
+              "description": "Location of the Status List Token."
+            }
+          }
+        }
+      }
+    },
+    "dataspaces": {
+      "type": "array",
+      "description": "The membership attested. Exactly one entry: the DSI or Agri-X.",
+      "minItems": 1,
+      "maxItems": 1,
+      "items": { "$ref": "#/$defs/dataspace" }
+    }
+  },
+  "$defs": {
+    "dateTime": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "tristate": {
+      "type": "string",
+      "enum": ["yes", "no", "not-applicable"]
+    },
+    "euidUrn": {
+      "type": "string",
+      "pattern": "^urn:euid:.+$"
+    },
+    "uuidUrn": {
+      "type": "string",
+      "pattern": "^urn:uuid:[0-9a-fA-F-]{36}$"
+    },
+    "dataspace": {
+      "type": "object",
+      "description": "One data space membership. Rulebook section 3.2.1.",
+      "required": ["id", "legalAdherence", "rulebook", "roles", "agreements", "validFrom"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uri",
+          "description": "URL identifying the DSI or the Agri-X data space. Rulebook code list 4.4.",
+          "examples": ["https://agri-x.eu/"]
+        },
+        "legalAdherence": {
+          "$ref": "#/$defs/tristate",
+          "description": "Whether the organisation has legally adhered to the rulebook of the data space."
+        },
+        "validFrom": {
+          "$ref": "#/$defs/dateTime",
+          "description": "Start of the membership."
+        },
+        "validUntil": {
+          "$ref": "#/$defs/dateTime",
+          "description": "End of the membership. Present where an end date is set."
+        },
+        "rulebook": { "$ref": "#/$defs/rulebook" },
+        "roles": {
+          "type": "array",
+          "description": "The roles held in this data space. Each element is one selectively disclosable disclosure.",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/role" }
+        },
+        "agreements": {
+          "type": "array",
+          "description": "The agreements accepted, including the acceptance of the rulebook. Each element is one selectively disclosable disclosure.",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/agreement" }
+        }
+      }
+    },
+    "rulebook": {
+      "type": "object",
+      "description": "The governance rulebook accepted. Rulebook section 3.2.2.",
+      "required": ["id", "name", "version", "url"],
+      "properties": {
+        "id": { "type": "string", "format": "uri", "description": "Identifier of the rulebook: its URL." },
+        "name": { "type": "string", "minLength": 1, "description": "Human-readable name of the rulebook." },
+        "version": { "type": "string", "minLength": 1, "description": "Version accepted by the organisation." },
+        "url": { "type": "string", "format": "uri", "description": "Location of the rulebook document." },
+        "defUrl": { "type": "string", "format": "uri", "description": "Machine-readable, version-frozen definition of the rulebook, where one is available." }
+      }
+    },
+    "role": {
+      "type": "object",
+      "description": "One role assignment. Rulebook section 3.2.3.",
+      "required": ["id", "type", "loa", "compliancyVerified", "legalAdherence", "validFrom", "validUntil", "registrarId"],
+      "properties": {
+        "id": { "$ref": "#/$defs/uuidUrn", "description": "Identifier of this role assignment." },
+        "type": {
+          "type": "string",
+          "format": "uri",
+          "description": "The role, as an absolute IRI. Rulebook code list 4.4.",
+          "examples": ["https://w3id.org/ebwv#DataRightsHolder"]
+        },
+        "typeName": { "type": "string", "description": "Human-readable role name." },
+        "loa": {
+          "type": "string",
+          "enum": ["low", "substantial", "high", "not-applicable"],
+          "description": "Level of assurance of the role assignment."
+        },
+        "compliancyVerified": { "$ref": "#/$defs/tristate", "description": "Whether compliance with the requirements of the role was verified." },
+        "legalAdherence": { "$ref": "#/$defs/tristate", "description": "Whether the applicable rulebook was legally adhered to." },
+        "validFrom": { "$ref": "#/$defs/dateTime", "description": "Start of the role assignment." },
+        "validUntil": { "$ref": "#/$defs/dateTime", "description": "End of the role assignment." },
+        "registrarId": { "$ref": "#/$defs/euidUrn", "description": "The DSI through whose onboarding the role was registered, identified by the EUID of its operator, written as a URN." }
+      }
+    },
+    "agreement": {
+      "type": "object",
+      "description": "One accepted agreement. Rulebook section 3.2.4.",
+      "required": ["id", "type", "typeName", "title", "verificationHash", "validFrom", "validUntil", "registrarId"],
+      "properties": {
+        "id": { "$ref": "#/$defs/uuidUrn", "description": "Identifier of this agreement acceptance." },
+        "type": {
+          "type": "string",
+          "format": "uri",
+          "description": "Agreement type identifier, as an absolute IRI in the namespace of the data space.",
+          "examples": ["https://agri-x.eu/rulebook#RulebookAcceptance"]
+        },
+        "typeName": { "type": "string", "minLength": 1, "description": "Human-readable agreement name." },
+        "title": { "type": "string", "minLength": 1, "description": "Title of the agreement." },
+        "verificationHash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "SHA-256 of the accepted document, hex-encoded."
+        },
+        "validFrom": { "$ref": "#/$defs/dateTime", "description": "When the agreement was accepted." },
+        "validUntil": { "$ref": "#/$defs/dateTime", "description": "End of the acceptance; not later than the end of the validity of the credential." },
+        "registrarId": { "$ref": "#/$defs/euidUrn", "description": "The DSI through whose onboarding the agreement was accepted, identified by the EUID of its operator, written as a URN." }
+      }
+    }
+  }
+}
