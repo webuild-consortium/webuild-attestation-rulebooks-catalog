@@ -417,7 +417,7 @@ The VAT-ID attestation uses the SD-JWT VC format to allow for selective disclosu
 
 | **Data Identifier** | **Attribute identifier** | **Encoding format** | **Reference/ Notes** | **Disclosable** |
 | --- | --- | --- | --- | --- |
-| VAT_registered_unit.vat_id | vat_id | VAT Identification Number | String |  | MUST NOT |
+| VAT_registered_unit.vat_id | vat_id | VAT Identification Number | String | MUST NOT |
 | VAT_registered_unit.name | VAT_registered_unit_name | String |  | MUST NOT |
 | VAT_registered_unit.validity_period | validity_period | Array [validity period] |  | MUST NOT |
 | VAT_registered_unit.economic_operator | economic_operator | object | .. | MUST NOT |
