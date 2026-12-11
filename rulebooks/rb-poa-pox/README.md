@@ -1,4 +1,4 @@
-# Attestation Rulebook for attestations of type Power of Attorney
+# Attestation Rulebook for attestations of type Power Of Representation (PoR) and Power of Attorney (PoA)
 
 Category: non-qualified EAA, QEAA or PuB-EAA, see section 3.1
 
@@ -24,6 +24,7 @@ Category: non-qualified EAA, QEAA or PuB-EAA, see section 3.1
 | 0.8 | 2026-09-04 | Remaining JSON examples and type metadata moved to data-schemas, canonical model and specification bundle removed |
 | 1.1 | 2026-10-02 | Restructured onto the generic WE BUILD attestation rulebook template (11 chapters). No normative content removed. |
 | 1.2 | 2026-11-06 | Content aligned with version 0.8. Values that version 1.1 added are replaced with the version 0.8 content, the removed sentences of the old section 1.2 are restored, and section references use the new chapter numbers. |
+| 1.3 | 2026-12-11 | Introduces new rulebook format |
 
 **Written against:** ARF version 3.0.0, WE BUILD template version 1.0 (generic)
 
@@ -146,9 +147,9 @@ Category: non-qualified EAA, QEAA or PuB-EAA, see section 3.1
 
 ## 1 Introduction
 
-This rulebook provides a common conceptual and operational foundation for the use of Power of Attorney and Power of Representation within the WeBUILD ecosystem. It explains how legal authority can be expressed, issued, presented, and verified in a digital context, enabling trusted business and public-sector processes across organizational and national boundaries.
+This rulebook provides a common conceptual and operational foundation for the use of Power of Attorney and Power of Representation within the WeBUILD ecosystem. It explains how legal representation of a company can be expressed, issued, presented, and verified in a digital context, enabling trusted business and public-sector processes across organizational and national boundaries.
 
-Power of Attorney refers to a legally granted authority by which an economic operator authorizes another to act on its behalf within a defined scope. Power of Representation dcertifies a specific position or role held by the representative within an organization to operate with unliminted capacity in a given transaction or process, based on law, internal governance, mandate, or delegated authority. In digital wallet-based ecosystems such as EUBW and EUDI, these concepts need to be represented in a machine-readable, verifiable, and selective-disclosure-friendly form so that relying parties can validate both the existence and the limits of the authority.
+Power of Attorney refers to a legally granted authority by which an economic operator authorizes another to act on its behalf within a defined scope. Power of Representation dcertifies a specific position or role held by the representative within an organization to operate with unliminted capacity in a given transaction or process, based on law, internal governance, or delegated authority. In digital wallet-based ecosystems such as EUBW and EUDI, these concepts need to be represented in a machine-readable, verifiable, and selective-disclosure-friendly form so that relying parties can validate both the existence and the limits of the authority.
 
 The rulebook aims to align legal meaning, technical implementation, and operational trust requirements. It supports interoperable issuance and presentation flows, consistent terminology, and reliable validation of representation claims in cross-border use cases such as business-to-government interactions, tax-related procedures, and other regulated transactions. By establishing shared rules and reference patterns, the rulebook helps create a scalable foundation for trustworthy digital representation in the European business wallet environment.
 
@@ -158,7 +159,7 @@ The rulebook aims to align legal meaning, technical implementation, and operatio
 
 This document defines the scope and purpose of the WeBUILD rulebook for the use of **Power of Attorney (PoA)** and **Power of Representation (PoR)** here called **Power of X (PoX)** in digital business and public-sector interactions. It establishes a shared framework for how representation rights are described, issued, presented, verified, and relied upon in interoperable wallet-based environments, particularly in the context of the European Digital Identity Wallet and the European Business Wallet ecosystem.
 
-The scope of this document covers the conceptual, legal, organizational, and technical foundations required to support trustworthy representation of economic operators acting on behalf of other economic operator. It addresses the roles of relevant actors, the structure and meaning of representation mandates, the requirements for verifiable attestations, and the conditions under which relying parties can assess the validity and scope of delegated authority in cross-border and regulated use cases.
+The scope of this document covers the conceptual, legal, organizational, and technical foundations required to support trustworthy representation of economic operators acting on behalf of other economic operator. It addresses the roles of relevant actors, the structure and meaning of representation powers, the requirements for verifiable attestations, and the conditions under which relying parties can assess the validity and scope of delegated authority in cross-border and regulated use cases.
 
 The purpose of the rulebook is to create a common understanding among participating stakeholders and to support consistent implementation across pilots and future productive environments. It aims to reduce ambiguity, improve interoperability, and provide a reliable basis for secure and legally meaningful digital representation processes within the WeBUILD framework.This Rulebook specifies semantic, organizational and technical requirements for the digital representation of **Power of X (PoX)** attestations within the WE BUILD ecosystem.
 
@@ -174,15 +175,15 @@ It defines:
 - revocation mechanisms;
 - encoding requirements for interoperable attestation formats.
 
-The Rulebook applies to Powers of X (PoA, PoR) issued for cross-border business interactions involving legal entities, public administrations and regulated service providers. The attestations of attributes described in this document MUST be supported by an authentic source, as defined in the eIDAS Regulation [CIR 2024/1183]. They shall be issued by a public sector body that is responsible for an authentic source or by a public sector body that is designated by the Member State to issue such attestations of attributes on behalf of the public sector bodies responsible for authentic sources in accordance with Article 45f and with Annex VI of the regulation. The issuer of the electronic attestation of attributes MAY choose not to validate the information with an authentic source in those cases where the subject of the attestation is not included in Annex VI of the eIDAS Regulation. Any attestation not supported by information provided by an authentic source MUST not be qualified according to eIDAS Regulation and ADRXXX.
+The Rulebook applies to Powers of X (PoA, PoR) issued for cross-border business interactions involving economic operators, public administrations and regulated service providers. The attestations of attributes described in this document MUST be supported by an authentic source, as defined in the eIDAS Regulation [CIR 2024/1183]. They shall be issued by a public sector body that is responsible for an authentic source or by a public sector body that is designated by the Member State to issue such attestations of attributes on behalf of the public sector bodies responsible for authentic sources in accordance with Article 45f and with Annex VI of the regulation. The issuer of the electronic attestation of attributes MAY choose not to validate the information with an authentic source in those cases where the subject of the attestation is not included in Annex VI of the eIDAS Regulation. Any attestation not supported by information provided by an authentic source MUST not be qualified according to eIDAS Regulation and ADRXXX.
 
 #### Purpose
 
 The primary objective of this Rulebook is to establish a common interoperable model for representing delegated authority inside the European Digital Identity ecosystem.
 
-The objective of Power or X (PoX) is to provide legally valid and verifiable proof that an economic operator has the capacity to act on behalf of another, with clearly defined terms, scope, duration and limitations, based on the faculties and authority granted to them by holding an organic position within the entity (such as Sole Administrators, Supportive Administrator, Joint Administrator or Board Member) or by having a power of attorney with specific faculties. 
+The objective of Power or X (PoX) is to provide legally valid and verifiable proof that an economic operator has the capacity to act on behalf of another, with clearly defined terms, scope, duration and limitations, based on the faculties and authority granted to them by holding an organic position within the entity (such as Sole Administrators, Supportive Administrator, Joint Administrator or Board Member) or by having a power of attorney to carry out (a) legal transaction(s). 
 
-The Rulebook enables organizations to digitally authorize individuals or other legal entities to perform legally binding actions on their behalf in B2B and B2G contecxts.
+The Rulebook enables organizations to digitally authorize individuals or other economic operators to perform legally binding actions on their behalf in B2B and B2G contecxts.
 Typical examples include:
 
 - submitting tax declarations;
@@ -196,7 +197,7 @@ The Rulebook ensures that delegated authority can be issued once and reused acro
 
 #### What real-world fact, entitlement, role, status, or capability the attestation expresses
 
-This attestation expresses that the holder (the attorney-in-fact in the case of PoA) has been legally authorized by the granter (the principal) to act on their behalf in specific or general legal, administrative, or business matters; or certifies a specific position or role of the holder within a company, in accordance with the data entered in the official register authorised by each Member State (in the case of PoR). It formally establishes the entitlement to represent the principal before third parties, including government authorities, courts, financial institutions, or business partners. The attestation confirms the capability to make binding declarations, sign documents, submit applications, receive payments, or perform other defined actions within the scope of the granted power.
+This attestation expresses that the holder (the attorney-in-fact in the case of PoA) has been legally authorized by the granter (the principal) to act on their behalf in specific or general legal, administrative, or business matters; or certifies a specific position or role of the holder within a company, in accordance with the data entered in the official register authorised by each Member State. It formally establishes the entitlement to represent the principal before third parties, including government authorities, courts, financial institutions, or business partners. The attestation confirms the capability to make binding declarations, sign documents, submit applications, receive payments, or perform other defined actions within the scope of the granted power.
 
 #### Which issuers, holders, and relying parties are expected to use it
 
@@ -215,7 +216,7 @@ B2B: Authorizing employees or partners to sign contracts, conduct financial tran
 
 B2G: Representation before public authorities (e.g., submitting tax reporting, social security matters, ...)
 
-Legal Proceedings: representation against 3rd parties, public sector and other relying parties, accepting service of documents and in most cases directly through personal actions as personal Affair while taking actionb / decisions on behalf of a company or organsation. 
+Legal Proceedings: representation against 3rd parties, public sector and other relying parties, accepting service of documents and in most cases directly through personal actions as personal Affair while taking action / decisions on behalf of a company or organsation. 
 
 
 > Example
@@ -230,11 +231,11 @@ Legal Proceedings: representation against 3rd parties, public sector and other r
 
 #### Business Context
 
-Many European business processes require an individual to act on behalf of an organization in B2B and B2G contexts. Traditionally, such mandates are expressed by paper documents, national electronic registers or proprietary authorization mechanisms.
+Many European business processes require an individual to act on behalf of an organization in B2B and B2G contexts. Traditionally, such representations are expressed by paper documents, national electronic registers or proprietary authorization mechanisms.
 
 These approaches suffer from lack of interoperability, manual verification, legal uncertainty across borders, duplicated onboarding procedures and high operational costs.
 
-Digital Powers of Attorney address these challenges by providing verifiable, machine-readable evidence of delegated authority.
+Digital Powers of Attorne and Power of Representation address these challenges by providing verifiable, machine-readable evidence of delegated authority.
 
 #### Objectives
 
@@ -271,7 +272,7 @@ Rather than defining a separate attestation type, PoX provides a common represen
 
 The WE BUILD PoX model currently distinguishes three authority models:
 
-- **Power of Attorney (PoA)** – authority explicitly delegated by a principal through a legally valid mandate defining the scope, duration and limitations of the delegated powers.
+- **Power of Attorney (PoA)** – authority explicitly delegated by a principal through a legally valid artifact defining the scope, duration and limitations of the delegated powers.
 - **Power of Representation (PoR)** – authority derived directly from law, company statutes or an official register. The representative acts by virtue of holding an organizational position recorded by an authentic source.
 - **Power of Employee (PoE)** – authority granted by an organization to an employee or contractor to perform defined operational activities or access specific services on behalf of the organization. Support for PoE may be specified in future versions of this Rulebook.
 
@@ -296,14 +297,13 @@ Representation
 ├── authority
 │      │
 │      ├── proxy_position
-│      ├── proxy_power_scope
-│      └── proxy_employee_authorisation
+│      └── proxy_power_scope
 │
 └── metadata
 
 ```
 
-All three authority models share the same semantic foundation and differ only in the legal source from which the authority originates.
+All authority models share the same semantic foundation and differ only in the legal source from which the authority originates.
 
 Where:
 
@@ -317,8 +317,7 @@ The Authority component is specialized depending on the representation model:
 | Authority Model | Authority Source |
 | --- | --- |
 | Power of Representation | Organizational Position |
-| Power of Attorney | Delegated Mandate |
-| Power of Employee | Employee Authorization |
+| Power of Attorney | Delegated Power |
 
 
 #### Relationship to pilot cases and other WE BUILD Rulebooks
@@ -336,8 +335,9 @@ This Rulebook forms the wider WE BUILD Power of X framework. As one layer, it re
 | Attestattion type | Rulebook | Link |
 | --- | --- | --- |
 | PID | rb-pid | https://github.com/webuild-consortium/webuild-attestation-rulebooks-catalog/tree/main/rulebooks/rb-pid |
-| EUCC | rb-eucc | https://github.com/webuild-consortium/webuild-attestation-rulebooks-catalog/tree/main/rulebooks/rb-pid |
-| Employee | rb-employee | https://github.com/webuild-consortium/webuild-attestation-rulebooks-catalog/tree/main/rulebooks/rb-employee |
+| EBWOID | rb-ebwoid | https://github.com/webuild-consortium/webuild-attestation-rulebooks-catalog/tree/main/rulebooks/rb-ebwoid |
+| EUCC | rb-eucc | https://github.com/webuild-consortium/webuild-attestation-rulebooks-catalog/tree/main/rulebooks/rb-eucc |
+| EUPOA | rb-eupoa | https://github.com/webuild-consortium/webuild-attestation-rulebooks-catalog/tree/main/rulebooks/rb-eu-poa |
 | tbd | rb- |  |
 
 
@@ -409,7 +409,6 @@ This Rulebook adopts terminology defined by the European Digital Identity Regula
 | Authentic Source | Source providing legally reliable information. |
 | QTSP | Qualified Trust Service Provider. |
 | Relying Party | Organization verifying the PoR or PoA. |
-| Mandate | Delegated authorization relationship. |
 | Scope | Business activities authorized by the PoR or PoA. |
 | Validity | Time interval during which the PoR or PoA may be exercised. |
 | Revocation | Withdrawal of delegated authority. |
@@ -495,7 +494,7 @@ marked not applicable carry a stated reason.
 
 This chapter specifies compliance requirements applicable to implementations of the WE BUILD Power of Attorney Rulebook.
 
-Its purpose is to ensure that all participating ecosystem actors implement interoperable, secure and legally reliable Power of Attorney credentials.
+Its purpose is to ensure that all participating ecosystem actors implement interoperable, secure and legally reliable Power of Attorney and Power of Representation credentials.
 
 Compliance with this Rulebook SHALL be assessed independently from national legislation. Where national law imposes additional requirements, such requirements SHALL take precedence.
 
@@ -648,7 +647,7 @@ Every Power of Attorney SHALL express a legally valid delegation of authority be
 - under which legal basis;
 - for which validity period;
 - under which restrictions;
-- whether the mandate remains valid.
+- whether the power and attributions remains valid.
 
 The semantic model defined in this chapter SHALL remain independent of the chosen attestation format.
 
@@ -668,12 +667,11 @@ Power of X
 Depending on the selected authority model, the **Authority** domain is represented as:
 
 - Position (Power of Representation)
-- Mandate (Power of Attorney)
-- Employee Authorization (Power of Employee)
+- Authority (Power of Attorney)
 
 > Remark
 >
-> The attestation description used here for Power of X (PoA, PoR, PoE) already contain a domain model showing the holder,
+> The attestation description used here for Power of X (PoA, PoR) already contain a domain model showing the holder,
 > issuer, project, permit, and validity period. Depending on your way of personal information gathering and to make things easier to understand, the following UML diagram
 > might help to sort information out easier
 >
@@ -697,7 +695,7 @@ Every Power of Attorney SHALL express a legally valid delegation of authority be
 - under which legal basis;
 - for which validity period;
 - under which restrictions;
-- whether the mandate remains valid.
+- whether the power and attributuions remains valid.
 
 The semantic model defined in this chapter SHALL remain independent of the chosen attestation format.
 
@@ -801,8 +799,7 @@ Depending on the attestation type, exactly one Authority specialization SHALL be
 | Authority Type | Used by | Core Attributes |
 | --- | --- | --- |
 | Position | Power of Representation | position, registration date, cardinality |
-| Mandate | Power of Attorney | mandate type, scope, legal basis, validity |
-| Employee Authorization | Power of Employee | employee role, authorization scope, service access |
+| Authority | Power of Attorney | power type, scope, legal basis, validity |
 
 The Authority domain is specialized according to the legal origin of the authority while preserving a common representation model.
 
@@ -811,8 +808,7 @@ Three authority models are defined:
 | Authority Model | Purpose |
 | --- | --- |
 | **ProxyPosition** | Represents authority derived from an organisational position recorded in an authentic source (Power of Representation). |
-| **ProxyPowerScope** | Represents authority explicitly delegated through a legally valid mandate (Power of Attorney). |
-| **ProxyEmployeeAuthorisation** | Represents operational authority granted by an organisation to an employee or contractor (Power of Employee). |
+| **ProxyPowerScope** | Represents authority explicitly delegated through a legally valid authority (Power of Attorney). |
 
 Only **one** Authority specialization SHALL be present in a single Power of X attestation.
 
@@ -824,7 +820,7 @@ Regardless of the specialization, the Authority domain may reference a common se
 
 | Component | Purpose |
 | --- | --- |
-| **Mandator** | Identifies the person granting the authority where applicable. |
+| **Grantor** | Identifies the person granting the authority where applicable. |
 | **Constraints** | Defines operational or legal limitations associated with the authority. |
 | **ServiceAccess** | Specifies the relying parties or services for which the authority may be exercised. |
 
@@ -843,7 +839,7 @@ This certifies a specific position or role held by the representative of a legal
 | *ProxyPosition.AuthenticSourceId* | *TBD* | *Identification information with regard the authentic source that has the power and faculties registered.* | *String* | *VATES-E81458556* |
 | *ProxyPosition.AuthenticSourceName* | *TBD* | *Name of the authentic source that has the power and faculties registered.* | *String* | *Registro Mercantil de Madrid* |
 | *ProxyPosition.IssuingCountry* | *TBD* | *Country where the attestation is being issued.* | *alpha-2 country code as specified in ISO 3166-1* | *ES* |
-| *ProxyPosition.EvidenceURI* | *TBD* | *Address for accessing the public document certifying the power of representation.* | *String* | *https://sede.registradores.org/sede/sede-csv-web/csv/20815412F93A6D5B* |
+| *ProxyPosition.EvidenceURI* | *TBD* | *Address for accessing the certificate of power of representation certifying the power of representation.* | *String* | *https://sede.registradores.org/sede/sede-csv-web/csv/20815412F93A6D5B* |
 | *ProxyPosition.EvidenceDescription* | *TBD* | *Description of the public document certifying the power of representation.* | *String* | *Business Registry Certification* |
 | *ProxyPosition.AssuranceLevel* | *TBD* | *Level of assurance and confidence that should be given to a statement based on the origin of the information. Since this attestation relies on a Business Registry the assurance level is always High.* | *Integer* | *0* |
 
@@ -873,7 +869,7 @@ It will contain the optional information for natural person identification, ensu
 | **Data Identifier** | **Semantic Reference** | **Definition** | **Data type** | **Example value** |
 | --- | --- | --- | --- | --- |
 | *NaturalEntityProxy.PersonalAdministrativeNumber* | *TBD* | *A value assigned to the natural person that is unique among all personal administrative numbers issued by the provider of person identification data. Where Member States opt to include this attribute, they shall describe in their electronic identification schemes under which the person identification data is issued, the policy that they apply to the values of this attribute, including, where applicable, specific conditions for the processing of this value.* | *String* | *76590327M* |
-| *NaturalEntityProxy.Pseudonym* | *TBD* | *Fictitious or assumed name used by an individual, or online user, to conceal their real identity.* | *String* | *Employee-1234* |
+| *NaturalEntityProxy.Pseudonym* | *TBD* | *Fictitious or assumed name used by an individual, or online user, to conceal their real identity.* | *String* | *Attorney-1234* |
 
 #### Domain 3.2 ProxyPosition (Power of Representation | PoR)
 
@@ -896,11 +892,11 @@ This certifies the optional information regerding a specific scope and faculties
 | *ProxyPowerScope.Constraints* | *TBD* | *In the cases where the Power is limited in its nature include the constraints. See Power.Constraints data structure. If not included, it is assumed that there are no constraints to be considered.* | *Json Object* | *See Constraints data structures below* |
 | *ProxyPowerScope.GeographicalScope* | *TBD* | *Country where the attestation is enabled to be used. Exception is made for the case that the power is usable in the EU will use the labels “EU” that are not conformant with the ISO 3166-1. If not included, it is assumed that there are no limitations in this regard.* | *List of alpha-2 country code as specified in ISO 3166-1* | *DE,ES,NL* |
 | *ProxyPowerScope.IssuingRegion* | *TBD* | *Region of a specific country where the attestation is being issued.* | *alpha-2 region code as specified in ISO 3166-1* | *MD* |
-| *ProxyPowerScope.Mandator* | *TBD* | *The Mandator is the natural person that holds de PoR or PoA that entitles the empowerment of the subject.* | *Json Object* | *See Mandator data structures below* |
+| *ProxyPowerScope.Grantor* | *TBD* | *The Grantor is the natural person that holds de PoR or PoA that entitles the empowerment of the subject.* | *Json Object* | *See Graantor data structures below* |
 | *ProxyPowerScope.ServiceAccess* | *TBD* | *List of all the (digital) services to which the power holder is entitled to access.* | *Json Object* | *See ServiceAccess data structures below* |
 | *ProxyPowerScope.AuthenticSourceId* | *TBD* | *Identification information with regard the authentic source that has the power and faculties registered.* | *String* | *VATES-E81458556* |
 | *ProxyPowerScope.AuthenticSourceName* | *TBD* | *Name of the authentic source that has the power and faculties registered.* | *String* | *Registro Mercantil de Madrid* |
-| *ProxyPowerScope.EvidenceURI* | *TBD* | *Address for accessing the public document certifying the power of representation.* | *String* | *https://sede.registradores.org/sede/sede-csv-web/csv/20815412F93A6D5B* |
+| *ProxyPowerScope.EvidenceURI* | *TBD* | *Address for accessing the certificate of power of attorney certifying the power of attorney.* | *String* | *https://sede.registradores.org/sede/sede-csv-web/csv/20815412F93A6D5B* |
 | *ProxyPowerScope.EvidenceDescription* | *TBD* | *Description of the public document certifying the power of representation.* | *String* | *Business Registry Certification* |
 
 #### Domain 3.3.1 Constraints
@@ -912,15 +908,15 @@ Operational restrictions on the use of power in accordance with its characterist
 | *ProxyPowerScope.Constraint.Type* | *TBD* | *Types of limitations according to a finite list of areas of restriction in the actions of a company's representatives* | *String* | *Operational* |
 | *ProxyPowerScope.Constraint.Description* | *TBD* | *Description of the limitations that apply to the exercise of power.* | *String* | *Prohibition to operate after business hours (8:00 to 17:00)* |
 
-#### Domain 3.3.2 Mandator
+#### Domain 3.3.2 Grantor
 
-The Mandator is the natural person that holds de PoR or PoA that entitles the empowerment of the subject. It will contain the minimum mandatory information for natural person identification, ensuring identity matching while delegating full person information to the PID [CIR 2024/2977]
+The Grantor is the natural person that holds de PoR or PoA that entitles the empowerment of the subject. It will contain the minimum mandatory information for natural person identification, ensuring identity matching while delegating full person information to the PID [CIR 2024/2977]
 
-| *ProxyPowerScope.Mandator.FamilyName* | *TBD* | *Current last name(s) or surname(s) of the user to whom the person identification data relates* | *String* | *Duck* |
-| *ProxyPowerScope.Mandator.GivenName* | *TBD* | *Current first name(s), including middle name(s) where applicable, of the user to whom the person identification data relates.* | *String* | *Donald* |
-| *ProxyPowerScope.Mandator. BirthDate* | *TBD* | *Day, month, and year on which the user to whom the person identification data relates was born.* | *date-time or full-date as specified in RFC 3339* | *1990-07-08T10:30:21.000Z* |
-| *ProxyPowerScope.Mandator.BirthPlace* | *TBD* | *The country as an alpha-2 country code as specified in ISO 3166-1, or the state, province, district, or local area or the municipality, city, town, or village where the user to whom the person identification data relates was born.* | *alpha-2 country code as specified in ISO 3166-1* | *BE* |
-| *ProxyPowerScope.Mandator.Nationality* | *TBD* | *One or more alpha-2 country codes as specified in ISO 3166-1, representing the nationality of the user to whom the person identification data relates.* | *BE* |
+| *ProxyPowerScope.Grantor.FamilyName* | *TBD* | *Current last name(s) or surname(s) of the user to whom the person identification data relates* | *String* | *Duck* |
+| *ProxyPowerScope.Grantor.GivenName* | *TBD* | *Current first name(s), including middle name(s) where applicable, of the user to whom the person identification data relates.* | *String* | *Donald* |
+| *ProxyPowerScope.Grantor. BirthDate* | *TBD* | *Day, month, and year on which the user to whom the person identification data relates was born.* | *date-time or full-date as specified in RFC 3339* | *1990-07-08T10:30:21.000Z* |
+| *ProxyPowerScope.Grantor.BirthPlace* | *TBD* | *The country as an alpha-2 country code as specified in ISO 3166-1, or the state, province, district, or local area or the municipality, city, town, or village where the user to whom the person identification data relates was born.* | *alpha-2 country code as specified in ISO 3166-1* | *BE* |
+| *ProxyPowerScope.Grantor.Nationality* | *TBD* | *One or more alpha-2 country codes as specified in ISO 3166-1, representing the nationality of the user to whom the person identification data relates.* | *BE* |
 
 #### Domain 3.3.2 Service Access
 
@@ -1009,7 +1005,7 @@ Every attestation SHALL include at least the following metadata.
 | *IR-15* | *Expired attestations SHALL NOT be accepted by a Relying Party* | *Powers of Attorney and Powers of Representation need to be current and valid to generate legally binding actions* | *Verification* | *Reject attestation* |
 | *IR-16* | *Issuer SHALL be trusted according to Chapter 10* | *There needs to be a correlation with the trust framework defined in the eIDAS regulation* | *-* | *-* |
 | *IR-17* | *Attestation signature SHALL validate successfully* | *Integrity of the attestation as well as the binding with the trust anchor is vital to mantain trustworthiness in the ecosystem* | *Verification* | *Reject attestation* |
-| *IR-18* | *A mandate SHALL NOT authorize actions outside its defined scope* | *Based on business rules a Proxy is authorized to do a limited set of acctions according to risk and operational requirements* | *Verification* | *Reject action* |
+| *IR-18* | *A power SHALL NOT authorize actions outside its defined scope* | *Based on business rules a Proxy is authorized to do a limited set of acctions according to risk and operational requirements* | *Verification* | *Reject action* |
 | *IR-19* | *Every attestation SHALL reference exactly one issuing authority* | *Operationaly there can not be a binding with more than one authority* | *Verification* | *Reject attestation* |
 | *IR-20* | *Every attestation SHALL contain exactly one unique attestation identifier* | *We need to ensure attestation uniqueness across the ecosystem* | *Issuance / Verification* | *Abort issuance / Reject attestation* |
 
@@ -1067,7 +1063,7 @@ Draft of the PoR example is available in [poa-pox-por-sd-jwt-sample.json](../../
 | principal | object | YES |
 | representative | object | YES |
 | represented_entity | object | YES |
-| mandate | object | YES |
+| power | object | YES |
 | legal_basis | string | YES |
 | scope | array | YES |
 | restrictions | object | YES |
@@ -1211,14 +1207,14 @@ Once revoked, the attestation SHALL NOT regain it's valid status.
 
 ### 8.5 Suspension
 
-Some jurisdictions permit temporary suspension of delegated authority. Where supported, suspension SHALL indicate that the mandate temporarily cannot be exercised. During suspension the attestation SHALL be treated as invalid.
+Some jurisdictions permit temporary suspension of delegated authority. Where supported, suspension SHALL indicate that the power temporarily cannot be exercised. During suspension the attestation SHALL be treated as invalid.
 
 ### 8.6 Revocation Triggers
 
 | Event | Revocation Requirement |
 | --- | --- |
-| Principal withdraws mandate | SHALL |
-| Mandate expires by law | SHALL |
+| Principal withdraws power | SHALL |
+| Power expires by law | SHALL |
 | Company dissolved | SHALL |
 | Representative leaves organization | SHALL |
 | Representative dies | SHALL |
@@ -1318,7 +1314,7 @@ Audit records SHALL be protected against unauthorized modification.
 
 | Code | Description |
 | --- | --- |
-| PRIVILEGE_WITHDRAWN | Mandate withdrawn. |
+| PRIVILEGE_WITHDRAWN | Power withdrawn. |
 | ORGANIZATION_DISSOLVED | Company dissolved. |
 | EMPLOYMENT_TERMINATED | Representative left organization. |
 | COURT_ORDER | Judicial decision. |
@@ -1441,7 +1437,7 @@ Authorization Decision
 Revocation / Expiration
 ```
 
-The lifecycle SHALL terminate immediately when the attestation expires, is revoked, or the underlying mandate ceases to exist.
+The lifecycle SHALL terminate immediately when the attestation expires, is revoked, or the underlying power ceases to exist.
 
 ### 9.9 Typical Business Use Cases
 
@@ -1458,7 +1454,7 @@ A Power of Attorney and Power of Representation MAY be used in cross-border busi
 - financial reporting;
 - legal representation.
 
-The Relying Party SHALL evaluate whether the presented mandate authorizes the requested business transaction.
+The Relying Party SHALL evaluate whether the presented power authorizes the requested business transaction.
 
 ### 9.10 Presentation Requirements
 
@@ -1473,7 +1469,7 @@ Wallets SHALL support user consent prior to disclosure. Wallets SHOULD support s
 Before presenting a Power of Attorney or Power of Representation, the Holder SHALL:
 
 - verify that the attestation is still valid;
-- verify that the requested transaction falls within the mandate scope;
+- verify that the requested transaction falls within the power scope;
 - consent to disclosure;
 - protect private cryptographic keys.
 
@@ -1481,7 +1477,7 @@ The Holder SHOULD minimize disclosure of unnecessary attributes. The Holder SHAL
 
 ### 9.12 Authorization Decision
 
-After successful verification, the Relying Party MAY authorize the requested transaction. Authorization SHALL depend upon attestation validity, issuer trust, business policy, legal requirements and mandate scope.
+After successful verification, the Relying Party MAY authorize the requested transaction. Authorization SHALL depend upon attestation validity, issuer trust, business policy, legal requirements and power scope.
 
 Possession of a valid attestaion SHALL NOT automatically imply authorization. Business-specific policies MAY impose additional conditions.
 
@@ -1541,7 +1537,7 @@ Power of Attorney and Power of Representation attestations are intended for cros
 
 ### 9.19 Operational Recommendations
 
-Issuers MUST automate revocation and synchronize mandate changes with authentic sources.
+Issuers MUST automate revocation and synchronize power changes with authentic sources.
 
 Issuers MAY issue short-lived attestation whenever needed.
 
@@ -1551,7 +1547,7 @@ Relying Parties SHOULD cache trust anchors, perform online status checks wheneve
 
 ### 9.20 Conformance
 
-An implementation claiming conformance with this Rulebook SHALL implement attestation presentation, issuer trust verification, signature validation, attestation status verification, validity checks, mandate scope evaluation and authorization decision processing.
+An implementation claiming conformance with this Rulebook SHALL implement attestation presentation, issuer trust verification, signature validation, attestation status verification, validity checks, power scope evaluation and authorization decision processing.
 
 Selective disclosure support is RECOMMENDED. Offline presentation support is OPTIONAL unless explicitly required by the applicable deployment profile.
 
@@ -1687,11 +1683,11 @@ The order MAY vary provided that equivalent security guarantees are achieved.
 
 Where issuance of a Power of Attorney or Power of Representation depends on information obtained from an Authentic Source, the Issuer SHALL ensure that the Authentic Source is authoritative for the relevant information, the retrieved information is current at the time of issuance, the information has not been altered during transmission and access to the Authentic Source is appropriately authenticated and authorized.
 
-Examples include Business Registers, Population Registers, Tax Registers, Professional Registers, Court Registers and National Mandate Registers.
+Examples include Business Registers, Population Registers, Tax Registers, Professional Registers, Court Registers, etc.
 
 ### 10.12 Trust in Supporting Evidence
 
-A Power of Attorney MAY be based upon additional supporting evidence such as notarized documents, court decisions, organizational resolutions, shareholder resolutions, employment contracts or professional licenses.
+A Power of Attorney MAY be based upon additional supporting evidence such as public documents, court decisions, organizational resolutions, shareholder resolutions, employment contracts or professional licenses.
 
 Where such evidence contributes to the issuance decision, the Issuer SHOULD maintain auditable references to that evidence. The evidence itself SHOULD NOT be embedded within the attestation.
 
@@ -1699,7 +1695,7 @@ Where such evidence contributes to the issuance decision, the Issuer SHOULD main
 
 A Relying Party SHOULD recognize issuers established in other Member States provided that the issuer is trusted, the applicable trust anchor is recognized, attestation validation succeeds and no national legal restrictions prohibit acceptance.
 
-This Rulebook does not override national legislation governing legal recognition of mandates.
+This Rulebook does not override national legislation governing legal recognition of powers.
 
 ### 10.14 Trust Metadata
 
