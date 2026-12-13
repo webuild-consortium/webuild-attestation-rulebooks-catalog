@@ -26,7 +26,7 @@
     "facts": [
       {
         "id": "revenue-2023",
-        "concept": "Operating Revenue",
+        "concept": "Revenue",
         "value": 112212120,
         "unit": "EUD",
         "period_start": "2023-01-01",
