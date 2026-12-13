@@ -1,0 +1,27 @@
+{
+  "credentials": [
+    {
+      "id": "ebwoid_credential",
+      "format": "dc+sd-jwt",
+      "meta": { "vct_values": ["uri:eu.ebw.oid.1"] },
+      "claims": [
+        {"path": ["attestation_legal_category"], "values": ["PUB-EAA", "QEAA"] },
+        {"path": ["id"]},
+        {"path": ["name"]},
+        {"path": ["date_of_expiry"]},
+        {"path": ["issuing_authority"]},
+        {"path": ["issuing_country"]},
+        {"path": ["status"]}
+      ],
+      "claim_sets": [
+        {"claim": "id", "required": true},
+        {"claim": "name", "required": true},
+        {"claim": "attestation_legal_category", "required": true},
+        {"claim": "date_of_expiry", "required": true},
+        {"claim": "issuing_authority", "required": true},
+        {"claim": "status", "required": false}
+      ]
+    }
+  ]
+}
+
