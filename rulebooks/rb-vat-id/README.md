@@ -383,7 +383,7 @@ No conditional metadata are defined for this attestation type.
 
 | **field name** | **Allowed values** | **Meaning** | **Source / vocabulary** | **Notes / extensibility** |
 | --- | --- | --- | --- | --- |
-| VAT_registered_unit.economic_activity_type. nomenclature | NACE, NACE-BEL, CZ‑NACE, DB07, WZ, KAD, CNAE, NAF, NKD, ATECO, TEAOR, SBI, ONACE, PKD, CAE, CAEN, SKD, OKEC, TOL, SNI, UK SIC, NOGA | Each name refers to the local adaptation of the NACE list. | [Overview of alternative nomenclatures](#81-list-of-alternative-nace-codes) | List SHOULD be used or refer to NACE closest alternative |
+| VAT_registered_unit.economic_activity. nomenclature | NACE, NACE-BEL, CZ‑NACE, DB07, WZ, KAD, CNAE, NAF, NKD, ATECO, TEAOR, SBI, ONACE, PKD, CAE, CAEN, SKD, OKEC, TOL, SNI, UK SIC, NOGA | Each name refers to the local adaptation of the NACE list. | [Overview of alternative nomenclatures](#81-list-of-alternative-nace-codes) | List SHOULD be used or refer to NACE closest alternative |
 
 ### 4.5 Integrity rules
 
@@ -394,7 +394,7 @@ No conditional metadata are defined for this attestation type.
 | VP2 | If any 'validity_Period' overlaps with another validity period the attestation SHALL NOT be issued | Validity periods may not overlap because this should not happen and might create problems for relying parties. This rule also takes care of the issue of multiple validity periods without an enddate |  |
 | VP3 | If 'VAT_registered_unit. validity_Period.end_Date' < issuer. attestation_issuing_date - 5 years | Old validity periods are not relevant to relying parties, the limit of 5 years should be used as a rule of thumb |  |
 | VP4 | If there is more than one 'VAT_registered_unit.validity_Period' the issuer MAY omit older validity_Periods | Issuers have the freedom to omit older validity periods, when they find they are not relevant |  |
-| EA1 | If ('VAT_registered_unit. Economic_Activity_Type.ID' AND 'VAT_registered_unit. Economic_Activity_Type.Nomenclature <>"NACE")  is equal ('VAT_registered_unit. Economic_Activity_Type.ID' AND 'VAT_registered_unit. Economic_Activity_Type.Nomenclature == "NACE") Then 'VAT_registered_unit.Economic_Activity_Type.Nomenclature SHOULD be "NACE" | The default Nomenclature is NACE, if the ID in the local Nomenclature directly relates to the NACE ID, the NACE ID and TYPE SHOULD be used. | Issuers SHOULD implement a tranlation table to create mostly NACE codes |
+| EA1 | If ('VAT_registered_unit. Economic_Activity.ID' AND 'VAT_registered_unit. Economic_Activity.Nomenclature <>"NACE")  is equal ('VAT_registered_unit. Economic_Activity.ID' AND 'VAT_registered_unit. Economic_Activity.Nomenclature == "NACE") Then 'VAT_registered_unit.Economic_Activity.Nomenclature SHOULD be "NACE" | The default Nomenclature is NACE, if the ID in the local Nomenclature directly relates to the NACE ID, the NACE ID and TYPE SHOULD be used. | Issuers SHOULD implement a tranlation table to create mostly NACE codes |
 | XB1 | If ('issuing_country' is not in EU Then  'registered_eu_ cross_border_transactions' SHOULD be false | Only countries in the EU can take part in the registered_eu_ cross_border_transactions |
 
 
@@ -442,10 +442,10 @@ The VAT-ID attestation uses the SD-JWT VC format to allow for selective disclosu
 | VAT_registered_unit. address.post_name | address.post_name | String | .. | MUST |
 | VAT_registered_unit. address.admin_unit_L1 | address.admin_unit_L1 | String | .. | MUST |
 | VAT_registered_unit. address.admin_unit_L2 | address.admin_unit_L2 | String | .. | MUST |
-| VAT_registered_unit. economic_activity_type | economic_activity_type | Array | .. | MUST |
-| VAT_registered_unit. economic_activity_type. nomenclature | economic_activity_type. nomenclature | String one of(NACE, NACE-BEL, CZ‑NACE, DB07, WZ, KAD, CNAE, NAF, NKD, ATECO, TEAOR, SBI, ONACE, PKD, CAE, CAEN, SKD, OKEC, TOL, SNI, UK SIC, NOGA) | .. | MUST NOT |
-| VAT_registered_unit. economic_activity_type. id | economic_activity_type.id | String | .. | MUST |
-| VAT_registered_unit. economic_activity_type. description | economic_activity_type. description | object ("language code BCP-47": "description") | .. | MUST |
+| VAT_registered_unit. Economic_Activity | Economic_Activity | Array | .. | MUST |
+| VAT_registered_unit. Economic_Activity. nomenclature | Economic_Activity. nomenclature | String one of(NACE, NACE-BEL, CZ‑NACE, DB07, WZ, KAD, CNAE, NAF, NKD, ATECO, TEAOR, SBI, ONACE, PKD, CAE, CAEN, SKD, OKEC, TOL, SNI, UK SIC, NOGA) | .. | MUST NOT |
+| VAT_registered_unit. Economic_Activity. id | Economic_Activity.id | String | .. | MUST |
+| VAT_registered_unit. Economic_Activity. description | Economic_Activity. description | object ("language code BCP-47": "description") | .. | MUST |
 | issuer.authentic_source_country | issuer.authentic_source_country | String (ISO 3166-1 alpha-2) | .. | MUST NOT |
 | issuer.vat_id_authenticsource | issuer.vat_id_authenticsource | String | .. | MUST NOT |
 | issuer.country | issuer.country | String | .. | MUST NOT |
