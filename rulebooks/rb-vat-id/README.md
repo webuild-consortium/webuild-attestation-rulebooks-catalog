@@ -7,6 +7,7 @@ Category: QEAA or PuB-EAA, as stated in `attestation_legal_category`
 
 | Version | Date | Description |
 |---------|------------|------------|
+| 4 |14-12-2026 | Updated with several minor changes see log |
 | 3 |23-11-2026 | Removed Display, Removed Issuer, Changed name to VAT Registered Unit |
 | 1.0 |08-10-2026 | Removed Display |
 | 0.99 | 05-10-2026 | Restructured onto the generic WE BUILD attestation rulebook template (11 chapters). No normative content removed. |
@@ -425,14 +426,14 @@ The VAT-ID attestation uses the SD-JWT VC format to allow for selective disclosu
 | VAT_registered_unit.organisation_type | organisation_type | Object | ... | MUST |
 | VAT_registered_unit.address | VAT_registered_unit_address | Object | ... | MUST |
 | VAT_registered_unit. registered_eu_cross_border_transactions | registered_eu_cross_ border_transactions | Boolean | .. | MUST NOT |
-| VAT_registered_unit. economic_operator.legal_person. legal_identifier | legal_identifier | String | .. | MUST |
-| VAT_registered_unit. economic_operator.legal_person. legal_name | legal_name | String | .. | MUST |
+| VAT_registered_unit. economic_operator.legal_person. legal_identifier | legal_identifier | String | .. | MUST  |
+| VAT_registered_unit. economic_operator.legal_person. legal_name | legal_name | String | .. | MUST  |
 | VAT_registered_unit. economic_operator.natural_person. family_name | family_name | String | .. | MUST |
-| VAT_registered_unit. economic_operator.natural_person. given_name | given_name | String | .. | MUST |
-| VAT_registered_unit. economic_operator.natural_person. birth_date | birth_date | String (ISO 8601 YYYY-MM-DD) | .. | MUST |
+| VAT_registered_unit. economic_operator.natural_person. given_name | given_name | String | .. | MUST  |
+| VAT_registered_unit. economic_operator.natural_person. birth_date | birth_date | String (ISO 8601 YYYY-MM-DD) | .. | MUST  |
 | VAT_registered_unit. economic_operator.natural_person. birth_place | birth_place | String | .. | MUST |
 | VAT_registered_unit. economic_operator.natural_person. tin | tin | String | .. | MUST |
-| VAT_registered_unit. economic_operator.natural_person. epersonal_administrative_number | personal_administrative_number | String | .. | MUST |
+| VAT_registered_unit. economic_operator.natural_person. personal_administrative_number | personal_administrative_number | String | .. | MUST |
 | VAT_registered_unit. validity_period.start_date | validity_period.start_date | String (ISO 8601 YYYY-MM-DD) | .. | MUST NOT |
 | VAT_registered_unit. validity_period.end_date | validity_period.end_date | String (ISO 8601 YYYY-MM-DD) | .. | MUST NOT |
 | VAT_registered_unit. address.po_box | address.po_box | String | .. | MUST |
