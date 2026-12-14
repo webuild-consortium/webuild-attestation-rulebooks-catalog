@@ -358,9 +358,24 @@
             "NL"
           ]
         },
+        "country": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$",
+          "description": "ISO 3166-1 alpha-2 country code of the issuer.",
+          "examples": [
+            "NL"
+          ]
+        },
         "vat_id_authentic_source": {
           "type": "string",
           "description": "Authoritative source maintaining VAT registration information.",
+          "examples": [
+            "Ministerie van Financiën - Belastingdienst"
+          ]
+        },
+        "issuing_authority": {
+          "type": "string",
+          "description": "Issuing authority ",
           "examples": [
             "Ministerie van Financiën - Belastingdienst"
           ]
