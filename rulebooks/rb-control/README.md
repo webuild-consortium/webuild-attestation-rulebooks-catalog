@@ -891,7 +891,7 @@ controller:
   }
 }
 ```
-Sample payloads are provided under `../data-schemas/sd-jwt/sample-data/control-sd-jwt-sample.json`
+Sample payloads are provided under `../../data-schemas/sd-jwt/sample-data/control-sd-jwt-sample.json`
 
 ### 5.2 ISO/IEC 18013-5-compliant encoding
 

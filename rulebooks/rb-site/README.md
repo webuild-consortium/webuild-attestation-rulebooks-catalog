@@ -566,7 +566,7 @@ The following is a non-normative example of a Site Attestation SD-JWT VC payload
   }
 }
 ```
-Sample payloads are provided under  ../data-schemas/sd-jwt/sample-data/site-attestation-sd-jwt-sample.json
+Sample payloads are provided under ../../data-schemas/sd-jwt/sample-data/site-sd-jwt-sample.json
 
 ### 5.2 ISO/IEC 18013-5-compliant encoding
 

@@ -2,7 +2,6 @@
   "vct": "https://credentials.webuild.eu/power-of-x/v7",
   "name": "WE BUILD Power of X",
   "description": "Type Metadata for WE BUILD Power of X credentials",
-  "extends": null,
   "display": [
     {
       "lang": "en",

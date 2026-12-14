@@ -524,7 +524,7 @@ Here is a non-normative example payload reflecting the new model:
   }
 }
 ```
-Sample payloads are provided under ../data-schemas/sd-jwt/sample-data/contact-person-sd-jwt-sample.json
+Sample payloads are provided under ../../data-schemas/sd-jwt/sample-data/contact-person-sd-jwt-sample.json
 
 ### 5.2 ISO/IEC 18013-5-compliant encoding
 
