@@ -25,6 +25,7 @@ Category: non-qualified EAA, QEAA or PuB-EAA, see section 3.1
 | 1.1 | 2026-10-02 | Restructured onto the generic WE BUILD attestation rulebook template (11 chapters). No normative content removed. |
 | 1.2 | 2026-11-06 | Content aligned with version 0.8. Values that version 1.1 added are replaced with the version 0.8 content, the removed sentences of the old section 1.2 are restored, and section references use the new chapter numbers. |
 | 1.3 | 2026-12-11 | Introduces new rulebook format |
+| 1.3.1 | 2026-12-11 | Fixed typos, added terminology |
 
 **Written against:** ARF version 3.0.0, WE BUILD template version 1.0 (generic)
 
@@ -219,7 +220,7 @@ B2G: Representation before public authorities (e.g., submitting tax reporting, s
 Legal Proceedings: representation against 3rd parties, public sector and other relying parties, accepting service of documents and in most cases directly through personal actions as personal Affair while taking action / decisions on behalf of a company or organsation. 
 
 
-> Example
+> Human Readable Example (later covered in credentials) 
 >
 > This attestation enables a relying party (e.a. a tax authority) to verify, in a human-readable presentation (the underlying data format remains machine-readable, see chapter 5), that the holder (e.g. a tax advisor) is
 > authorised to act in a specific project role (e.g. to file a tax declaration on behalf of a company in a another EU member state). 
@@ -410,6 +411,7 @@ This Rulebook adopts terminology defined by the European Digital Identity Regula
 | Validity | Time interval during which the PoR or PoA may be exercised. |
 | Revocation | Withdrawal of delegated authority. |
 | economic operator | wider definition which is either a natural person (also soletrader) or a legal entity |
+| Power of X | wider definition which includes all possible formats like PoA, PoR and PoE (might later also be extended to use for AI / AI Agents like PoAI)  |
 
 
 This document uses the terminology specified in Annex 1 of the ARF.
@@ -925,7 +927,7 @@ The Grantor is the natural person that holds de PoR or PoA that entitles the emp
 | *ProxyPowerScope.Grantor.BirthPlace* | *TBD* | *The country as an alpha-2 country code as specified in ISO 3166-1, or the state, province, district, or local area or the municipality, city, town, or village where the user to whom the person identification data relates was born.* | *alpha-2 country code as specified in ISO 3166-1* | *BE* |
 | *ProxyPowerScope.Grantor.Nationality* | *TBD* | *One or more alpha-2 country codes as specified in ISO 3166-1, representing the nationality of the user to whom the person identification data relates.* | *BE* |
 
-#### Domain 3.3.2 Service Access
+#### Domain 3.3.3 Service Access
 
 Relying parties that provide online services that require some evidence of representation capabilities that enables the user to access an online service and / or operate within its boundaries.
 
