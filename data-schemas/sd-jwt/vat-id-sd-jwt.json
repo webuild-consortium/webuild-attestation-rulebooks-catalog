@@ -7,10 +7,10 @@
   "properties": {
     "vct": {
       "type": "string",
-      "const": "uri:eu.eudi.vat.3",
+      "const": "uri:eu.eudi.vat.4",
       "description": "Credential type identifier for an EUDI VAT ID Attestation.",
       "examples": [
-        "uri:eu.eudi.vat.3"
+        "uri:eu.eudi.vat.4"
       ]
     },
     "attestation_legal_category": {
