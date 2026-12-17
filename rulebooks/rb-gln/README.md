@@ -55,6 +55,8 @@ Category: non-qualified EAA
   * [5.3 W3C Verifiable Credentials Data Model-based encoding](#53-w3c-verifiable-credentials-data-model-based-encoding)
   * [5.4 Mapping of attestation attributes](#54-mapping-of-attestation-attributes)
 - [6 Protocols](#6-protocols)
+  * [6.1 Issuance](#61-issuance)
+  * [6.2 Presentation](#62-presentation)
 - [7 Issuance](#7-issuance)
   * [7.1 Binding](#71-binding)
   * [7.2 Issuance Policy](#72-issuance-policy)
@@ -589,8 +591,7 @@ For examples of the credentials in the credential chain (Section 4), see Section
 
 ### 5.2 ISO/IEC 18013-5-compliant encoding
 
-ISO/IEC 18013-5 (also called mdoc) is out of scope for this Rulebook, as offline proximity
-presentation is not a current requirement for the GLN Number attestation.
+**Out of scope** for this Rulebook, as it is not required. Offline proximity presentation is not a current requirement for the CompanyInfo attestation.
 
 ### 5.3 W3C Verifiable Credentials Data Model-based encoding
 
@@ -884,9 +885,16 @@ The following table summarizes where each attribute of the general data model (S
 
 ## 6 Protocols
 
+### 6.1 Issuance
+
 This attestation is issued using OpenID for Verifiable Credential Issuance
-[OpenID4VCI] and presented using OpenID for Verifiable Presentations [OpenID4VP], both
-as profiled by [HAIP].
+[OpenID4VCI], as profiled by [HAIP].
+
+### 6.2 Presentation
+
+This attestation is presented using OpenID for Verifiable Presentations [OpenID4VP].
+Only remote presentation is in scope, consistent with chapter 5, which records the
+mdoc encoding as out of scope.
 
 ## 7 Issuance
 
@@ -896,15 +904,12 @@ This is a fundamental security requirement that prevents credential theft and en
 **What it is:** Where the attestation is device-bound (see table below), the Holder's wallet **MUST** perform a "proof-of-possession" challenge to prove it controls a specific private key. The Attestation Provider then embeds the corresponding public key into the attestation payload before signing it.
 **Why it matters:** This process creates a permanent, cryptographic link between the attestation and the Holder's wallet. During presentation (as described in Chapter 9), a Relying Party can then challenge the presenting wallet to prove it still controls that same private key. This verification step makes stolen or copied attestation files useless to a thief, as they will not have the required private key.
 
-| Field | Value | Source |
-| --- | --- | --- |
-| Device-bound | MAY | EW-DM-12-038 |
-| Cryptographically bound to | none | EW-DM-12-032 |
-| Relying Party must also verify a PID | no | EW-DM-12-031 |
-| Binding subject | legal person, the entity whose beneficial owners are attested | [AMLR 2024/1624] Article 62 |
-
-Holder binding is expressed through the `cnf` claim recorded in section 4.1, where it
-is used.
+| Field                                | Value        | Source         |
+|--------------------------------------|--------------|----------------|
+| Device-bound                         | MAY          | EW-DM-12-038   |
+| Cryptographically bound to           | none         | EW-DM-12-032   |
+| Relying Party must also verify a PID | no           | EW-DM-12-031   |
+| Binding subject                      | legal person | EW-DM-12-038   |
 
 ### 7.2 Issuance Policy
 
@@ -912,52 +917,46 @@ An Issuance Policy defines the minimum rules, policies, and procedures that any 
 For transparency and to allow Relying Parties to programmatically assess their trust in the attestation, each Attestation Provider **SHALL** publish their terms and conditions, a generic Trust Services Policy, and an EAA Policy (per attestation type) in accordance with **[ETSI TS 119 471]**. These policies must be accepted by the Holder upon receipt of the attestation.
 This section references key concepts from **[ETSI TS 119 471]** and **[ETSI TS 119 461]**. The most critical issuance concepts for a rulebook author to understand and specify are explained below:
 
-#### **1. Core Issuer Obligations**
+#### 7.2.1. Core Issuer Obligations**
 
 Any entity acting as an authorized Attestation Provider under this rulebook **SHALL** comply with the following general obligations:
 **Issuance Basis and Timestamping:** The Provider **SHALL** issue the attestation based on information and supporting documentation that is valid and accurate at the exact moment of issuance. A timestamp of issuance (iat in SD-JWT VC) **MUST** be included in each attestation. This enables a Relying Party to not only verify the attestation's temporal validity but also to correctly validate the Attestation Provider's trust status as it was at the moment of issuance (e.g., by checking against a historical Trust List).
 **Data Currency and Revocation:** The Provider is responsible for the ongoing accuracy of the attested information. The Provider **MUST** immediately revoke the attestation if any change occurs that affects the validity or accuracy of the underlying data.
 
-#### **2. Identity and Attribute Proofing (as per ETSI TS 119 461)**
+#### 7.2.2. Identity and Attribute Proofing (as per ETSI TS 119 461)**
 
 This refers to the rigor with which the Attestation Provider verifies the information before issuing the attestation. The level of trust a Relying Party can place in an attestation depends directly on the quality of this proofing process.
 **Identity Proofing:** This is the process of verifying the identity of the subject. For example, for registered legal entities in a national register, this **MUST** involve verifying its active registration in the respective register.
 **Attribute Proofing:** This is the process of verifying the specific claims (attributes) being attested. The Provider **MUST** verify the attributes against a designated authentic data source (as defined by the author below).
 
-#### **3. Architectural Pattern for EAA Provider Trust**
+#### 7.2.3. Architectural Pattern for EAA Provider Trust**
+
 To enable the EAA Provider to implement the basic verification steps described in Chapter 9, the following general issuer obligations apply to all EAA Providers:
 * EAA Provider SHALL make the key it signs with verifiable through the trust framework of chapter 10.
 * Issuer obligation differ for the different trust mechanisms
 
-##### Attestation Chaining (Issuer Component with Access Certificate)
-1.  **Provider Identity Credential:** The EAA Provider **MUST** possess an **Access Certificate** issued by a Qualified Trust Service Provider (QTSP). This certicate already contain a `signing_key` parameter holding the public key the Provider uses to sign the issued EAAs.
-2.  **Trust Chaining Mechanism:** The EAA Provider **MUST** include their access certificate in the header of every EAA they issue. This allows a Relying Party to verify the EAA signature using the public key from the embedded access certificate and then verify the access certificate itself against the eIDAS Trusted List.
+##### 7.2.3.1 EUDI Attestation Chaining (Issuer Component with Access Certificate)
 
-###### Attestation Chaining (EBW with EBWOID)
-1.  **Provider Identity Credential:** The EAA Provider **MUST** possess their own European Business Wallet Owner Identity (EBWOID), issued by a Qualified Trust Service Provider (QTSP). To be authorized to sign and issue other EAAs, this EBWOID **MUST** contain a `signing_key` parameter holding the public key the Provider uses to sign the issued EAAs.
+**Out of scope** for this Rulebook, as it is not required.
+
+##### 7.2.3.2 EBW Attestation Chaining (EBW with EBWOID)
+2. **Provider Identity Credential:** The EAA Provider **MUST** possess their own European Business Wallet Owner Identity (EBWOID), issued by a Qualified Trust Service Provider (QTSP). To be authorized to sign and issue other EAAs, this EBWOID **MUST** contain a `signing_key` parameter holding the public key the Provider uses to sign the issued EAAs.
 2.  **Trust Chaining Mechanism:** The EAA Provider **MUST** include their own EBWOID (or a reference/chain to it) in the header of every EAA they issue. This allows a Relying Party to verify the EAA signature using the public key from the embedded EBWOID, and then verify the EBWOID itself against the eIDAS Trusted List.
 
-##### QSEAL
-[to be described]
+##### 7.2.3.3 QSEAL
 
-##### to be defined according to ADR#336
-[to be described]
+**Out of scope** for this Rulebook, as it is not required.
+
+##### 7.2.3.4 Registry Call via AuthZEN API
+**Out of scope** for this Rulebook, as it is not required.
 
 #### **4. Batch Issuance (Protocol Optimization)**
-This is a technical efficiency and privacy feature defined in the underlying OpenID4VCI protocols.
-**What it is:** A technical capability allowing a Wallet to request, and an Attestation Provider to issue, multiple credentials simultaneously in a single API interaction, rather than requiring separate network connections for each credential.
-**Application to this Rulebook:** For unique, long-lived business attestations, batch issuance is typically **Optional** or **Not Applicable**, as these credentials do not require multi-copy anonymity and are issued on a one-off basis.
-
-When issuing a GLN Attestation, the Issuer SHALL comply with the following obligations.
-
+**Out of scope** for this Rulebook, as it is not required.
 
 ### 7.3 Lifecycle management
 
-- The attestation is issued by the legal entity itself in the EAA case, or by a QTSP
-  or authorised competent body in the QEAA case, as recorded in section 7.3.
+- The attestation is issued by the legal entity itself in the EAA case
 - Revocation and suspension triggers are recorded in chapter 8.
-- Where beneficial ownership changes, a superseding attestation is issued and the
-  previous one revoked, as described in chapter 8.
 
 ### 7.4 Embedded disclosure policy
 
@@ -992,17 +991,9 @@ the following steps SHALL be performed:
 *   Ensure that the presenter has not submitted a copied or replayed attestation
 *   Validate that the presented attestation was issued to this exact presenting wallet instance.
 
-*Primary use cases:*
-- Bank KYC for Corporate Account Opening (per AMLR Articles 20-25)
-- Supplier Onboarding (KYS with UBO Transparency)
-- Regulatory Submission for company to Transparency Register  ( Proposed Implementing Act dated 26/11/2025)
-- Regulatory Reporting for company (Transparency Register Cross-Reference)
-- Ongoing Monitoring (AMLR Article 25)
-
 ### 9.1. Relying Party Role ( RP Instance - EUDI Wallet)
 
-[AUTHOR] Add obligations specific to this attestation type below. Do not edit the
-list above.
+**Out of scope** for this Rulebook, as it is not required.
 
 ### 9.2. EBW Relying Party Role ( EBW Wallet - EBW Wallet)
 
@@ -1079,7 +1070,7 @@ The trust anchor for this attestation is obtained as described in the branch bel
 that corresponds to its legal category. The trust anchor location applies in either
 case.
 
-**PID, QEAA, PuB-EAA and attestations resolved via Trusted Lists**
+**QEAA  resolved via Trusted Lists**
 
 The trust anchor is obtained from a Trusted List, as described in section 6.6.3.6
 of the ARF main document. The Provider may sign the attestation with an
@@ -1090,13 +1081,7 @@ that certificate rather than the attestation directly.
 
 ## 10.1. Relying Party Role ( RP Instance - EUDI Wallet)
 
-The trust anchor is not obtained from a Trusted List of qualified trust service
-providers. It is obtained as follows: [CONSORTIUM DEFAULT MECHANISM, TO AGREE].
-Authorisation of the Provider to issue this attestation type is then verified by
-[PROCEDURE].
-
-A Wallet Unit MAY verify Provider authorisation using the mechanism described in
-ISSU_34 of Topic 10 of Annex 2 of the ARF.
+**Out of scope** for this Rulebook, as it is not required.
 
 ## 10.2 EBW Relying Party Role ( EBW Wallet - EBW Wallet)
 
@@ -1117,10 +1102,10 @@ In this model, trust is not directly established from the TLoL to the EAA, but i
 Following successful cryptographic verification, the authorisation of the Provider to issue this specific type of attestation is a business-level decision for the Relying Party, based on its own internal policies and trust lists.
 
 ### 10.2.2 QSEAL
-[to be described]
+**Out of scope** for this Rulebook, as it is not required.
 
 ### 10.2.3 to be defined according to ADR#336
-[to be described]
+**Out of scope** for this Rulebook, as it is not required.
 
 **Trust anchor location**
 
@@ -1128,16 +1113,6 @@ The attribute or metadata carrying the trust anchor location contains at least t
 URL at which a machine-readable version can be found or looked up.
 
 **Deployment profile**
-
-For QEAAs, trust is established through the X.509 Public Key Infrastructure (PKI) and the applicable Trust List of Licensees (TLOL).
-The issuer's certificate chain, including the intermediate certificate contained in the QEAA header, SHALL be validated up to a trusted root certificate. This validation SHALL be performed using the applicable TLOL, taking into account the trust list state applicable at the time of issuance.
-
-Successful certificate chain validation establishes that:
-- the issuer's certificate was recognized within the applicable trust framework;
-- the issuer's identity has been validated by the supervisory authority during inclusion in the TLOL; and
-- the issuer satisfies the trust requirements applicable to QEAAs.
-
-In addition, the Relying Party MAY apply further authorization checks based on its internal policies, such as maintaining a whitelist of accepted QEAA providers.
 
 For EAAs, trust is established through a cryptographic chain anchored in the Electronic Business Wallet Owner Identity Document (EBWOID).
 The EBWOID SHALL be included in the header of every EAA. During EBWOID issuance, the EBWOID provider verifies that the public key contained in the EBWOID is owned by the Electronic Business Wallet (EBW) owner.

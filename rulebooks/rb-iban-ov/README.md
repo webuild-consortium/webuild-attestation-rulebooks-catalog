@@ -1,6 +1,6 @@
 # Attestation Rulebook for attestations of type IBAN Ownership Verification
 
-Category: non-qualified EAA, S-EAA or QEAA
+Category: S-EAA, non-qualified EAA or QEAA
 
 * Author(s):
   * [Ricky Lamberty, Robert Bosch GmbH]
@@ -24,8 +24,8 @@ Category: non-qualified EAA, S-EAA or QEAA
 | 1.1     | 2026-10-02 | Restructured onto the generic WE BUILD attestation rulebook template (11 chapters). No normative content removed. |
 | 1.2     | 2026-11-19 | Consistency fixes: natural persons in terminology (1.4), binding subject and issuance policy (7.1, 7.2) |
 | 1.3     | 2026-11-24 | Extension for S-EAA, schema and samples are synced now|
-| 1.3     | 2026-11-24 | Extension for S-EAA, schema and samples are synced now|
-| 1.4     | 2026-12-13 | Migrated to the current generic WE BUILD attestation rulebook template; attestation-specific normative content preserved. |
+| 1.4     | 2026-12-07 | Extension for QEAA, schema and samples are synced now|
+| 1.5     | 2026-12-13 | Migrated to the current generic WE BUILD attestation rulebook template; attestation-specific normative content preserved. |
 
 **Written against:** ARF version 3.0.0, WE BUILD template version 1.0 (generic)
 
@@ -136,6 +136,8 @@ capability. Other words such as 'will', 'is' and 'are' are statements of fact.
 | Natural Person | An individual human being. For IBAN-OV purposes, the account owner in the `person` case, including a natural person acting as a sole trader |
 | Sole Trader | A natural person operating a business who is registered in a national register. A sole trader is an example of the `person` case |
 | Owner Type | A discriminator attribute within *Account_Ownership* that explicitly identifies whether the account owner is a legal entity or a natural person. |
+| QTSP | A Qualified Trust Service Provider (QTSP) that may issue IBAN attestations upon explicit customer request. |
+
 | ISO 4217:2015 | International standard defining currency codes (e.g., EUR, USD, GBP) |
 | ISO 13616-1:2020 | International standard defining the IBAN format and validation rules |
 | ISO 9362:2022 | International standard defining the BIC/SWIFT code format |
@@ -271,8 +273,10 @@ account owner) and the **where & how** (the provider & metadata).
 
 This attestation type MAY be classified as:
 
-- **"EAA"** when issued by the bank (ASPSP) acting as an authorized issuer within the EUDI  framework according to ETSI 119 478.
 - **"S-EAA"** when the issuer is the legal entity itself. It issues based on company-owned or self-asserted information.
+- **"EAA"** when issued by the bank (ASPSP) acting as an authorized issuer within the EUDI  framework according to ETSI 119 478.
+- **"QEAA"** when issued by a Qualified Trust Service Provider (QTSP) meeting the requirements of the eIDAS Regulation and applicable standards (ETSI TS 119 472 / ETSI TS 119 478) within the EUDI framework.
+
 
 ### 3.2 Mandatory attributes
 
@@ -339,7 +343,7 @@ Metadata describes the attestation rather than its subject.
 | iat | The date and time when the verifiable credential was issued (ISO 8601) | DateTime |
 | exp | The date and time when the attestation expires (ISO 8601) | DateTime |
 | iss | The identifier of the issuing financial institution (ASPSP) that issued the attestation | String |
-| attestation_legal_category | Indicates the legal category of this attestation ("EAA" or "S-EAA") | String |
+| attestation_legal_category | Indicates the legal category of this attestation ("S-EAA", "EAA" or "QEAA") | String |
 | vct | A unique identifier (URL or URN) for the credential type, indicating which claims must be present and which can be selectively disclosed | String |
 | cnf | Cryptographic key binding element: confirmation claim carrying the public key of the Holder wallet as a JWK (RFC 7800) | Object |
 
@@ -686,8 +690,13 @@ The IBAN-OV attestation is issued by the bank (ASPSP) holding the account, eithe
 As "EAA"
 - The issuer is the bank (ASPSP) holding the account, for both the `entity` and the `person` case.
 - The account owner is the Holder of the attestation and is not its issuer.
-  As "S-EAA"
+
+As "S-EAA"
 - S-EAA: The issuer is the company holding the account.
+
+As "QEAA"
+- QEAA: The issuer is a Qualified Trust Service Provider (QTSP)
+
 
 - The issuer issues the attestation based on the information and supporting documentation available at the time of issuance.
 - The issuer is responsible for ensuring that the attested information remains accurate and
@@ -736,8 +745,6 @@ to be defined
 - The attestation is issued by the legal entity itself in the EAA case, or by a QTSP
   or authorised competent body in the QEAA case, as recorded in section 7.3.
 - Revocation and suspension triggers are recorded in chapter 8.
-- Where beneficial ownership changes, a superseding attestation is issued and the
-  previous one revoked, as described in chapter 8.
 
 ### 7.4 Embedded disclosure policy
 
@@ -934,8 +941,10 @@ Authorization of the issuer is subsequently determined in accordance with the Re
 | [OIDC] | Sakimura, N. et al., "OpenID Connect Core 1.0", OpenID Foundation. Available: https://openid.net/specs/openid-connect-core-1_0.html |
 | [RFC 2119] | RFC 2119, Key words for use in RFCs to Indicate Requirement Levels, S. Bradner, March 1997 |
 | [RFC 3339] | RFC 3339, Date and Time on the Internet: Timestamps, G. Klyne et al., July 2002 |
+| [RFC 7800] | RFC 7800, Proof-of-Possession Key Semantics for JSON Web Tokens (JWTs), M. Jones et al., April 2016 |
 | [RFC 8610] | RFC 8610, Concise Data Definition Language (CDDL): A Notational Convention to Express Concise Binary Object Representation (CBOR) and JSON Data Structures, H. Birkholz et al., June 2019 |
 | [RFC 8943] | RFC 8943, Concise Binary Object Representation (CBOR) Tags for Date, M. Jones et al., November 2020 |
 | [RFC 8949] | RFC 8949, Concise Binary Object Representation (CBOR), C. Bormann et al., December 2020 |
 | [SD-JWT VC] | SD-JWT-based Verifiable Credentials (SD-JWT VC). Available: https://datatracker.ietf.org/doc/draft-ietf-oauth-sd-jwt-vc/, version draft-ietf-oauth-sd-jwt-vc-09 |
 | [Topic 7] | ARF Annex 2 - Topic 7 - Attestation revocation and revocation checking. Available: https://eu-digital-identity-wallet.github.io/eudi-doc-architecture-and-reference-framework/latest/annexes/annex-2/annex-2-high-level-requirements/#a237-topic-7-attestation-revocation-and-revocation-checking |
+| [Token Status List] | OAuth Status List. draft-ietf-oauth-status-list-21. Available: https://www.ietf.org/archive/id/draft-ietf-oauth-status-list-21.html |

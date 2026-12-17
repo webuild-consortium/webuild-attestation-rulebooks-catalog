@@ -1,0 +1,51 @@
+{
+  "vct": "eu.we-build:iban-ov:1",
+  "iss": "https://bank.example.com",
+  "iat": 1736935200,
+  "exp": 1768471200,
+  "attestation_legal_category": "EAA",
+  "schema_version": "1.0",
+  "cnf": {
+    "jwk": {
+      "kty": "EC",
+      "crv": "P-256",
+      "x": "18wHLeIgW9wVN6VD1Txgpqy2LszYkMf6J8njVAibvhM",
+      "y": "-V4dS4UaLMgP_4fY4j8ir7cl1TXlFdAgcx55o7TkcSA"
+    }
+  },
+  "bank_account": {
+    "account_name": "Maria Müller Consulting",
+    "iban": "DE895007002407xxxxxx00",
+    "account_type": "CURRENT",
+    "account_currency": ["EUR"]
+  },
+  "account_ownership": {
+    "owner_type": "person",
+    "given_name": "Maria",
+    "surname": "Müller"
+  },
+  "account_provider": {
+    "provider_name": "Example Bank AG",
+    "legal_person_identifiers": [
+      {
+        "type": "EUID",
+        "value": "DE1212.HRB654321"
+      },
+      {
+        "type": "BIC",
+        "value": "DEUTDEDB"
+      }
+    ],
+    "provider_country": "DEU",
+    "bic_swift": "DEUTDEDB",
+    "national_bank_code": "50070024",
+    "nace_code": "64.19",
+    "clearing_number": "50070024"
+  },
+  "status": {
+    "status_list": {
+      "idx": 457,
+      "uri": "https://bank.example.com/status/iban-ov/2026"
+    }
+  }
+}
