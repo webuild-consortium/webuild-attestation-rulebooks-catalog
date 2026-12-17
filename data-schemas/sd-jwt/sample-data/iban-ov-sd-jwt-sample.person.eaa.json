@@ -15,7 +15,7 @@
   },
   "bank_account": {
     "account_name": "Maria Müller Consulting",
-    "iban": "DE895007002407xxxxxx00",
+    "iban": "DE89500700240700000000",
     "account_type": "CURRENT",
     "account_currency": ["EUR"]
   },
