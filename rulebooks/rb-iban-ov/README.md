@@ -681,29 +681,10 @@ An Issuance Policy defines the minimum rules, policies, and procedures that any 
 For transparency and to allow Relying Parties to programmatically assess their trust in the attestation, each Attestation Provider **SHALL** publish their terms and conditions, a generic Trust Services Policy, and an EAA Policy (per attestation type) in accordance with **[ETSI TS 119 471]**. These policies must be accepted by the Holder upon receipt of the attestation.
 This section references key concepts from **[ETSI TS 119 471]** and **[ETSI TS 119 461]**. The most critical issuance concepts for a rulebook author to understand and specify are explained below:
 
-
 The IBAN-OV attestation is issued by the bank (ASPSP) holding the account, either:
 
 - Within the RP registration process, or
 - Upon explicit request from the legal entity or natural person owning the IBAN account.
-
-As "EAA"
-- The issuer is the bank (ASPSP) holding the account, for both the `entity` and the `person` case.
-- The account owner is the Holder of the attestation and is not its issuer.
-
-As "S-EAA"
-- S-EAA: The issuer is the company holding the account.
-
-As "QEAA"
-- QEAA: The issuer is a Qualified Trust Service Provider (QTSP)
-
-
-- The issuer issues the attestation based on the information and supporting documentation available at the time of issuance.
-- The issuer is responsible for ensuring that the attested information remains accurate and
-  must immediately revoke the attestation if any change occurs that affects the validity or accuracy of the underlying data.
-- The issuer is responsible for ensuring that the device binding is assured
-  - ex. EUDI Wallet
-  - ex. EBW Wallet - always in the same wallet by onboarding
 
 #### 7.2.1. Core Issuer Obligations**
 
@@ -858,7 +839,7 @@ The trust anchor for this attestation is obtained as described in the branch bel
 that corresponds to its legal category. The trust anchor location applies in either
 case.
 
-**QEAA  resolved via Trusted Lists**
+**QEAA resolved via Trusted Lists**
 
 The trust anchor is obtained from a Trusted List, as described in section 6.6.3.6
 of the ARF main document. The Provider may sign the attestation with an
@@ -902,16 +883,11 @@ URL at which a machine-readable version can be found or looked up.
 
 **Deployment profile**
 
-For QEAAs, trust is established through the X.509 Public Key Infrastructure (PKI) and the applicable Trust List of Licensees (TLOL).
-The issuer's certificate chain, including the intermediate certificate contained in the QEAA header, SHALL be validated up to a trusted root certificate. This validation SHALL be performed using the applicable TLOL, taking into account the trust list state applicable at the time of issuance.
-
-Successful certificate chain validation establishes that:
-- the issuer's certificate was recognized within the applicable trust framework;
-- the issuer's identity has been validated by the supervisory authority during inclusion in the TLOL; and
-- the issuer satisfies the trust requirements applicable to QEAAs.
-
+**QEAA**
+This section references key concepts from **[ETSI TS 119 412-6]** and **[TS 119 472-1]**.
 In addition, the Relying Party MAY apply further authorization checks based on its internal policies, such as maintaining a whitelist of accepted QEAA providers.
 
+**EAA**
 For EAAs, trust is established through a cryptographic chain anchored in the Electronic Business Wallet Owner Identity Document (EBWOID).
 The EBWOID SHALL be included in the header of every EAA. During EBWOID issuance, the EBWOID provider verifies that the public key contained in the EBWOID is owned by the Electronic Business Wallet (EBW) owner.
 
