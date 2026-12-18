@@ -184,6 +184,8 @@ This attestation is categorised as a **non-qualified EAA**.
 
 This document defines the attribute `attestation_legal_category` which SHALL have the value `"non-qualified-EAA"`.
 
+The SD-JWT VC encoding of these attributes has a machine-readable JSON Schema; see [5.1](#51-sd-jwt-vc-based-encoding).
+
 ### 3.2 Mandatory attributes
 
 | **Data Identifier** | **Semantic Reference** | **Definition** | **Data type** | **Example value** |
@@ -254,6 +256,11 @@ The SCA-User attestation supports the SD-JWT VC format as specified in [SD-JWT V
 **VCT (Verifiable Credential Type):** `https://issuer.bank.cz/credentials/sca/user/1.0`
 (issuer-specific; MUST extend `https://webuildconsortium.eu/sca/sca-user/1.0` via `"extends"` and
 `"extends#integrity"` claims in VCT metadata)
+
+The machine-readable JSON Schema of the resolved claim set is published in this catalogue at
+[`data-schemas/sd-jwt/sca-user-sd-jwt.json`](../../data-schemas/sd-jwt/sca-user-sd-jwt.json),
+with a sample at
+[`data-schemas/sd-jwt/sample-data/sca-user-sd-jwt-sample.json`](../../data-schemas/sd-jwt/sample-data/sca-user-sd-jwt-sample.json).
 
 **Note:** SCA-User does NOT support selective disclosure. All claims are non-selectively disclosable (`MUST NOT`).
 
