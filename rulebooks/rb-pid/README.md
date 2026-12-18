@@ -12,7 +12,7 @@ Category: PID
 | --- | --- | --- |
 | 1.1.0 | 2026-09-11 | Restructured onto the generic WE BUILD attestation rulebook template (11 chapters). No normative content removed. Requirement references renumbered to the ARF v3.0.0 identifiers. |
 | 2.0.0 | 2026-11-12 | Implements the [WE BUILD ADR for cross-border identity matching](https://github.com/webuild-consortium/wp4-architecture/blob/main/adr/002-identity-matching-and-subject-linking.md). |
-| 2.1.0 (draft) | 2026-12-18 | Specifies selective disclosability for every SD-JWT VC claim (EW-DM-12-034, legacy ARB_30) in line with EW-DM-03-21 (legacy PID_21) of ARF v3.0.0, see section 5.2.1 and [issue 198](https://github.com/webuild-consortium/webuild-attestation-rulebooks-catalog/issues/198). |
+| 2.1.0 | 2026-12-18 | Specifies selective disclosability for every claim. |
 
 **Written against:** ARF version 3.0.0, WE BUILD template version 1.0 (generic)
 
@@ -920,6 +920,7 @@ For information regarding the use of the trust list in WE BUILD, please consult 
 | [ISO/IEC 18013-5] | ISO/IEC 18013-5, Personal identification --- ISO-compliant driving licence - Part 5: Mobile driving licence (mDL) application, First edition, 2021-09 |
 | [OIDC] | Sakimura, N. et al., "OpenID Connect Core 1.0", OpenID Foundation. Available: <https://openid.net/specs/openid-connect-core-1_0.html> |
 | [EKYC] | OpenID Connect for Identity Assurance Claims Registration <https://openid.net/specs/openid-connect-4-ida-claims-1_0-final.html#ICAO-Doc9303> |
+| [SD-JWT] | Selective Disclosure for JWTs (SD-JWT), RFC 9901. Available: <https://www.rfc-editor.org/rfc/rfc9901> |
 | [SD-JWT VC] | SD-JWT-based Verifiable Credentials (SD-JWT VC). Available: <https://datatracker.ietf.org/doc/draft-ietf-oauth-sd-jwt-vc/> |
 | [Topic 3] | ARF Annex 2 - Topic 3 - Attestation revocation and revocation checking Available: <https://eudi.dev/3.0.0/annexes/annex-2/annex-2.02-high-level-requirements-by-topic/> |
 | [Topic 12] | ARF Annex 2 - Topic 12 - Attestation Rulebooks, Available: <https://eudi.dev/3.0.0/annexes/annex-2/annex-2.02-high-level-requirements-by-topic/> |
