@@ -51,6 +51,7 @@
     "attestation_legal_category": {
       "type": "string",
       "enum": [
+        "S-EAA",
         "EAA",
         "QEAA"
       ],

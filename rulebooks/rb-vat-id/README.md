@@ -7,6 +7,7 @@ Category: QEAA or PuB-EAA, as stated in `attestation_legal_category`
 
 | Version | Date | Description |
 |---------|------------|------------|
+| 4 |14-12-2026 | Updated with several minor changes see log |
 | 3 |23-11-2026 | Removed Display, Removed Issuer, Changed name to VAT Registered Unit |
 | 1.0 |08-10-2026 | Removed Display |
 | 0.99 | 05-10-2026 | Restructured onto the generic WE BUILD attestation rulebook template (11 chapters). No normative content removed. |
@@ -149,7 +150,7 @@ marked not applicable carry a stated reason.
 | EW-DM-12-002 | ARB_01b | yes | 5.1 | SD-JWT VC following the HAIP profile |
 | EW-DM-12-003 | ARB_02 | no |  | No proximity use case, see section 5.2 |
 | EW-DM-12-005 | ARB_04 | no |  | W3C VCDM is not permitted for this category |
-| EW-DM-12-006 | ARB_05 | yes | 5.1 | `uri:eu.eudi.vat.1` |
+| EW-DM-12-006 | ARB_05 | yes | 5.1 | `uri:eu.eudi.vat.3` |
 | EW-DM-12-007 | ARB_06 | yes | 3 | Attributes defined independently of encoding |
 | EW-DM-12-008 | ARB_06a | no |  | No mdoc encoding is defined |
 | EW-DM-12-009 | ARB_06b | yes | 5.1 | SD-JWT VC claim naming |
@@ -355,7 +356,7 @@ Metadata describes the attestation rather than its subject.
 | **data identifier** | **Semantic Reference** | **Definition** | **Data type** | **Example value** |
 | --- | --- | --- | --- | --- |
 | issuer.authentic_source_country | issuingCountry | Country code, as specified in ISO 3166-1 alpha-2, of the country or territory of the provider of the VAT ID. | string | NL |
-| issuer.vat_id_authenticsource | authenticSource | Name of the administrative authority that issued the VAT ID. This is the authentic source for the VAT-ID, which may differ from the issuer of the attestation | string | Belastingdienst |
+| issuer.vat_id_authentic_source | authenticSource | Name of the administrative authority that issued the VAT ID. This is the authentic source for the VAT-ID, which may differ from the issuer of the attestation | string | Belastingdienst |
 | issuer.country | issuingCountry | Country code, as specified in ISO 3166-1 alpha-2, of the country or territory of the provider of the VAT ID. | string | NL |
 | issuer.issuing_authority | issuerAuthority | Name of the administrative authority or qualified trust service provider that issued the VAT ID attestation, in a specific language using  BCP 47 | string | en-GB: Dutch Tax Administration |
 | issuer.attestation_issuing_date | iat | The date the attestation was issued | Integer (Unix timestamp) |  |
@@ -383,7 +384,7 @@ No conditional metadata are defined for this attestation type.
 
 | **field name** | **Allowed values** | **Meaning** | **Source / vocabulary** | **Notes / extensibility** |
 | --- | --- | --- | --- | --- |
-| VAT_registered_unit.economic_activity_type. nomenclature | NACE, NACE-BEL, CZ‑NACE, DB07, WZ, KAD, CNAE, NAF, NKD, ATECO, TEAOR, SBI, ONACE, PKD, CAE, CAEN, SKD, OKEC, TOL, SNI, UK SIC, NOGA | Each name refers to the local adaptation of the NACE list. | [Overview of alternative nomenclatures](#81-list-of-alternative-nace-codes) | List SHOULD be used or refer to NACE closest alternative |
+| VAT_registered_unit.economic_activity. nomenclature | NACE, NACE-BEL, CZ‑NACE, DB07, WZ, KAD, CNAE, NAF, NKD, ATECO, TEAOR, SBI, ONACE, PKD, CAE, CAEN, SKD, OKEC, TOL, SNI, UK SIC, NOGA | Each name refers to the local adaptation of the NACE list. | [Overview of alternative nomenclatures](#81-list-of-alternative-nace-codes) | List SHOULD be used or refer to NACE closest alternative |
 
 ### 4.5 Integrity rules
 
@@ -394,7 +395,7 @@ No conditional metadata are defined for this attestation type.
 | VP2 | If any 'validity_Period' overlaps with another validity period the attestation SHALL NOT be issued | Validity periods may not overlap because this should not happen and might create problems for relying parties. This rule also takes care of the issue of multiple validity periods without an enddate |  |
 | VP3 | If 'VAT_registered_unit. validity_Period.end_Date' < issuer. attestation_issuing_date - 5 years | Old validity periods are not relevant to relying parties, the limit of 5 years should be used as a rule of thumb |  |
 | VP4 | If there is more than one 'VAT_registered_unit.validity_Period' the issuer MAY omit older validity_Periods | Issuers have the freedom to omit older validity periods, when they find they are not relevant |  |
-| EA1 | If ('VAT_registered_unit. Economic_Activity_Type.ID' AND 'VAT_registered_unit. Economic_Activity_Type.Nomenclature <>"NACE")  is equal ('VAT_registered_unit. Economic_Activity_Type.ID' AND 'VAT_registered_unit. Economic_Activity_Type.Nomenclature == "NACE") Then 'VAT_registered_unit.Economic_Activity_Type.Nomenclature SHOULD be "NACE" | The default Nomenclature is NACE, if the ID in the local Nomenclature directly relates to the NACE ID, the NACE ID and TYPE SHOULD be used. | Issuers SHOULD implement a tranlation table to create mostly NACE codes |
+| EA1 | If ('VAT_registered_unit. Economic_Activity.ID' AND 'VAT_registered_unit. Economic_Activity.Nomenclature <>"NACE")  is equal ('VAT_registered_unit. Economic_Activity.ID' AND 'VAT_registered_unit. Economic_Activity.Nomenclature == "NACE") Then 'VAT_registered_unit.Economic_Activity.Nomenclature SHOULD be "NACE" | The default Nomenclature is NACE, if the ID in the local Nomenclature directly relates to the NACE ID, the NACE ID and TYPE SHOULD be used. | Issuers SHOULD implement a tranlation table to create mostly NACE codes |
 | XB1 | If ('issuing_country' is not in EU Then  'registered_eu_ cross_border_transactions' SHOULD be false | Only countries in the EU can take part in the registered_eu_ cross_border_transactions |
 
 
@@ -404,14 +405,14 @@ No conditional metadata are defined for this attestation type.
 | Format | Supported | Identifier | Specification | Notes |
 | --- | --- | --- | --- | --- |
 | ISO/IEC 18013-5 mdoc | no |  | [ISO/IEC 18013-5] | Not defined; no proximity use case, see section 5.2 |
-| SD-JWT VC | yes | `vct` `uri:eu.eudi.vat.1` | [SD-JWT VC], [HAIP] | SHALL follow the HAIP profile, see section 5.1 |
+| SD-JWT VC | yes | `vct` `uri:eu.eudi.vat.3` | [SD-JWT VC], [HAIP] | SHALL follow the HAIP profile, see section 5.1 |
 | W3C VCDM | no |  | [W3C VCDM v2.0] | Not permitted for a QEAA or PuB-EAA |
 
 ### 5.1 SD-JWT VC-based encoding
 
 The VAT-ID attestation uses the SD-JWT VC format to allow for selective disclosure of  attributes.
 
-**Verifiable Credential Type (`vct`):** `uri:eu.eudi.vat.1`
+**Verifiable Credential Type (`vct`):** `uri:eu.eudi.vat.3`
 
 #### 5.1.1 Attribute Encoding Table
 
@@ -425,14 +426,14 @@ The VAT-ID attestation uses the SD-JWT VC format to allow for selective disclosu
 | VAT_registered_unit.organisation_type | organisation_type | Object | ... | MUST |
 | VAT_registered_unit.address | VAT_registered_unit_address | Object | ... | MUST |
 | VAT_registered_unit. registered_eu_cross_border_transactions | registered_eu_cross_ border_transactions | Boolean | .. | MUST NOT |
-| VAT_registered_unit. economic_operator.legal_person. legal_identifier | legal_identifier | String | .. | MUST |
-| VAT_registered_unit. economic_operator.legal_person. legal_name | legal_name | String | .. | MUST |
+| VAT_registered_unit. economic_operator.legal_person. legal_identifier | legal_identifier | String | .. | MUST  |
+| VAT_registered_unit. economic_operator.legal_person. legal_name | legal_name | String | .. | MUST  |
 | VAT_registered_unit. economic_operator.natural_person. family_name | family_name | String | .. | MUST |
-| VAT_registered_unit. economic_operator.natural_person. given_name | given_name | String | .. | MUST |
-| VAT_registered_unit. economic_operator.natural_person. birth_date | birth_date | String (ISO 8601 YYYY-MM-DD) | .. | MUST |
+| VAT_registered_unit. economic_operator.natural_person. given_name | given_name | String | .. | MUST  |
+| VAT_registered_unit. economic_operator.natural_person. birth_date | birth_date | String (ISO 8601 YYYY-MM-DD) | .. | MUST  |
 | VAT_registered_unit. economic_operator.natural_person. birth_place | birth_place | String | .. | MUST |
 | VAT_registered_unit. economic_operator.natural_person. tin | tin | String | .. | MUST |
-| VAT_registered_unit. economic_operator.natural_person. epersonal_administrative_number | personal_administrative_number | String | .. | MUST |
+| VAT_registered_unit. economic_operator.natural_person. personal_administrative_number | personal_administrative_number | String | .. | MUST |
 | VAT_registered_unit. validity_period.start_date | validity_period.start_date | String (ISO 8601 YYYY-MM-DD) | .. | MUST NOT |
 | VAT_registered_unit. validity_period.end_date | validity_period.end_date | String (ISO 8601 YYYY-MM-DD) | .. | MUST NOT |
 | VAT_registered_unit. address.po_box | address.po_box | String | .. | MUST |
@@ -442,10 +443,10 @@ The VAT-ID attestation uses the SD-JWT VC format to allow for selective disclosu
 | VAT_registered_unit. address.post_name | address.post_name | String | .. | MUST |
 | VAT_registered_unit. address.admin_unit_L1 | address.admin_unit_L1 | String | .. | MUST |
 | VAT_registered_unit. address.admin_unit_L2 | address.admin_unit_L2 | String | .. | MUST |
-| VAT_registered_unit. economic_activity_type | economic_activity_type | Array | .. | MUST |
-| VAT_registered_unit. economic_activity_type. nomenclature | economic_activity_type. nomenclature | String one of(NACE, NACE-BEL, CZ‑NACE, DB07, WZ, KAD, CNAE, NAF, NKD, ATECO, TEAOR, SBI, ONACE, PKD, CAE, CAEN, SKD, OKEC, TOL, SNI, UK SIC, NOGA) | .. | MUST NOT |
-| VAT_registered_unit. economic_activity_type. id | economic_activity_type.id | String | .. | MUST |
-| VAT_registered_unit. economic_activity_type. description | economic_activity_type. description | object ("language code BCP-47": "description") | .. | MUST |
+| VAT_registered_unit. Economic_Activity | Economic_Activity | Array | .. | MUST |
+| VAT_registered_unit. Economic_Activity. nomenclature | Economic_Activity. nomenclature | String one of(NACE, NACE-BEL, CZ‑NACE, DB07, WZ, KAD, CNAE, NAF, NKD, ATECO, TEAOR, SBI, ONACE, PKD, CAE, CAEN, SKD, OKEC, TOL, SNI, UK SIC, NOGA) | .. | MUST NOT |
+| VAT_registered_unit. Economic_Activity. id | Economic_Activity.id | String | .. | MUST |
+| VAT_registered_unit. Economic_Activity. description | Economic_Activity. description | object ("language code BCP-47": "description") | .. | MUST |
 | issuer.authentic_source_country | issuer.authentic_source_country | String (ISO 3166-1 alpha-2) | .. | MUST NOT |
 | issuer.vat_id_authenticsource | issuer.vat_id_authenticsource | String | .. | MUST NOT |
 | issuer.country | issuer.country | String | .. | MUST NOT |
