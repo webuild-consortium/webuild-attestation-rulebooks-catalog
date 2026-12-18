@@ -1,0 +1,171 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://webuildconsortium.eu/sca/sca-iban/1.0/schema",
+  "title": "WE BUILD SCA-IBAN SD-JWT VC payload",
+  "description": "Resolved SD-JWT VC claim set (after disclosure) for the WE BUILD SCA-IBAN attestation, used for SCA in Open Banking and for authentication and user confirmation in banking applications. The payload is open (additionalProperties true) because issued credentials also carry vct#integrity, extends and extends#integrity.",
+  "version": "1.2",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "vct",
+    "iss",
+    "iat",
+    "exp",
+    "sub",
+    "cnf",
+    "attestation_legal_category",
+    "masked_iban"
+  ],
+  "properties": {
+    "vct": {
+      "type": "string",
+      "format": "uri",
+      "description": "Issuer-specific VCT URL whose type metadata extends the WE BUILD base VCT for SCA-IBAN.",
+      "examples": [
+        "https://webuildconsortium.eu/sca/sca-iban/1.0"
+      ]
+    },
+    "iss": {
+      "type": "string",
+      "format": "uri"
+    },
+    "iat": {
+      "type": "integer"
+    },
+    "exp": {
+      "type": "integer"
+    },
+    "nbf": {
+      "type": "integer"
+    },
+    "sub": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Random unique value identifying the attestation subject in the authentic source (UUID or prefixed UUID recommended)."
+    },
+    "cnf": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "jwk"
+      ],
+      "properties": {
+        "jwk": {
+          "type": "object",
+          "additionalProperties": true,
+          "required": [
+            "kty"
+          ],
+          "properties": {
+            "kty": {
+              "type": "string"
+            },
+            "kid": {
+              "type": "string"
+            },
+            "use": {
+              "type": "string"
+            },
+            "alg": {
+              "type": "string"
+            },
+            "crv": {
+              "type": "string"
+            },
+            "x": {
+              "type": "string"
+            },
+            "y": {
+              "type": "string"
+            },
+            "n": {
+              "type": "string"
+            },
+            "e": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "status_list": {
+      "type": "object",
+      "description": "Status list reference (draft-ietf-oauth-status-list).",
+      "required": [
+        "idx",
+        "uri"
+      ],
+      "properties": {
+        "idx": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "uri": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    },
+    "attestation_legal_category": {
+      "type": "string",
+      "enum": [
+        "QEAA",
+        "PuB-EAA",
+        "non-qualified-EAA"
+      ]
+    },
+    "masked_iban": {
+      "type": "string",
+      "minLength": 8,
+      "description": "Masked IBAN where the first 4 and last 4 characters are unmasked. Selectively disclosable."
+    },
+    "iban": {
+      "type": "string",
+      "description": "Full IBAN number. Selectively disclosable."
+    },
+    "national_bank_code": {
+      "type": "string",
+      "description": "National bank code. Selectively disclosable."
+    },
+    "bic": {
+      "type": "string",
+      "description": "BIC of the bank. Selectively disclosable."
+    },
+    "scheme_identifier": {
+      "description": "Proprietary scheme identifier for routing purposes; may be multivalued. Selectively disclosable.",
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        }
+      ]
+    },
+    "display_name": {
+      "type": "string",
+      "description": "Friendly name of the account for display purposes. Selectively disclosable."
+    },
+    "currency": {
+      "description": "ISO 4217 currency code; an array for multicurrency accounts. Selectively disclosable.",
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          }
+        }
+      ]
+    }
+  }
+}
