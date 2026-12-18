@@ -21,16 +21,31 @@
     "admin_unit_level_1": "NO",
     "admin_unit_level_2": "Troms"
   },
+  "correspondence_address": [
+    {
+      "full_address": "Postboks 123; 9257; Tromsø; NO",
+      "post_office_box": "123",
+      "post_code": "9257",
+      "post_name": "Tromsø",
+      "admin_unit_level_1": "NO"
+    }
+  ],
   "registration_date": "2020-05-20",
   "share_capital": {
     "amount": "30000",
     "currency": "NOK"
   },
   "legal_person_status": "active",
-  "legal_person_activity": {
-    "code": "62.010",
-    "description": "Computer programming activities"
-  },
+  "legal_person_activity": [
+    {
+      "code": "62.01",
+      "description": "Computer programming activities"
+    },
+    {
+      "code": "62.02",
+      "description": "Computer consultancy activities"
+    }
+  ],
   "digital_contact_point": {
     "website": "https://www.example-eudi-wallet.no",
     "email": "post@example-eudi-wallet.no"

@@ -2,6 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "EWC - EU Company Certificate",
   "description": "Schema for EU Company Certificate - EWC WP3",
+  "version": "2.0.0",
   "type": "object",
   "additionalProperties": false,
   "properties": {
@@ -67,54 +68,15 @@
     },
     "registered_address": {
       "description": "Registered office of the company (full address or part of it)",
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "care_of": {
-          "description": "Used when an address is at the address of another person or legal entity.",
-          "type": "string"
-        },
-        "full_address": {
-          "description": "The complete address written as a string, separated with \";\".",
-          "type": "string"
-        },
-        "thorough_fare": {
-          "title": "Thoroughfare",
-          "description": "The name of a passage or way through from one location to another.",
-          "type": "string"
-        },
-        "locator_designator": {
-          "description": "A number or a sequence of characters that uniquely identifies the locator within the relevant scope.",
-          "type": "string"
-        },
-        "post_code": {
-          "description": "The code created and maintained for postal purposes to identify a subdivision of addresses and postal delivery points.",
-          "type": "string"
-        },
-        "post_name": {
-          "description": "A name created and maintained for postal purposes to identify a subdivision of addresses and postal delivery points.",
-          "type": "string"
-        },
-        "post_office_box": {
-          "description": "A location designator for a postal delivery point at a post office, usually a number.",
-          "type": "string"
-        },
-        "locator_name": {
-          "description": "Proper noun(s) applied to the real world entity identified by the locator. The locator name could be the name of the property or complex, of the building or part of the building, or it could be the name of a room inside a building.",
-          "type": "string"
-        },
-        "admin_unit_level_1": {
-          "description": "The uppermost administrative unit for the address, almost always a country.",
-          "type": "string"
-        },
-        "admin_unit_level_2": {
-          "description": "The name of a secondary level/region of the address, usually a county, state or other such area that typically encompasses several localities.",
-          "type": "string"
-        }
-      },
-      "required": [
-        "full_address"
-      ]
+      "$ref": "#/$defs/address"
+    },
+    "correspondence_address": {
+      "description": "Postal (correspondence) address(es) of the company, where different from the registered address. Uses the same structure as registered_address.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/address"
+      }
     },
     "registration_date": {
       "description": "Date of registration of the company",
@@ -150,23 +112,12 @@
       ]
     },
     "legal_person_activity": {
-      "description": "Object of the company describing its main activity or activities, which must be expressed using the Statistical Classification of Economic Activities in the European Community (NACE)",
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "code": {
-          "description": "Legal person activity NACE code",
-          "type": "string"
-        },
-        "description": {
-          "description": "Short description of the legal person activity",
-          "type": "string"
-        }
-      },
-      "required": [
-        "code",
-        "description"
-      ]
+      "description": "Activities (operations) of the company, expressed using the Statistical Classification of Economic Activities in the European Community (NACE). At least one activity SHALL be present. The first entry of the array (index 0) SHALL be considered the primary activity of the company; the order of the remaining entries carries no meaning.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/legal_person_activity"
+      }
     },
     "legal_person_duration": {
       "description": "Duration of the company, where its duration is limited",
@@ -397,6 +348,57 @@
     "legal_representative"
   ],
   "$defs": {
+    "address": {
+      "description": "Address of the company (full address or part of it). Structure re-used for all EUCC addresses.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "care_of": {
+          "description": "Used when an address is at the address of another person or legal entity.",
+          "type": "string"
+        },
+        "full_address": {
+          "description": "The complete address written as a string, separated with \";\".",
+          "type": "string"
+        },
+        "thorough_fare": {
+          "title": "Thoroughfare",
+          "description": "The name of a passage or way through from one location to another.",
+          "type": "string"
+        },
+        "locator_designator": {
+          "description": "A number or a sequence of characters that uniquely identifies the locator within the relevant scope.",
+          "type": "string"
+        },
+        "post_code": {
+          "description": "The code created and maintained for postal purposes to identify a subdivision of addresses and postal delivery points.",
+          "type": "string"
+        },
+        "post_name": {
+          "description": "A name created and maintained for postal purposes to identify a subdivision of addresses and postal delivery points.",
+          "type": "string"
+        },
+        "post_office_box": {
+          "description": "A location designator for a postal delivery point at a post office, usually a number.",
+          "type": "string"
+        },
+        "locator_name": {
+          "description": "Proper noun(s) applied to the real world entity identified by the locator. The locator name could be the name of the property or complex, of the building or part of the building, or it could be the name of a room inside a building.",
+          "type": "string"
+        },
+        "admin_unit_level_1": {
+          "description": "The uppermost administrative unit for the address, almost always a country.",
+          "type": "string"
+        },
+        "admin_unit_level_2": {
+          "description": "The name of a secondary level/region of the address, usually a county, state or other such area that typically encompasses several localities.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "full_address"
+      ]
+    },
     "legal_representative": {
       "oneOf": [
         {
@@ -471,6 +473,25 @@
         "id",
         "legal_form_type",
         "signatory_rule"
+      ]
+    },
+    "legal_person_activity": {
+      "description": "A single activity of the company, expressed as a NACE code with a short description",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "description": "Legal person activity NACE code",
+          "type": "string"
+        },
+        "description": {
+          "description": "Short description of the legal person activity",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "description"
       ]
     }
   }
