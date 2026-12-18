@@ -40,7 +40,9 @@
       "type": "string",
       "description": "The legal category of the attestation as defined by eIDAS 2. For the IBAN-OV attestation issued by the bank (ASPSP) acting as an authorized issuer, this is 'EAA'.",
       "enum": [
-        "EAA"
+        "EAA",
+        "QEAA",
+        "S-EAA"
       ]
     },
     "schema_version": {

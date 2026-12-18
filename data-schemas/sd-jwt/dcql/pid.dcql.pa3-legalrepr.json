@@ -1,0 +1,40 @@
+{
+  "credentials": [
+    {
+      "id": "pid_credential",
+      "format": "dc+sd-jwt",
+      "meta": { "vct_values": ["urn:eudi:pid:1"] },
+      "claims": [
+        {"path": ["attestation_legal_category"], "values": ["PUBEAA", "QEAA"] },
+        {"path": ["issuing_authority"]},
+        {"path": ["issuing_authority_id"]},
+        {"path": ["issuing_country"]},
+        {"path": ["issuance_date"]},
+        {"path": ["authentic_source_id"]},
+        {"path": ["authentic_source_name"]},
+        {"path": ["family_name"]},
+        {"path": ["given_name"]},
+        {"path": ["birthdate"]},
+        {"path": ["place_of_birth"]}
+      ],
+      "claim_sets": [
+        [
+          {"claim": "attestation_legal_category", "required": true},
+          {"claim": "legal_person_activity.code", "required": true},
+          {"claim": "legal_person_activity.description", "required": true},
+          {"claim": "issuing_authority", "required": true},
+          {"claim": "issuing_authority_id", "required": true},
+          {"claim": "issuing_country", "required": true},
+          {"claim": "issuance_date", "required": true},
+          {"claim": "authentic_source_id", "required": true},
+          {"claim": "authentic_source_name", "required": true},
+          {"claim": "family_name", "required": true},
+          {"claim": "given_name", "required": true},
+          {"claim": "birthdate", "required": true},
+          {"claim": "place_of_birth", "required": true}
+        ]
+      ]
+    }
+  ]
+}
+
