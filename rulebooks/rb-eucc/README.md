@@ -256,7 +256,7 @@ If a Natural Person is representative of a legal person, the following attribute
 | date_of_birth | [Person](https://w3id.org/ebwv#Person).[dateOfBirth](https://w3id.org/ebwv#dateOfBirth) | Date of birth of the natural person representing the company. | M | string (date) |
 | identifier | [legalRepresentativeId](https://w3id.org/ebwv#legalRepresentativeId) | Natural person representative or national identifier | O | string |
 | nationality | [Person](https://w3id.org/ebwv#Person).[citizenship](https://w3id.org/ebwv#citizenship) | OPTIONAL: Nationality of the natural person representing the company. | O | string |
-| signatory_rule | [scopeOfAuthorization](https://w3id.org/ebwv#scopeOfAuthorization) | Information on whether the representative can engage the company alone or jointly. | M | string |
+| signatory_rule | [typeOfRepresentation](https://w3id.org/ebwv#typeOfRepresentation) | Information on whether the representative can engage the company alone or jointly. | M | string |
 
 
 If a Legal Person is representative of a legal person, the following attributes SHALL be included:
@@ -266,7 +266,7 @@ If a Legal Person is representative of a legal person, the following attributes 
 | name | [EconomicOperator](https://w3id.org/ebwv#EconomicOperator).[legalName](https://w3id.org/ebwv#legalName) | Details about the legal person representing the company. | M | string |
 | id | [legalRepresentativeId](https://w3id.org/ebwv#legalRepresentativeId) | Unique ID for the legal person in the EUID structure. | M | string |
 | legal_form_type | [EconomicOperator](https://w3id.org/ebwv#EconomicOperator).[legalForm](https://w3id.org/ebwv#legalForm) | Legal form of the legal person representing the company. | M | string |
-| signatory_rule | [scopeOfAuthorization](https://w3id.org/ebwv#scopeOfAuthorization) | Information on whether the representative can engage the company alone or jointly. | M | string |
+| signatory_rule | [typeOfRepresentation](https://w3id.org/ebwv#typeOfRepresentation) | Information on whether the representative can engage the company alone or jointly. | M | string |
 
 A combination of natural and legal persons can be legal representatives of a legal person.
 
@@ -526,7 +526,7 @@ example of key binding using DID's:
         "@type": "StatutoryPartner",
         "partnerId": "did:key:$publicKeyOfPartner3$", // statutory partner is bound to natural person 3
         "role": "Head of HR",
-        "scopeOfAuthorization": "Jointly"
+        "typeOfRepresentation": "Jointly"
       }
     ]
   },
