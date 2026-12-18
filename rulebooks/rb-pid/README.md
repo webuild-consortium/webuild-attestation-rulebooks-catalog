@@ -12,6 +12,7 @@ Category: PID
 | --- | --- | --- |
 | 1.1.0 | 2026-09-11 | Restructured onto the generic WE BUILD attestation rulebook template (11 chapters). No normative content removed. Requirement references renumbered to the ARF v3.0.0 identifiers. |
 | 2.0.0 | 2026-11-12 | Implements the [WE BUILD ADR for cross-border identity matching](https://github.com/webuild-consortium/wp4-architecture/blob/main/adr/002-identity-matching-and-subject-linking.md). |
+| 2.1.0 | 2026-12-18 | Specifies selective disclosability for every claim. |
 
 **Written against:** ARF version 3.0.0, WE BUILD template version 1.0 (generic)
 
@@ -40,6 +41,9 @@ Category: PID
    * [4.4 Code lists](#44-code-lists)
    * [4.5 Integrity rules](#45-integrity-rules)
 - [5 Formats](#5-formats)
+   * [5.1 ISO/IEC 18013-5-compliant encoding](#51-isoiec-18013-5-compliant-encoding)
+   * [5.2 SD-JWT VC-based encoding](#52-sd-jwt-vc-based-encoding)
+   * [5.3 Example](#53-example)
 - [6 Protocols](#6-protocols)
    * [6.1 Issuance](#61-issuance)
    * [6.2 Presentation](#62-presentation)
@@ -184,8 +188,9 @@ marked not applicable carry a stated reason.
 | EW-DM-12-030 | ARB_26 | no |  | Trust anchor publication for non-qualified EAA |
 | EW-DM-12-031 | ARB_27 | no |  | Whether the Relying Party must also verify a PID; this attestation is the PID |
 | EW-DM-12-032 | ARB_28 | no |  | `cryptographically_bound_to` is not used by this attestation |
-| EW-DM-12-034 | ARB_30 | yes | 3, 5 | Selective disclosure stated per claim |
-| EW-DM-12-035 | ARB_31 | no |  | No Claim Selective Disclosure Metadata document is used |
+| EW-DM-12-034 | ARB_30 | yes | 5.2.1 | Selective disclosure stated per claim, including nested properties and array entries |
+| EW-DM-12-035 | ARB_31 | no |  | No Type Metadata document with Claim Selective Disclosure Metadata is published yet; the Disclosable column in section 5.2.1 states the values such a document would carry |
+| EW-DM-03-21 | PID_21 | yes | 5.2.1 | Every SD-JWT VC claim individually selectively disclosable, except the claims SD-JWT VC defines as non-selectively disclosable |
 | EW-DM-12-038 | ARB_34 | yes | 7.1 | Device binding |
 
 ## 3 Attestation attributes
@@ -196,12 +201,12 @@ encoding of each attribute per format is given in chapter 5.
 ### 3.1 Introduction
 
 
-Sections [2.2](#22-mandatory-attributes-specified-in-cir-20242977), [2.3](#23-optional-attributes-specified-in-cir-20242977), [2.4](#24-condition-attributes), [2.5](#25-mandatory-metadata-specified-in-cir-20242977) and [2.6](#26-optional-metadata-specified-in-cir-20242977) of this chapter list the mandatory and optional
-PID attributes and PID metadata defined in CIR 2024/2977. [Section 2.7](#27-additional-optional-attributes-specified-in-this-rulebook) lists the optional PID attributes additionally defined in this PID Rulebook.
+Sections [3.2](#32-mandatory-attributes), [3.3](#33-optional-attributes) and [3.4](#34-conditional-attributes) of this chapter, and sections [4.1](#41-mandatory-metadata) and [4.2](#42-optional-metadata) of chapter 4, list the mandatory and optional
+PID attributes and PID metadata defined in CIR 2024/2977. The second table in [section 3.3](#33-optional-attributes) lists the optional PID attributes additionally defined in this PID Rulebook.
 
 Note that, when requesting PID attributes from a Wallet Unit, a Relying Party is not required to request all mandatory attributes. Also, a user is allowed to refuse to present a mandatory attribute, if it is requested by a Relying Party.
 
-The data identifiers and definitions given in Sections 2.2, 2.3, 2.4, and 2.5
+The data identifiers and definitions given in sections 3.2 to 3.4, 4.1 and 4.2
 are identical to those in CIR 2024/2977, except where explicitly indicated that
 some further explanations have been added in this Rulebook.
 
@@ -209,10 +214,10 @@ All data identifiers and definitions in this chapter are independent of any
 encoding used. Consequently,
 
 - the data identifiers in these tables are not necessarily the same as the
-attribute identifiers used for PIDs complying with [ISO/IEC 18013-5]. [Chapter 3.1](#31-isoiec-18013-5-compliant-encoding) specifies the attribute
+attribute identifiers used for PIDs complying with [ISO/IEC 18013-5]. [Section 5.1](#51-isoiec-18013-5-compliant-encoding) specifies the attribute
 identifiers to be used for PIDs in [ISO/IEC 18013-5] format
 - the data identifiers in these tables are not necessarily the same as the claim
-names used for PIDs complying with [SD-JWT VC]. [Section 3.2](#32-sd-jwt-vc-based-encoding-of-pid) specifies the claim names to be used for such PIDs.
+names used for PIDs complying with [SD-JWT VC]. [Section 5.2](#52-sd-jwt-vc-based-encoding) specifies the claim names to be used for such PIDs.
 
 The machine-readable schema artefacts for this attestation are:
 
@@ -220,6 +225,12 @@ The machine-readable schema artefacts for this attestation are:
 | --- | --- | --- | --- |
 | ISO/IEC 18013-5 mdoc | doctype `eu.europa.ec.eudi.pid.1` | `data-schemas/mdoc/ds002-pid-mdoc.json` | `data-schemas/mdoc/sample-data/ds002-pid-mdoc-sample.json` |
 | SD-JWT VC | `vct` `urn:eudi:pid:1` | `data-schemas/sd-jwt/ds002-pid-sd-jwt.json` | `data-schemas/sd-jwt/sample-data/ds002-pid-sd-jwt-sample.json` |
+
+Note on selective disclosure: for SD-JWT VC, whether a claim is selectively
+disclosable is stated in the Disclosable column of the encoding tables in
+[section 5.2.1](#521-overview), not in the schema (EW-DM-12-034). For the
+ISO/IEC 18013-5 encoding every data element is selectively disclosable by
+definition, see [section 5.1](#51-isoiec-18013-5-compliant-encoding).
 
 ### 3.2 Mandatory attributes
 
@@ -259,7 +270,7 @@ CIR 2024/2977.
 
 | **Data Identifier** | **Definition** | **Example value** |
 | --- | --- | --- |
-| issuance_date | Date (and if possible time) when the person identification data was issued and/or the administrative validity period of the person identification data began. See also the clarification for expiry_date in [Section 2.5](#25-mandatory-metadata-specified-in-cir-20242977). | 19-12-2025 |
+| issuance_date | Date (and if possible time) when the person identification data was issued and/or the administrative validity period of the person identification data began. See also the clarification for expiry_date in [section 4.1](#41-mandatory-metadata). | 19-12-2025 |
 | trust_anchor | This attribute indicates at least the URL at which a machine-readable version of the trust anchor to be used for verifying the PID can be found or looked up. *Note: This attribute corresponds to the location meant in Annex V point h) or Annex VII point h) of the [European Digital Identity Regulation], which is mandatory for QEAAs. This PID Rulebook adds this as an optional attribute for PIDs as well, so PID Providers are able to ensure that PIDs can be validated by Relying Parties in the same manner as QEAAs.* | <https://example.com/trustanchors/pid/> |
 | attestation_legal_category | This attribute indicates that a PID has indeed been issued as a PID. *Note: According to Annex V point a) and Annex VII point a) of the [European Digital Identity Regulation] an indication, at least in a form suitable for automated processing, that the attestation has been issued as a QEAA or Pub-EAA SHALL be defined. This PID Rulebook adds this as an optional attribute for PIDs as well, so PID Providers are able to ensure that PIDs can be validated by Relying Parties in the same manner as QEAAs.* | PID |
 
@@ -276,7 +287,7 @@ Metadata describes the attestation rather than its subject.
 
 | **Data Identifier** | **Definition** | **Example value** |
 | --- | --- | --- |
-| expiry_date | Date (and if possible time) when the person identification data will expire. **Further clarification added in this PID Rulebook:** This attribute, as well as the optional issuance_date attribute specified in [Section 2.7](#27-additional-optional-attributes-specified-in-this-rulebook), pertains to the administrative validity period of the PID. It is up to the PID Provider to decide whether a PID has an administrative validity period. However, if present, it in general is different from the technical validity period of a PID. The technical validity period is a mandatory element of all PIDs (and also attestations) in the EUDI Wallet ecosystem. It typically is short, a few days or weeks at most, if not shorter, to mitigate challenges regarding tracking of users by malicious Relying Parties based on the repeated presentation of the same PID. On the other hand, the administrative validity period is typically at least a few years long. During the administrative validity period of a PID, the PID Provider will therefore provide multiple successive PIDs to a user, typically without any actions being expected from the user. However, when the administrative validity period of a PID ends, typically the user has to apply for an entirely new PID. | 19-12-2025 |
+| expiry_date | Date (and if possible time) when the person identification data will expire. **Further clarification added in this PID Rulebook:** This attribute, as well as the optional issuance_date attribute specified in [section 3.3](#33-optional-attributes), pertains to the administrative validity period of the PID. It is up to the PID Provider to decide whether a PID has an administrative validity period. However, if present, it in general is different from the technical validity period of a PID. The technical validity period is a mandatory element of all PIDs (and also attestations) in the EUDI Wallet ecosystem. It typically is short, a few days or weeks at most, if not shorter, to mitigate challenges regarding tracking of users by malicious Relying Parties based on the repeated presentation of the same PID. On the other hand, the administrative validity period is typically at least a few years long. During the administrative validity period of a PID, the PID Provider will therefore provide multiple successive PIDs to a user, typically without any actions being expected from the user. However, when the administrative validity period of a PID ends, typically the user has to apply for an entirely new PID. | 19-12-2025 |
 | issuing_authority | Name of the administrative authority that issued the person identification data, or the ISO 3166 alpha-2 country code of the respective Member State if there is no separate authority entitled to issue person identification data. | Rijksdienst voor Identiteitsgegevens |
 | issuing_country | Alpha-2 country code, as specified in ISO 3166-1, of the country or territory of the provider of the person identification data. | NL |
 
@@ -322,6 +333,7 @@ This attestation defines no conditional metadata.
 | The first part of `issuing_jurisdiction` SHALL equal `issuing_country` | PID Provider, at issuance | The PID is not issued |
 | `place_of_birth` SHALL contain at least one of `country`, `region` or `locality` | PID Provider, at issuance | The PID is not issued |
 | A `status` claim SHALL be present when the technical validity period exceeds 25 hours | PID Provider, at issuance | The PID is not issued |
+| In the SD-JWT VC encoding, every claim marked MUST in the Disclosable column of section 5.2.1 SHALL be issued as an individually selectively disclosable claim, and every claim marked MUST NOT SHALL NOT be included in a Disclosure | PID Provider, at issuance | The PID is not issued |
 | `trust_anchor`, where present, SHALL be the attribute referenced by chapter 10 | Relying Party, at verification | The Relying Party applies its risk analysis under chapter 10 |
 
 ## 5 Formats
@@ -336,20 +348,27 @@ A PID SHALL be issued in both the ISO/IEC 18013-5 and SD-JWT VC formats.
 
 ### 5.1 ISO/IEC 18013-5-compliant encoding
 
-##### 3.1.1 Document type and namespace
+Selective disclosure: as stated in note c) to EW-DM-12-034 (legacy ARB_30), every
+data element of an ISO/IEC 18013-5-compliant PID is selectively disclosable, while
+the key-value pairs or array elements inside a data element are not. Consequently,
+`place_of_birth` and `nationality` are disclosed as a whole in this encoding, whereas
+their members are individually selectively disclosable in the SD-JWT VC encoding
+(section 5.2.1). See also [section 5.1.3](#513-attribute-nationality).
+
+#### 5.1.1 Document type and namespace
 
 As specified in [Topic 3](https://github.com/eu-digital-identity-wallet/eudi-doc-architecture-and-reference-framework/blob/main/docs/annexes/annex-2/annex-2.02-high-level-requirements-by-topic.md#a232-topic-3---pid-rulebook) in Annex 2 of the ARF, "eu.europa.ec.eudi.pid.1" will be used as the attestation type for ISO/IEC 18013-5-compliant PIDs.
 
 Similarly, "eu.europa.ec.eudi.pid.1" will be used for the namespace of the attributes specified below.
 
-##### 3.1.2 Attributes overview
+#### 5.1.2 Attributes overview
 
 The ISO/IEC 18013-5-compliant encoding of PID attributes and metadata is
 specified in the table below. The table contains the following information for
 all attributes:
 
 - The first column lists the data identifier specified in
-  [Chapter 2](#2-pid-attributes-and-metadata) above.
+  chapters [3](#3-attestation-attributes) and [4](#4-metadata) above.
 - The second column lists the corresponding attribute identifier to be used in
   presentation requests and responses according to [ISO/IEC 18013-5].
 - The third column indicates the encoding of each attribute. This column uses
@@ -380,15 +399,15 @@ all attributes:
       short as possible;
     - indefinite-length items SHALL be made into definite-length items.
 
-Note that the presence of each attribute (mandatory or optional) is already specified in [Chapter 2](#2-pid-attributes-and-metadata) above.
+Note that the presence of each attribute (mandatory or optional) is already specified in chapters [3](#3-attestation-attributes) and [4](#4-metadata) above.
 
 | **Data Identifier** | **Attribute identifier** | **Encoding format** |
 | --- | --- | --- |
 | family_name | family_name | ``tstr`` |
 | given_name | given_name | ``tstr`` |
-| birth_date | birth_date | ``full-date``, see [Section 3.1.5](#315-attribute-birth_date). |
-| birth_place | place_of_birth | ``place_of_birth``, see [Section 3.1.6](#316-attribute-place_of_birth). |
-| nationality | nationality | ``nationalities``, see [Section 3.1.3](#313-attribute-nationality). |
+| birth_date | birth_date | ``full-date``, see [Section 5.1.5](#515-attribute-birth_date). |
+| birth_place | place_of_birth | ``place_of_birth``, see [Section 5.1.6](#516-attribute-place_of_birth). |
+| nationality | nationality | ``nationalities``, see [Section 5.1.3](#513-attribute-nationality). |
 | resident_address | resident_address | ``tstr`` |
 | resident_country | resident_country | ``tstr`` |
 | resident_state | resident_state | ``tstr`` |
@@ -398,10 +417,10 @@ Note that the presence of each attribute (mandatory or optional) is already spec
 | resident_house_number | resident_house_number | ``tstr`` |
 | personal_administrative_number | personal_administrative_number | ``tstr`` |
 | nonce | nonce | ``tstr`` |
-| portrait | portrait | ``bstr``; see additional information in [Section 2.3](#23-optional-attributes-specified-in-cir-20242977) |
+| portrait | portrait | ``bstr``; see additional information in [Section 3.3](#33-optional-attributes) |
 | family_name_birth | family_name_birth | ``tstr`` |
 | given_name_birth | given_name_birth | ``tstr`` |
-| sex | sex | ``uint``; see additional information in [Section 2.3](#23-optional-attributes-specified-in-cir-20242977) |
+| sex | sex | ``uint``; see additional information in [Section 3.3](#33-optional-attributes) |
 | email_address | email_address | ``tstr`` |
 | mobile_phone_number | mobile_phone_number | ``tstr`` |
 | expiry_date | expiry_date | ``tdate`` or ``full-date`` |
@@ -409,12 +428,12 @@ Note that the presence of each attribute (mandatory or optional) is already spec
 | issuing_country | issuing_country | ``tstr`` |
 | document_number | document_number | ``tstr`` |
 | issuing_jurisdiction | issuing_jurisdiction | ``tstr`` |
-| location_status | - | See [Section 3.1.4](#314-attribute-location_status). |
+| location_status | - | See [Section 5.1.4](#514-attribute-location_status). |
 | issuance_date | issuance_date | ``tdate`` or ``full-date`` |
 | trust_anchor | trust_anchor | ``tstr`` |
 | attestation_legal_category | attestation_legal_category | ``tstr`` |
 
-##### 3.1.3 Attribute nationality
+#### 5.1.3 Attribute nationality
 
 The attribute nationality is encoded as a type ``nationalities``, i.e., an array of Alpha-2 country codes as specified in ISO 3166-1. Using CDDL notation as specified in RFC 8610, the
 encoding of this attribute is:
@@ -437,19 +456,19 @@ nationality in the nationality attribute, and for the remaining nationalities
 use one or more domestic data attributes specified according to requirement
 PID_06 in [Annex 2, Topic 3](https://github.com/eu-digital-identity-wallet/eudi-doc-architecture-and-reference-framework/blob/main/docs/annexes/annex-2/annex-2.02-high-level-requirements-by-topic.md#a232-topic-3---pid-rulebook).
 
-##### 3.1.4 Attribute location_status
+#### 5.1.4 Attribute location_status
 
 For ISO/IEC 18013-5-compliant PIDs, the attribute location_status is
 absent, since the PID issuer will add revocation information, if needed, to the MSO as specified in [ISO/IEC 18013-5].
 
-##### 3.1.5 Attribute birth_date
+#### 5.1.5 Attribute birth_date
 
 For PIDs compliant with ISO/IEC 18013-5, dates are encoded as specified in RFC 8949 (which references RFC 3339). This encoding does not contain provisions for encoding partial dates. This
 may cause challenges in case the birth date of a user is not (fully) known. To
 deal with such cases, a PID Provider could adopt a policy to choose appropriate (and RFC 3339-compliant) values for the unknown date elements. However, mandating such a policy is out of
 scope of this document.
 
-##### 3.1.6 Attribute place_of_birth
+#### 5.1.6 Attribute place_of_birth
 
 The attribute place_of_birth is encoded as a type ``place_of_birth``.
 Using CDDL notation as specified in RFC 8610, the encoding of this attribute is:
@@ -468,7 +487,7 @@ place_of_birth SHALL contain at least one of the following key-value pairs: ``"c
 ### 5.2 SD-JWT VC-based encoding
 
 
-#### 3.2.1 Overview
+#### 5.2.1 Overview
 
 Following requirement ARB_06b, SD-JWT VC-encoded PIDs use claim names that are either registered in the JSON Web
 Token Claims Registry [IANA-JWT-Claims], are Public Names as defined in [RFC 7519], or are Private Names specific
@@ -480,51 +499,97 @@ A JSON string used in an SD-JWT VC-encoded PID SHALL be encoded in UTF-8, and SH
 Note that a hierarchical claim name structure can be used in SD-JWT VC encoded
 PIDs as SD-JWT allows for individual selective disclosure of objects
 and their properties. A hierarchical claim name structure is indicated by the
-notation `parent.child` in the tables below.
+notation `parent.child` in the tables below, and an array entry by the notation
+`parent[n]`.
+
+**Selective Disclosure:** In line with EW-DM-03-21 (legacy PID_21) of ARF v3.0.0, all
+claims of a PID, including all nested properties and all array entries, SHALL be
+individually selectively disclosable, except those claims defined as non-selectively
+disclosable in [SD-JWT VC]. This enables the user to disclose only the attributes
+requested by a Relying Party. The Disclosable column in the tables below states this
+per claim (EW-DM-12-034).
 
 The following IANA registered claim names are to be used for PIDs:
 
-| **Data Identifier** | **Attribute identifier** | **Encoding format** | **Reference/Notes** |
-| --- | --- | --- | --- |
-| family_name | family_name | string | [OIDC] definition: Surname(s) or last name(s) to whom the person identification data relates. Note that in some cultures, people can have multiple family names or no family name; all can be present, with the names being separated by space characters. |
-| given_name | given_name | string | [OIDC] definition: Given name(s) or first name(s) to whom the person identification data relates. Note that in some cultures, people can have multiple given names; all can be present, with the names being separated by space characters. |
-| birth_date | birthdate | string | [OIDC] definition: ISO 8601-1 [ISO8601‑1] YYYY-MM-DD format |
-| birth_place | place_of_birth | JSON structure | [EKYC] definition: At least one of the members (country, region or locality) SHALL be present in the JSON structure |
-| nationality | nationalities | array of strings | Using alpha-2 country codes as defined in [Section 2.2](#22-mandatory-attributes-specified-in-cir-20242977) |
-| resident_address | address.formatted | string | [OIDC] definition: Full mailing address, formatted for display or use on a mailing label. This field MAY contain multiple lines, separated by newlines. Newlines can be represented either as a carriage return/line feed pair ("\r\n") or as a single line feed character ("\n") |
-| resident_country | address.country | string | [OIDC] definition: Country name component |
-| resident_state | address.region | string | [OIDC] definition: State, province, prefecture, or region component. |
-| resident_city | address.locality | string | [OIDC] definition: City or locality component. |
-| resident_postal_code | address.postal_code | string | [OIDC] definition: Zip code or postal code component. |
-| resident_street | address.street_address | string | [OIDC] definition: Full street address component, which MAY include house number, street name, Post Office Box, and multi-line extended street address information. This field MAY contain multiple lines, separated by newlines. Newlines can be represented either as a carriage return/line feed pair ("\r\n") or as a single line feed character ("\n"). |
-| family_name_birth | birth_family_name | string | [EKYC] definition:  Family name(s) when they were born, or at least from the time they were a child to whom the person identification data relates. This term can be used by a person who changes the family name later in life for any reason. Note that in some cultures, people can have multiple family names or no family name; all can be present, with the names being separated by space characters. |
-| given_name_birth | birth_given_name | string | [EKYC] definition:  Given name(s) when they were born, or at least from the time they were a child to whom the person identification data relates. This term can be used by a person who changes the given name later in life for any reason. Note that in some cultures, people can have multiple given names; all can be present, with the names being separated by space characters. |
-| email_address | email | string | [OIDC] definition:  Preferred e-mail address to whom the person identification data relates.. Its value MUST conform to the RFC 5322 [RFC5322] addr-spec syntax. The RP MUST NOT rely upon this value being unique |
-| mobile_phone_number | phone_number | string | [OIDC] definition:  Preferred telephone number to whom the person identification data relates.. E.164 [E.164] is RECOMMENDED as the format of this Claim, for example, +1 (425) 555-1212 or +56 (2) 687 2400. If the phone number contains an extension, it is RECOMMENDED that the extension be represented using the RFC 3966 [RFC3966] extension syntax, for example, +1 (604) 555-1234;ext=5678 |
-| portrait | picture | string | data URL containing the base64-encoded portrait in JPEG format according to PID_03 in [Annex 2, Topic 3](https://eu-digital-identity-wallet.github.io/eudi-doc-architecture-and-reference-framework/3.0.0/annexes/annex-2/annex-2.01-high-level-requirements/) |
+| **Data Identifier** | **Attribute identifier** | **Encoding format** | **Reference/Notes** | **Disclosable** |
+| --- | --- | --- | --- | --- |
+| family_name | family_name | string | [OIDC] definition: Surname(s) or last name(s) to whom the person identification data relates. Note that in some cultures, people can have multiple family names or no family name; all can be present, with the names being separated by space characters. | MUST |
+| given_name | given_name | string | [OIDC] definition: Given name(s) or first name(s) to whom the person identification data relates. Note that in some cultures, people can have multiple given names; all can be present, with the names being separated by space characters. | MUST |
+| birth_date | birthdate | string | [OIDC] definition: ISO 8601-1 [ISO8601‑1] YYYY-MM-DD format | MUST |
+| birth_place | place_of_birth | JSON structure | [EKYC] definition: At least one of the members (country, region or locality) SHALL be present in the JSON structure | MUST |
+| birth_place | place_of_birth.country | string | Alpha-2 country code as specified in ISO 3166-1 | MUST |
+| birth_place | place_of_birth.region | string | | MUST |
+| birth_place | place_of_birth.locality | string | | MUST |
+| nationality | nationalities | array of strings | Using alpha-2 country codes as defined in [Section 3.2](#32-mandatory-attributes) | MUST |
+| nationality | nationalities[n] | string | Each array entry, so a user can disclose one nationality without the others | MUST |
+| resident_address | address.formatted | string | [OIDC] definition: Full mailing address, formatted for display or use on a mailing label. This field MAY contain multiple lines, separated by newlines. Newlines can be represented either as a carriage return/line feed pair ("\r\n") or as a single line feed character ("\n") | MUST |
+| resident_country | address.country | string | [OIDC] definition: Country name component | MUST |
+| resident_state | address.region | string | [OIDC] definition: State, province, prefecture, or region component. | MUST |
+| resident_city | address.locality | string | [OIDC] definition: City or locality component. | MUST |
+| resident_postal_code | address.postal_code | string | [OIDC] definition: Zip code or postal code component. | MUST |
+| resident_street | address.street_address | string | [OIDC] definition: Full street address component, which MAY include house number, street name, Post Office Box, and multi-line extended street address information. This field MAY contain multiple lines, separated by newlines. Newlines can be represented either as a carriage return/line feed pair ("\r\n") or as a single line feed character ("\n"). | MUST |
+| family_name_birth | birth_family_name | string | [EKYC] definition:  Family name(s) when they were born, or at least from the time they were a child to whom the person identification data relates. This term can be used by a person who changes the family name later in life for any reason. Note that in some cultures, people can have multiple family names or no family name; all can be present, with the names being separated by space characters. | MUST |
+| given_name_birth | birth_given_name | string | [EKYC] definition:  Given name(s) when they were born, or at least from the time they were a child to whom the person identification data relates. This term can be used by a person who changes the given name later in life for any reason. Note that in some cultures, people can have multiple given names; all can be present, with the names being separated by space characters. | MUST |
+| email_address | email | string | [OIDC] definition:  Preferred e-mail address to whom the person identification data relates.. Its value MUST conform to the RFC 5322 [RFC5322] addr-spec syntax. The RP MUST NOT rely upon this value being unique | MUST |
+| mobile_phone_number | phone_number | string | [OIDC] definition:  Preferred telephone number to whom the person identification data relates.. E.164 [E.164] is RECOMMENDED as the format of this Claim, for example, +1 (425) 555-1212 or +56 (2) 687 2400. If the phone number contains an extension, it is RECOMMENDED that the extension be represented using the RFC 3966 [RFC3966] extension syntax, for example, +1 (604) 555-1234;ext=5678 | MUST |
+| portrait | picture | string | data URL containing the base64-encoded portrait in JPEG format according to PID_03 in [Annex 2, Topic 3](https://eu-digital-identity-wallet.github.io/eudi-doc-architecture-and-reference-framework/3.0.0/annexes/annex-2/annex-2.01-high-level-requirements/) | MUST |
 
 Note: The standard JWT claims nbf and exp are used to express the technical validity period of a SD-JWT VC-compliant PID.
 
 The following Private Names specific to the attestation type defined in this document are to be used for PIDs:
 
-| **Data Identifier** | **Attribute identifier** | **Encoding format** | **Notes** |
-| --- | --- | --- | --- |
-| attestation_legal_category | attestation_legal_category | string | SHALL be `PID` |
-| expiry_date | date_of_expiry | string | ISO 8601-1 [ISO8601‑1] YYYY-MM-DD format, as defined in Section 5.4.4.2 of [EKYC Schema] |
-| issuance_date | date_of_issuance | string | ISO 8601-1 [ISO8601‑1] YYYY-MM-DD format, as defined in Section 5.4.4.2 of [EKYC Schema] |
-| personal_administrative_number | personal_administrative_number | string |  |
-| nonce | nonce | string |  |
-| resident_house_number | address.house_number | string | This document extends the specification of ``address`` in [OIDC] with an additional member ``address.house_number`` |
-| sex | sex | number | numeric encoding as described in [Section 2.3](#23-optional-attributes-specified-in-cir-20242977); gender from [OIDC] uses a different value range and is therefore not used |
-| issuing_authority | issuing_authority | string |  |
-| issuing_country | issuing_country | string |  |
-| document_number | document_number | string |  |
-| issuing_jurisdiction | issuing_jurisdiction | string |  |
-| location_status | status | JSON object | See [Section 3.2.2](#322-attribute-status) |
-| trust_anchor | trust_anchor | string |  |
+| **Data Identifier** | **Attribute identifier** | **Encoding format** | **Notes** | **Disclosable** |
+| --- | --- | --- | --- | --- |
+| attestation_legal_category | attestation_legal_category | string | SHALL be `PID` | MUST |
+| expiry_date | date_of_expiry | string | ISO 8601-1 [ISO8601‑1] YYYY-MM-DD format, as defined in Section 5.4.4.2 of [EKYC Schema] | MUST |
+| issuance_date | date_of_issuance | string | ISO 8601-1 [ISO8601‑1] YYYY-MM-DD format, as defined in Section 5.4.4.2 of [EKYC Schema] | MUST |
+| personal_administrative_number | personal_administrative_number | string |  | MUST |
+| nonce | nonce | string |  | MUST |
+| resident_house_number | address.house_number | string | This document extends the specification of ``address`` in [OIDC] with an additional member ``address.house_number`` | MUST |
+| sex | sex | number | numeric encoding as described in [Section 3.3](#33-optional-attributes); gender from [OIDC] uses a different value range and is therefore not used | MUST |
+| issuing_authority | issuing_authority | string |  | MUST |
+| issuing_country | issuing_country | string |  | MUST |
+| document_number | document_number | string |  | MUST |
+| issuing_jurisdiction | issuing_jurisdiction | string |  | MUST |
+| location_status | status | JSON object | See [Section 5.2.2](#522-attribute-status) | MUST NOT |
+| trust_anchor | trust_anchor | string |  | MUST |
+
+The following registered JWT claims are used for PIDs:
+
+| **Data Identifier** | **Attribute identifier** | **Encoding format** | **Notes** | **Disclosable** |
+| --- | --- | --- | --- | --- |
+| | `iss` | string | Issuer of the PID; [RFC 7519] | MUST NOT |
+| | `nbf` | number | Start of the technical validity period; [RFC 7519] | MUST NOT |
+| | `exp` | number | End of the technical validity period; [RFC 7519] | MUST NOT |
+| | `iat` | number | Time of issuance, where present; [RFC 7519]. [SD-JWT VC] permits it to be selectively disclosable, so EW-DM-03-21 requires it to be | MUST |
+| | `vct` | string | See section 5.2.3 | MUST NOT |
+| | `vct#integrity` | string | Where present | MUST NOT |
+| | `cnf` | JSON object | Key binding, see section 7.1 | MUST NOT |
+
+**Notes:**
+
+- **MUST**: The claim SHALL be selectively disclosable, the user MAY choose to disclose or
+  withhold this claim when presenting the PID to a Relying Party.
+- **MAY**: The claim MAY be selectively disclosable if the PID Provider supports it. This
+  value is not used in this Rulebook.
+- **MUST NOT**: The claim SHALL NOT be selectively disclosable, it is always present in plain
+  text in the JWT payload. This applies to the claims defined as non-selectively disclosable
+  in [SD-JWT VC], including `status` with all of its members.
+- The parent objects `address` and `place_of_birth` and the array `nationalities` are
+  themselves selectively disclosable (MUST). Disclosing a nested claim, for example
+  `address.locality`, implies disclosure of its parent object but not of its siblings.
+- Selective disclosure in the SD-JWT VC encoding is more fine-grained than in the
+  ISO/IEC 18013-5 encoding (section 5.1), in particular for `place_of_birth`,
+  `nationalities` and `address`.
+- `issuing_country`, `trust_anchor` and `attestation_legal_category` are used by the trust
+  anchor lookup and verification steps in chapter 10, but are selectively disclosable. A
+  Relying Party that relies on any of them for those steps SHALL request it in its
+  presentation request.
+- Decoy digests as specified in [SD-JWT] MAY be added by the PID Provider.
+- `iss`, `nbf`, `exp` and `iat` follow RFC 7519 standard JWT claim naming conventions.
 
 
-#### 3.2.2 Attribute status
+#### 5.2.2 Attribute status
 
 For SD-JWT VC-compliant PIDs, the PID MUST include a `status` claim if the technical validity period is greater than 25 hours. This claim enables Relying Parties to determine if a credential has been revoked via a status list mechanism, as specified in [SD-JWT VC].
 
@@ -546,7 +611,7 @@ Example:
 }
 ```
 
-#### 3.2.3 Note on VCT
+#### 5.2.3 Note on VCT
 
 SD-JWT VC defines the Verifiable Credential Type (`vct`). A type comes
 with associated metadata that, for instance, provides information about
@@ -689,8 +754,8 @@ Revocation strategy:
 - The PID Provider SHALL maintain a revocation policy specifying under which conditions it revokes a PID (e.g. compromise, attribute changes, explicit user request, death of the subject), notification procedures for users, and user rights including the right to request revocation at any time.
 
 Technical mechanisms:
-- For SD-JWT VC-based PIDs, revocation is expressed via the `status` claim (see Section 3.2.2) using the status-list mechanism.
-- For ISO/IEC 18013-5-compliant PIDs, revocation information is provided via the MSO as defined in ISO/IEC 18013-5; no `location_status` attribute is used (see Section 3.1.3).
+- For SD-JWT VC-based PIDs, revocation is expressed via the `status` claim (see section 5.2.2) using the status-list mechanism.
+- For ISO/IEC 18013-5-compliant PIDs, revocation information is provided via the MSO as defined in ISO/IEC 18013-5; no `location_status` attribute is used (see section 5.1.4).
 
 Relying Party (RP) checks:
 - A RP Instance SHOULD verify revocation status when the PID is revocable, and SHALL perform a risk analysis if it decides not to.
@@ -734,9 +799,9 @@ Primary use cases:
 
 Issuance requirements and expectations:
 - PID Providers SHALL issue PID only after identity verification according to the applicable Member State PID issuance framework.
-- PID Providers SHALL bind PID to the Wallet Unit key material as defined in Chapter 3 (e.g., `cnf` for SD-JWT VC).
-- PID Providers SHALL set technical validity (`exp`, and `nbf` if present) and SHALL provide status/revocation capability as defined in Chapter 6.
-- For SD-JWT VC PIDs, the PID SHALL include a `status` claim when required by Section 3.2.2 (technical validity period > 25 hours).
+- PID Providers SHALL bind PID to the Wallet Unit key material as defined in section 7.1 (e.g., `cnf` for SD-JWT VC).
+- PID Providers SHALL set technical validity (`exp`, and `nbf` if present) and SHALL provide status/revocation capability as defined in chapter 8.
+- For SD-JWT VC PIDs, the PID SHALL include a `status` claim when required by section 5.2.2 (technical validity period > 25 hours).
 - PID Providers SHALL generate `nonce`.
 - For `personal_administrative_number`, PID Providers SHOULD use a government-issued identifier, and otherwise SHALL generate the value under the same requirements as `nonce`.
 - PID Providers SHALL use the same `nonce` and the same `personal_administrative_number` in all PIDs issued for the same identity, including on renewal, so that identity matching and pseudonyms derived from `nonce` remain stable.
@@ -744,20 +809,20 @@ Issuance requirements and expectations:
 Expected user behaviours:
 - The user SHOULD approve PID presentation only when the Wallet Unit shows the RP identity, intended use, and a privacy policy reference.
 - The user SHOULD approve presentation only when the requested attributes are necessary for the transaction.
-- Preferably, the user SHOULD either approve all requested attributes or deny the request. If the user does not want to disclose a requested attribute, the user SHOULD deny the request and allow the RP to send a revised request (see Section 2.1).
+- Preferably, the user SHOULD either approve all requested attributes or deny the request. If the user does not want to disclose a requested attribute, the user SHOULD deny the request and allow the RP to send a revised request (see section 3.1).
 - Where selective disclosure is supported by the format, the user SHOULD disclose only the minimum attributes required by the transaction.
 
 Relying Party (RP) behaviours:
 - The RP SHALL be registered as a Wallet RP and SHALL request only attributes justified for the intended use.
 - The RP SHALL authenticate to the Wallet Unit (e.g., using its access certificate chain) in the applicable presentation protocol.
 - The RP SHOULD include (or enable retrieval of) the registered intended use information and privacy policy reference so the Wallet Unit can inform the user.
-- The RP SHALL verify the PID signature according to Chapter 3 and SHALL validate issuer trust and authorisation using applicable trust anchors (Chapter 5).
-- The RP SHALL validate technical validity (check `exp`, and `nbf` if present) and SHALL apply revocation/status checks as defined in Chapter 6.
+- The RP SHALL verify the PID signature according to chapter 5 and SHALL validate issuer trust and authorisation using applicable trust anchors (chapter 10).
+- The RP SHALL validate technical validity (check `exp`, and `nbf` if present) and SHALL apply revocation/status checks as defined in chapter 8.
 - The RP MAY verify device binding / proof of possession where supported. If the RP requests cryptographic holder binding in the presentation protocol, it SHALL NOT accept a non-device-bound PID.
 
 Presentation requirements:
 - The RP SHOULD request only the minimum attributes needed for the transaction (data minimisation).
-- The RP SHALL NOT rely on non-unique contact attributes (e.g., `email_address`) as unique identifiers, as already stated in Chapter 3.
+- The RP SHALL NOT rely on non-unique contact attributes (e.g., `email_address`) as unique identifiers, as already stated in section 5.2.
 - The RP SHOULD request `personal_administrative_number` only where it needs deterministic identity matching and is permitted to process a persistent identifier. Where a stable Relying Party-specific identifier suffices, the RP SHOULD rely on a pseudonym derived from `nonce` instead.
 
 Transactional data:
@@ -787,7 +852,7 @@ that certificate rather than the attestation directly.
 The attribute or metadata carrying the trust anchor location contains at least the
 URL at which a machine-readable version can be found or looked up.
 
-Coherence check: the attribute named here is `trust_anchor`, declared in section 4.2.
+Coherence check: the attribute named here is `trust_anchor`, declared in section 3.3.
 
 **Deployment profile**
 
@@ -802,28 +867,28 @@ Trust anchor distribution:
 - PID Provider trust anchors SHALL be distributed via LoTE following the PID Provider registration and notification process, where applicable.
 - Qualified trust anchors (QTSP trust anchors) SHALL be obtained via eIDAS Trusted Lists (and their corresponding publication mechanisms).
 - Access Certificate Authority trust anchors (used for RP authentication towards the Wallet Unit) SHALL be distributed via LoTE.
-- PID Providers SHOULD populate the optional PID metadata `trust_anchor` (Section 2.6) with at least one machine-readable pointer to the applicable trust anchor source (LoTE entry, Trusted List, or an index pointing to the authoritative source).
+- PID Providers SHOULD populate the optional PID metadata `trust_anchor` (section 3.3) with at least one machine-readable pointer to the applicable trust anchor source (LoTE entry, Trusted List, or an index pointing to the authoritative source).
 
 Trust anchor lookup mechanisms:
 - RPs and Wallet Units SHALL support trust anchor lookup based on:
-  - `issuing_country` (Section 2.5) for selecting the relevant national LoTE / Trusted List context, and
-  - the optional `trust_anchor` metadata (Section 2.6) as a machine-readable pointer when present.
+  - `issuing_country` (section 4.1) for selecting the relevant national LoTE / Trusted List context, and
+  - the optional `trust_anchor` metadata (section 3.3) as a machine-readable pointer when present.
 - RPs and Wallet Units SHOULD cache trust anchor artefacts and apply an update policy appropriate for the deployment, including re-fetching when a pointer changes or when cached artefacts expire.
 
 Verification steps - RP verifies PID authenticity:
-1) Determine the legal category of the PID using `attestation_legal_category` (Section 2.5).
-2) Verify the PID signature according to Chapter 3.
+1) Determine the legal category of the PID using `attestation_legal_category` (section 3.3). In the SD-JWT VC encoding this claim, like `issuing_country` and `trust_anchor`, is selectively disclosable and reaches the RP only if requested, see section 5.2.1.
+2) Verify the PID signature according to chapter 5.
 3) Obtain the relevant trust anchor(s):
    - For PID or QEAA, obtain the Provider trust anchor from the applicable LoTE / Trusted List.
    - For PuB-EAA, validate the PuB-EAA Provider certificate chain up to the QTSP trust anchor from the QTSP Trusted List.
    - For non-qualified EAA cases, obtain the applicable domain trust anchor using the mechanism defined below (WE BUILD profile).
-4) Validate the trust chain (including intermediate certificates where used) and validate revocation/status information as specified in Chapter 6.
+4) Validate the trust chain (including intermediate certificates where used) and validate revocation/status information as specified in chapter 8.
 5) Where a trust anchor source is retrieved dynamically, validate the authenticity and integrity of the retrieved artefact before use (for example, using a signed LoTE/Trusted List artefact or an authenticated distribution channel).
 
 Verification steps - Wallet Unit authenticates the RP (precondition for PID presentation):
 1) Obtain the trust anchor of the Access Certificate Authority from the applicable LoTE.
 2) Validate the RP access certificate chain included in the presentation request up to the Access CA trust anchor.
-3) Validate revocation/status of certificates in the chain as required by the applicable ecosystem rules and Chapter 6.
+3) Validate revocation/status of certificates in the chain as required by the applicable ecosystem rules and chapter 8.
 4) Proceed to user approval only after successful RP authentication.
 
 WE BUILD specific profile and extensions:
@@ -855,6 +920,7 @@ For information regarding the use of the trust list in WE BUILD, please consult 
 | [ISO/IEC 18013-5] | ISO/IEC 18013-5, Personal identification --- ISO-compliant driving licence - Part 5: Mobile driving licence (mDL) application, First edition, 2021-09 |
 | [OIDC] | Sakimura, N. et al., "OpenID Connect Core 1.0", OpenID Foundation. Available: <https://openid.net/specs/openid-connect-core-1_0.html> |
 | [EKYC] | OpenID Connect for Identity Assurance Claims Registration <https://openid.net/specs/openid-connect-4-ida-claims-1_0-final.html#ICAO-Doc9303> |
+| [SD-JWT] | Selective Disclosure for JWTs (SD-JWT), RFC 9901. Available: <https://www.rfc-editor.org/rfc/rfc9901> |
 | [SD-JWT VC] | SD-JWT-based Verifiable Credentials (SD-JWT VC). Available: <https://datatracker.ietf.org/doc/draft-ietf-oauth-sd-jwt-vc/> |
 | [Topic 3] | ARF Annex 2 - Topic 3 - Attestation revocation and revocation checking Available: <https://eudi.dev/3.0.0/annexes/annex-2/annex-2.02-high-level-requirements-by-topic/> |
 | [Topic 12] | ARF Annex 2 - Topic 12 - Attestation Rulebooks, Available: <https://eudi.dev/3.0.0/annexes/annex-2/annex-2.02-high-level-requirements-by-topic/> |
