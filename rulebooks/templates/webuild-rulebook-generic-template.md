@@ -449,7 +449,7 @@ FIXED
 
 > ---
 
-#### **1. Core Issuer Obligations**
+#### 7.2.1. Core Issuer Obligations**
 
 > Any entity acting as an authorized Attestation Provider under this rulebook **SHALL** comply with the following general obligations:
 
@@ -459,7 +459,7 @@ FIXED
 
 > ---
 
-> #### **2. Identity and Attribute Proofing (as per ETSI TS 119 461)**
+> #### 7.2.2. Identity and Attribute Proofing (as per ETSI TS 119 461)**
 
 > This refers to the rigor with which the Attestation Provider verifies the information before issuing the attestation. The level of trust a Relying Party can place in an attestation depends directly on the quality of this proofing process.
 
@@ -468,29 +468,29 @@ FIXED
 
 > ---
 
-> #### **3. Architectural Pattern for EAA Provider Trust**
+> #### 7.2.3. Architectural Pattern for EAA Provider Trust**
 
 > To enable the EAA Provider to implement the basic verification steps described in Chapter 9, the following general issuer obligations apply to all EAA Providers:
 > * EAA Provider SHALL make the key it signs with verifiable through the trust framework of chapter 10.
 > * Issuer obligation differ for the different trust mechanisms
 
-> ##### Attestation Chaining (Issuer Component with Access Certificate)
+> ##### 7.2.3.1 EUDI Attestation Chaining (Issuer Component with Access Certificate)
 > 1.  **Provider Identity Credential:** The EAA Provider **MUST** possess an **Access Certificate** issued by a Qualified Trust Service Provider (QTSP). This certicate already contain a `signing_key` parameter holding the public key the Provider uses to sign the issued EAAs. 
 > 2.  **Trust Chaining Mechanism:** The EAA Provider **MUST** include their access certificate in the header of every EAA they issue. This allows a Relying Party to verify the EAA signature using the public key from the embedded access certificate and then verify the access certificate itself against the eIDAS Trusted List.
 
-> ###### Attestation Chaining (EBW with EBWOID) 
+> ###### 7.2.3.2 EBW Attestation Chaining (EBW with EBWOID) 
 > 1.  **Provider Identity Credential:** The EAA Provider **MUST** possess their own European Business Wallet Owner Identity (EBWOID), issued by a Qualified Trust Service Provider (QTSP). To be authorized to sign and issue other EAAs, this EBWOID **MUST** contain a `signing_key` parameter holding the public key the Provider uses to sign the issued EAAs. 
 > 2.  **Trust Chaining Mechanism:** The EAA Provider **MUST** include their own EBWOID (or a reference/chain to it) in the header of every EAA they issue. This allows a Relying Party to verify the EAA signature using the public key from the embedded EBWOID, and then verify the EBWOID itself against the eIDAS Trusted List.
 
-> ##### QSEAL
+> ##### 7.2.3.3 QSEAL
 > [to be described]
 
-> ##### to be defined according to ADR#336
-> [to be described]
+> ##### 7.2.3.4 Registry Call via AuthZEN API
+> [to be described ARD#336]
 
 > ---
 
-> #### **4. Batch Issuance (Protocol Optimization)**
+> #### 7.2.4. Batch Issuance (Protocol Optimization)**
 
 > This is a technical efficiency and privacy feature defined in the underlying OpenID4VCI protocols.
 
@@ -573,7 +573,7 @@ FIXED
 > 2.  **Issuer Authentication and Trust Evaluation:**
 >      The Verifier **MUST** verify the identity and regulatory standing of the Attestation Provider. The Verifier **MUST** verify that an organization included in the EBWOID Provider trust list or another trust anchor (e.g. Qualified Trust Service Provider (QTSP) for EAAs or the designated national Supervisory Body for other attestation), has confirmed that the attestation issuer owned the public key corresponding to the private key used to sign the verified attestation at the time of issuance.
 > 3.  **Temporal Validity Verification:**
->      The Verifier **MUST** verify that the attestation is within its stated validity window. An attestation that has not yet taken effect or has already expired **SHOULD** be accepted, regardless of any other successful checks.
+>      The Verifier **MUST** verify that the attestation is within its stated validity window. An attestation that has not yet taken effect or has already expired **SHALL NOT** be accepted, regardless of any other successful checks.
 > 4.  **Revocation Status Verification:**
 >    The Verifier **MUST** verify the real-time revocation status of the received attestation as described in Chapter 8, unless:
 >     *   The attestation is explicitly defined as short-lived; or
@@ -704,11 +704,9 @@ FIXED
 > ISSU_34 of Topic 10 of Annex 2 of the ARF.
 .
 
-### 10.2 EBW Relying Party Role (EBW Wallet, EBW Wallet)
+### 10.2 EBW Relying Party Role with Attestation Chaining (EBW Wallet, EBW Wallet)
 
 FIXED
-
-### 10.2.1 Attestation Chaining
 
 > For this category, the attestation is not issued directly by a Qualified Trust Service Provider (QTSP). Instead, trust is established through a **delegated trust model** that chains back to a qualified credential. The process for a Relying Party to establish the trust anchor is as follows:
 
@@ -724,11 +722,11 @@ FIXED
 
 > Following successful cryptographic verification, the authorisation of the Provider to issue this specific type of attestation is a business-level decision for the Relying Party, based on its own internal policies and trust lists.
 
-### 10.2.2 QSEAL
+### 10.3 EBW Relying Party Role with QSEAL
 > [to be described]
 
-### 10.2.3 to be defined according to ADR#336
-> [to be described]
+### 10.4 EBW Relying Party using the Registry Call via AuthZEN API
+[to be described ARD#336]
 
 > **Trust anchor location**
 

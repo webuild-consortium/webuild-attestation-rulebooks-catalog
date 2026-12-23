@@ -26,6 +26,7 @@ Alternative: Contact Business usecase 2 contact points in WE BUILD.
 | Version | Date | Description |
 | --- | --- | --- |
 | 1.1 | 2026-10-02 | Restructured onto the generic WE BUILD attestation rulebook template (11 chapters). No normative content removed. |
+| 2.0 | 2026-12-18 | Support for multiple`legal_person_activity`, Added optional `correspondence_address` [0..n]|
 
 **Written against:** ARF version 3.0.0, WE BUILD template version 1.0 (generic)
 
@@ -89,9 +90,10 @@ It embodies:
 - The unique company identifier (EUID structure)
 - The Member State of registration
 - The official registered address
+- The correspondence (postal) address(es), where different from the registered address
 - The registration date
 - The legal status of the entity
-- The main economic activity (e.g. NACE classification)
+- The economic activities, with the primary activity first (e.g. NACE classification)
 - The legal representatives authorized to bind the company
 - The applicable signatory rules
 
@@ -196,15 +198,16 @@ The following table combines all attestation attributes for the EUCC (mandatory,
 
 | **Data Identifier** | **Semantic Reference** | **Definition** | **Optionality** | **Encoding format** |
 | --- | --- | --- | --- | --- |
-| attestation_legal_category | [attestationLegalCategory](https://w3id.org/ebwv#attestationLegalCategory) | `Pub-EAA`; the EUCC is issued as a public sector body EAA | M | string |
+| attestation_legal_category | [attestationLegalCategory](https://w3id.org/ebwv#attestationLegalCategory) | `PuB-EAA`; the EUCC is issued as a public sector body EAA | M | string |
 | legal_person_name | [legalName](https://w3id.org/ebwv#legalName) | Official current legal person name as registered in the business register. | M | string |
 | legal_person_id | [legalIdentifier](https://w3id.org/ebwv#legalIdentifier) | Unique ID for the legal person in the EUID structure. | M | string |
 | legal_form_type | [legalForm](https://w3id.org/ebwv#legalForm) | Legal form of the company. | M | string |
 | registration_member_state | The registration member state information can be retrieved from the EUID. | The member state where the company is registered (Alpha-2 country code). | M | string |
-| registered_address | [registeredAddress](https://w3id.org/ebwv#registeredAddress) | The official address of the company as registered by public authority. See [section 3.1.2](#25-address) | M | object |
+| registered_address | [registeredAddress](https://w3id.org/ebwv#registeredAddress) | The official address of the company as registered by public authority. See [section 3.1.2](#312-address) | M | object |
+| correspondence_address |  | Postal (correspondence) address(es) of the company, where different from the registered address. See [section 3.1.2](#312-address). | O | array&lt;object&gt; |
 | registration_date | [dateOfRegistration](https://w3id.org/ebwv#dateOfRegistration) | Date of company registration. | M | string (date) |
 | legal_person_status | [legalStatus](https://w3id.org/ebwv#legalStatus) | Status of the company as defined in national law. | M | string |
-| legal_person_activity | [activity](https://w3id.org/ebwv#activity) | Main activity of the company (NACE). See [section 3.1.3](#313-activity) | M | object |
+| legal_person_activity | [activity](https://w3id.org/ebwv#activity) | Activities of the company (NACE). At least one is required; the first entry is the primary activity. See [section 3.1.3](#313-activity) | M | array&lt;object&gt; |
 | legal_representative | [legalRepresentative](https://w3id.org/ebwv#legalRepresentative) | Information about the natural or legal person(s) authorized to represent the company. See [section 2.4](#24-conditional-attributes). At least one is required. | M | array&lt;object&gt; |
 | share_capital | [subscribedCapital](https://w3id.org/ebwv#subscribedCapital) | Amount of the subscribed capital with currency. Currency code used of the capital subscribed, as defined in ISO 4217:2015. See [section 3.4](#34-conditional-attributes) | O | object |
 | legal_person_duration | [endDate](https://w3id.org/ebwv#endDate) | Endpoint of the legal duration of the company, if it is of a limited timespan. Given as date following ISO 8601 | O | string (date) |
@@ -230,8 +233,8 @@ There is currently no open standard for addresses. As such, the definitions from
 
 | **Data Identifier** | **Semantic Reference** | **Definition** | **Optionality** | **Encoding format** |
 | --- | --- | --- | --- | --- |
-| code | [activity](https://w3id.org/ebwv#activity) | Code of the main activity of the company. See section 4.4 | M | string |
-| description |  | Short description of the main activity of the company. | M | string |
+| code | [activity](https://w3id.org/ebwv#activity) | Code of the activity of the company. See section 4.4 | M | string |
+| description |  | Short description of the activity of the company. | M | string |
 
 #### 3.1.4 Digital contact point
 
@@ -344,6 +347,7 @@ Values:
 - registration_date MUST be equal to or earlier than the issuance date of the attestation.
 - legal_person_id MUST follow the EUID structure.
 - At least one legal_representative MUST be present.
+- At least one legal_person_activity MUST be present. The first entry is the primary activity.
 - signatory_rule MUST be defined for each legal representative.
 
 
@@ -370,7 +374,7 @@ The . notation is used to indicate the nesting of attributes.
 
 | **Data Identifier** | **Attribute identifier** | **Encoding format** | **Reference/Notes** |
 | --- | --- | --- | --- |
-| attestation_legal_category | attestation_legal_category | string | `Pub-EAA` as defined by eIDAS 2 |
+| attestation_legal_category | attestation_legal_category | string | `PuB-EAA` as defined by eIDAS 2 |
 | issuing_authority | iss | string | RFC 7519 / Section 2.6 |
 | expiry_date | exp | number | RFC 7519 / Section 2.6 (Unix timestamp) |
 | issuing_country | issuing_country | string | ISO 3166-1 alpha-2 |
@@ -380,7 +384,7 @@ The . notation is used to indicate the nesting of attributes.
 | registration_member_state | registration_member_state | string | The member state where the company is registered (Alpha-2 country code). |
 | registration_date | registration_date | string | ISO 8601 (YYYY-MM-DD) |
 | legal_person_status | legal_person_status | string |  |
-| legal_person_activity | legal_person_activity | object | The NACE code describing the main activity |
+| legal_person_activity | legal_person_activity | array | Array of NACE activities; the first entry is the primary activity |
 | legal_person_activity.code | legal_person_activity.code | string |  |
 | legal_person_activity.description | legal_person_activity.description | string |  |
 | legal_person_duration | legal_person_duration | date | Given as date following ISO 8601 |
@@ -395,6 +399,17 @@ The . notation is used to indicate the nesting of attributes.
 | registered_address.locator_name | registered_address.locator_name | string |  |
 | registered_address.admin_unit_level_1 | registered_address.admin_unit_level_1 | string |  |
 | registered_address.admin_unit_level_2 | registered_address.admin_unit_level_2 | string |  |
+| correspondence_address | correspondence_address | array | Array of addresses, each with the structure of section 3.1.2 |
+| correspondence_address.full_address | correspondence_address.full_address | string |  |
+| correspondence_address.care_of | correspondence_address.care_of | string |  |
+| correspondence_address.thorough_fare | correspondence_address.thorough_fare | string |  |
+| correspondence_address.locator_designator | correspondence_address.locator_designator | string |  |
+| correspondence_address.post_code | correspondence_address.post_code | string |  |
+| correspondence_address.post_name | correspondence_address.post_name | string |  |
+| correspondence_address.post_office_box | correspondence_address.post_office_box | string |  |
+| correspondence_address.locator_name | correspondence_address.locator_name | string |  |
+| correspondence_address.admin_unit_level_1 | correspondence_address.admin_unit_level_1 | string |  |
+| correspondence_address.admin_unit_level_2 | correspondence_address.admin_unit_level_2 | string |  |
 | legal_representative | legal_representative | array | Array of natural/legal persons |
 | legal_representative.legal_person | legal_representative.legal_person | object |  |
 | legal_representative.legal_person.name | legal_representative.legal_person.name | string |  |

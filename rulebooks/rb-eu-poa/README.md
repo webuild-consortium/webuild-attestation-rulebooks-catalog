@@ -300,7 +300,7 @@ The EU PoA attestation uses the SD-JWT VC format to allow for selective disclosu
 
 | **Data Identifier** | **Attribute identifier** | **Encoding format** | **Reference/Notes** | **Disclosable** |
 | --- | --- | --- | --- | --- |
-| attestation_legal_category | attestation_legal_category | string | One of EAA, Pub-EAA, QEAA as defined by eIDAS 2 | MUST NOT |
+| attestation_legal_category | attestation_legal_category | string | One of EAA, PuB-EAA, QEAA as defined by eIDAS 2 | MUST NOT |
 | issuing_authority | iss | string | RFC 7519 / Section 4.1 | MUST NOT |
 | expiry_date | exp | number | RFC 7519 / Section 4.1 (Unix timestamp) | MUST NOT |
 | issuing_country | issuing_country | string | ISO 3166-1 alpha-2 | MUST NOT |
