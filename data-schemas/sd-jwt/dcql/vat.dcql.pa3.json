@@ -1,0 +1,31 @@
+{
+  "credentials": [
+    {
+      "id": "vat_credential",
+      "format": "dc+sd-jwt",
+      "meta": { "vct_values": ["eu.we-build:vat:1"] },
+      "claims": [
+        {"path": ["vat_id"]},
+        {"path": ["attestation_legal_category"], "values": ["EAA", "QEAA"]},
+        {"path": ["administrative_unit_name"]},
+        {"path": ["registered_EU_cross_border_transactions"]},
+        {"path": ["economic_operator", "legal_identifier"]},
+        {"path": ["economic_operator", "legal_name"]},
+        {"path": ["validity_period", "start_date"]},
+        {"path": ["validity_period", "end_date"]}
+      ],
+      "claim_sets": [
+        [
+          {"claim": "vat_id", "required": true},
+          {"claim": "attestation_legal_category.code", "required": true},
+          {"claim": "economic_operator.legal_identifier", "required": true},
+          {"claim": "economic_operator.legal_name", "required": true},
+          {"claim": "administrative_unit_name", "required": false},
+          {"claim": "registered_EU_cross_border_transactions", "required": false},
+          {"claim": "validity_period.start_date", "required": false},
+          {"claim": "validity_period.end_date", "required": false}
+        ]
+      ]
+    }
+  ]
+}

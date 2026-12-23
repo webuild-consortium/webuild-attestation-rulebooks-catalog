@@ -1,6 +1,6 @@
 # Attestation Rulebook for attestations of type Ultimate Beneficial Owner (UBO)
 
-Category: S-EAA or QEAA, selected at issuance per integrity rule IR-24 in section 4.5
+Category: S-EAA or QEAA
 
 * Author(s):
   * [Florin Coptil, Robert Bosch GmbH]
@@ -13,17 +13,18 @@ Category: S-EAA or QEAA, selected at issuance per integrity rule IR-24 in sectio
   * [Ricky Lamberty, Robert Bosch GmbH]
   * [ , Bundesanzeiger - TR]
 
+* Contact:
+  * [Florin Coptil](mailto:florin.coptil@bosch.com)
+  * [Stephan Fuchs](mailto:stephan-a.fuchs@db.com)
+
+* Feedback: [GitHub issues](https://github.com/webuild-consortium/webuild-attestation-rulebooks-catalog/issues), or contact Work Package 4 in WE BUILD.
+
 | Version | Date | Description |
 | --- | --- | --- |
 | 1.1 | 15.09.2026 | Restructured onto the generic WE BUILD attestation rulebook template (11 chapters). No normative content removed. |
+| 1.2 | 2026-10-13 | Migrated to the current generic WE BUILD attestation rulebook template; attestation-specific normative content preserved. |
 
 **Written against:** ARF version 3.0.0, WE BUILD template version 1.0 (generic)
-
-* Contact:
-  * [Florin Coptil](mailto:florin.coptil@bosch.com)
-  * [Stephan Fuchs](mailto:stephan-a.fuchs@db.com)  
-
-**Feedback:** [GitHub issues](https://github.com/webuild-consortium/webuild-attestation-rulebooks-catalog/issues), or contact Work Package 4 in WE BUILD.
 
 ## Table of contents
 
@@ -48,23 +49,26 @@ Category: S-EAA or QEAA, selected at issuance per integrity rule IR-24 in sectio
    * [4.4 Code lists](#44-code-lists)
    * [4.5 Integrity rules](#45-integrity-rules)
 - [5 Formats](#5-formats)
+   * [5.1 SD-JWT VC-based encoding](#51-sd-jwt-vc-based-encoding)
+   * [5.2 ISO/IEC 18013-5-compliant encoding](#52-isoiec-18013-5-compliant-encoding)
+   * [5.3 W3C Verifiable Credentials Data Model-based encoding](#53-w3c-verifiable-credentials-data-model-based-encoding)
 - [6 Protocols](#6-protocols)
    * [6.1 Issuance](#61-issuance)
    * [6.2 Presentation](#62-presentation)
 - [7 Issuance](#7-issuance)
-   * [7.1 Binding](#71-binding)
+   * [7.1 Holder Key Binding at Issuance (Wallet Binding)](#71-holder-key-binding-at-issuance-wallet-binding)
    * [7.2 Issuance Policy](#72-issuance-policy)
    * [7.3 Lifecycle management](#73-lifecycle-management)
    * [7.4 Embedded disclosure policy](#74-embedded-disclosure-policy)
 - [8 Revocation](#8-revocation)
 - [9 Request, Presentation and Verification](#9-request-presentation-and-verification)
-   * [9.1 Relying Party Role ( RP Instance - EUDI Wallet)](#91-relying-party-role--rp-instance---eudi-wallet)
-   * [9.2 EBW Relying Party Role ( EBW Wallet - EBW Wallet)](#92-ebw-relying-party-role--ebw-wallet---ebw-wallet)
+   * [9.1 Relying Party Role (RP Instance - EUDI Wallet)](#91-relying-party-role-rp-instance---eudi-wallet)
+   * [9.2 EBW Relying Party Role (EBW Wallet - EBW Wallet)](#92-ebw-relying-party-role-ebw-wallet---ebw-wallet)
    * [9.3 Presentation modes](#93-presentation-modes)
    * [9.4 Transactional data](#94-transactional-data)
 - [10 Trust Framework](#10-trust-framework)
-   * [10.1 Relying Party Role ( RP Instance - EUDI Wallet)](#101-relying-party-role--rp-instance---eudi-wallet)
-   * [10.2 EBW Relying Party Role ( EBW Wallet - EBW Wallet)](#102-ebw-relying-party-role--ebw-wallet---ebw-wallet)
+   * [10.1 Relying Party Role (RP Instance - EUDI Wallet)](#101-relying-party-role-rp-instance---eudi-wallet)
+   * [10.2 EBW Relying Party Role (EBW Wallet - EBW Wallet)](#102-ebw-relying-party-role-ebw-wallet---ebw-wallet)
 - [11 References](#11-references)
 
 
@@ -347,7 +351,7 @@ UBO [1...n]
 
 This attestation type MAY be classified as:
 
-- **`EAA`** self-issued by the legal entity as part of its Ultimate Beneficial Owner (UBO) disclosure obligations.
+- **`S-EAA`** self-issued by the legal entity as part of its Ultimate Beneficial Owner (UBO) disclosure obligations.
 - **`QEAA`** issued by a Qualified Trust Service Provider (QTSP) or an authorized competent body (e.g., a notary, commercial register authority, or AML-supervised entity).
   body (e.g., a notary, commercial register authority or AML-supervised entity).
   Is the obligation of the QTSP to
@@ -510,7 +514,7 @@ Metadata describes the attestation rather than its subject.
 
 | **Data Identifier** | **Semantic reference**|**Definition** |**Data type**| **Example value** |                   
 | --- |-----------------------------------------------------------| --- | -- |-------------------|
-| attestation_legal_category | |Indicates the legal category of the Attestation | String | S-EAA , QEAA      |
+| attestation_legal_category | | Indicates the legal category of the Attestation; self-issued attestations use EAA per IR-24 | String | S-EAA, QEAA       |
 | cnf | | cryptographic Key Binding                                  | String |                   |
 
 ### 4.2 Optional metadata
@@ -621,34 +625,34 @@ The `source.type` attribute SHOULD use one of the following standardised values:
 
 The following integrity rules SHALL be enforced:
 
-| **Rule ID** | **Rule** |
-| --- | --- |
-| IR-01 | The `ubo` array SHALL contain at least one UBO entry |
+| **Rule ID** | **Rule**                                                                                                                                                   |
+| --- |------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| IR-01 | The `ubo` array SHALL contain at least one UBO entry                                                                                                       |
 | IR-02 | Each UBO entry SHALL contain exactly one `person`, `birth_place`, `citizenship`, `residential_address`, `person_identifier`, `justification`, and `source` |
-| IR-03 | `person.first_name` SHALL be a non-empty string |
-| IR-04 | `person.surname` SHALL be a non-empty string |
-| IR-05 | `person.birth_date`, if present, SHALL be a valid ISO 8601 date (YYYY-MM-DD) in the past |
-| IR-06 | `birth_place.locality` SHALL be a non-empty string |
-| IR-07 | `birth_place.country` SHALL be a valid ISO 3166-1 alpha-2 country code |
-| IR-08 | `citizenship` SHALL contain at least one valid ISO 3166-1 alpha-2 country code |
-| IR-09 | All mandatory address fields (`street`, `house_number`, `locality`, `region`, `postal_code`, `country`) within `residential_address` SHALL be non-empty |
-| IR-10 | `residential_address.country` SHALL be a valid ISO 3166-1 alpha-2 country code |
-| IR-11 | If `contact_address` is present, all its mandatory fields SHALL be non-empty |
-| IR-12 | `person_identifier.document_type` SHALL use one of the enumerated values from Section 2.8.1 |
-| IR-13 | `person_identifier.document_number` SHALL be a non-empty string |
-| IR-14 | `person_identifier.issuing_country` SHALL be a valid ISO 3166-1 alpha-2 country code |
-| IR-15 | `person_identifier.expiry_date` SHALL be a valid ISO 8601 date (YYYY-MM-DD) |
-| IR-16 | `justification.threshold_met` SHALL contain at least one value from Section 2.8.2 |
-| IR-17 | `justification.ownership_percentage` and `justification.voting_rights_percentage`, SHALL each be a decimal value between 0 and 100 inclusive |
-| IR-18 | `justification.control_details` SHALL be present if `threshold_met` contains `"control_other_means"` |
-| IR-19 | `effective_date` SHALL be a valid ISO 8601 date (YYYY-MM-DD) in the past |
-| IR-20 | `source` SHALL contain at least one entry |
-| IR-21 | If `source.url` is not a publicly accessible URI, `source.data` (base64) SHALL be provided |
-| IR-22 | `issuance_date` and `expiry_date` (metadata) SHALL be valid ISO 8601 DateTimes |
-| IR-23 | `expiry_date` (metadata) SHALL be later than `issuance_date` |
-| IR-24 | `attestation_legal_category` SHALL be one of `"EAA"` or `"QEAA"` |
-| IR-25 | `vct` SHALL be `"eu.we-build:ubo:1"` |
-| IR-26 | `jurisdiction` SHALL be a valid ISO 3166-1 alpha-2 country code |
+| IR-03 | `person.first_name` SHALL be a non-empty string                                                                                                            |
+| IR-04 | `person.surname` SHALL be a non-empty string                                                                                                               |
+| IR-05 | `person.birth_date`, if present, SHALL be a valid ISO 8601 date (YYYY-MM-DD) in the past                                                                   |
+| IR-06 | `birth_place.locality` SHALL be a non-empty string                                                                                                         |
+| IR-07 | `birth_place.country` SHALL be a valid ISO 3166-1 alpha-2 country code                                                                                     |
+| IR-08 | `citizenship` SHALL contain at least one valid ISO 3166-1 alpha-2 country code                                                                             |
+| IR-09 | All mandatory address fields (`street`, `house_number`, `locality`, `region`, `postal_code`, `country`) within `residential_address` SHALL be non-empty    |
+| IR-10 | `residential_address.country` SHALL be a valid ISO 3166-1 alpha-2 country code                                                                             |
+| IR-11 | If `contact_address` is present, all its mandatory fields SHALL be non-empty                                                                               |
+| IR-12 | `person_identifier.document_type` SHALL use one of the enumerated values from Section 2.8.1                                                                |
+| IR-13 | `person_identifier.document_number` SHALL be a non-empty string                                                                                            |
+| IR-14 | `person_identifier.issuing_country` SHALL be a valid ISO 3166-1 alpha-2 country code                                                                       |
+| IR-15 | `person_identifier.expiry_date` SHALL be a valid ISO 8601 date (YYYY-MM-DD)                                                                                |
+| IR-16 | `justification.threshold_met` SHALL contain at least one value from Section 2.8.2                                                                          |
+| IR-17 | `justification.ownership_percentage` and `justification.voting_rights_percentage`, SHALL each be a decimal value between 0 and 100 inclusive               |
+| IR-18 | `justification.control_details` SHALL be present if `threshold_met` contains `"control_other_means"`                                                       |
+| IR-19 | `effective_date` SHALL be a valid ISO 8601 date (YYYY-MM-DD) in the past                                                                                   |
+| IR-20 | `source` SHALL contain at least one entry                                                                                                                  |
+| IR-21 | If `source.url` is not a publicly accessible URI, `source.data` (base64) SHALL be provided                                                                 |
+| IR-22 | `issuance_date` and `expiry_date` (metadata) SHALL be valid ISO 8601 DateTimes                                                                             |
+| IR-23 | `expiry_date` (metadata) SHALL be later than `issuance_date`                                                                                               |
+| IR-24 | `attestation_legal_category` SHALL be one of `"S-EAA"` or `"QEAA"`                                                                                         |
+| IR-25 | `vct` SHALL be `"eu.we-build:ubo:1"`                                                                                                                       |
+| IR-26 | `jurisdiction` SHALL be a valid ISO 3166-1 alpha-2 country code                                                                                            |
 
 ## 5 Formats
 
@@ -674,63 +678,63 @@ The `.` notation is used to indicate the nesting of attributes.
 
 #### Attribute Encoding Table
 
-| **Data Identifier** | **Attribute Identifier** | **Encoding Format** | **Reference / Notes** | **Disclosable** |
-| --- | --- | --- | --- | --- |
-| `ubo` | `ubo` | Array [UBO] | SHALL contain at least one UBO entry | MUST |
-| `jurisdiction` | `ubo[n].jurisdiction` | String (ISO 3166-1 alpha-2) | Jurisdiction of the subject entity — SHALL be non-empty | MUST |
-| **Person** |  |  |  |  |
-| `first_name` | `ubo[n].person.first_name` | String | First name(s) of the natural person — SHALL be non-empty | MUST |
-| `surname` | `ubo[n].person.surname` | String | Surname(s) of the natural person — SHALL be non-empty | MUST |
-| `birth_date` | `ubo[n].person.birth_date` | String (ISO 8601 YYYY-MM-DD) | Date of birth — SHALL be in the past; optional | MAY |
-| **BirthPlace** |  |  |  |  |
-| `locality` | `ubo[n].birth_place.locality` | String | City or locality of birth — SHALL be non-empty | MUST |
-| `country` | `ubo[n].birth_place.country` | String (ISO 3166-1 alpha-2) | Country of birth — SHALL be non-empty | MUST |
-| `region` | `ubo[n].birth_place.region` | String | Region or state of birth — optional | MAY |
-| **Citizenship** |  |  |  |  |
-| `citizenship` | `ubo[n].citizenship` | Array of Strings (ISO 3166-1 alpha-2) | Citizenship(s) — SHALL contain at least one entry | MUST |
-| **ResidentialAddress** |  |  |  |  |
-| `street` | `ubo[n].residential_address.street` | String | Street name — SHALL be non-empty | MUST |
-| `house_number` | `ubo[n].residential_address.house_number` | String | House number — SHALL be non-empty | MUST |
-| `locality` | `ubo[n].residential_address.locality` | String | City or locality — SHALL be non-empty | MUST |
-| `region` | `ubo[n].residential_address.region` | String | Region or state — SHALL be non-empty | MUST |
-| `postal_code` | `ubo[n].residential_address.postal_code` | String | Postal code — SHALL be non-empty | MUST |
-| `country` | `ubo[n].residential_address.country` | String (ISO 3166-1 alpha-2) | Country — SHALL be non-empty | MUST |
-| **ContactAddress** *(optional object)* |  |  |  |  |
-| `street` | `ubo[n].contact_address.street` | String | Street name of the contact address — optional | MAY |
-| `house_number` | `ubo[n].contact_address.house_number` | String | House number of the contact address — optional | MAY |
-| `locality` | `ubo[n].contact_address.locality` | String | Locality of the contact address — optional | MAY |
-| `region` | `ubo[n].contact_address.region` | String | Region of the contact address — optional | MAY |
-| `postal_code` | `ubo[n].contact_address.postal_code` | String | Postal code of the contact address — optional | MAY |
-| `country` | `ubo[n].contact_address.country` | String (ISO 3166-1 alpha-2) | Country of the contact address — optional | MAY |
-| **PersonIdentifier** |  |  |  |  |
-| `document_type` | `ubo[n].person_identifier.document_type` | String (Enum) | SHALL use values from Section 2.8.1 | MUST |
-| `document_number` | `ubo[n].person_identifier.document_number` | String | Document number as printed on the document — SHALL be non-empty | MUST |
-| `issuing_country` | `ubo[n].person_identifier.issuing_country` | String (ISO 3166-1 alpha-2) | Country that issued the document — SHALL be non-empty | MUST |
-| `expiry_date` | `ubo[n].person_identifier.expiry_date` | String (ISO 8601 YYYY-MM-DD) | Expiry date of the document | MUST |
-| **PersonUniqueIdentifier** *(optional object)* |  |  |  |  |
-| `identifier_unique` | `ubo[n].person_unique_identifier.identifier_unique` | String | Unique identifier assigned by an authority — optional | MAY |
-| `identifier_issuing_authority` | `ubo[n].person_unique_identifier.identifier_issuing_authority` | String | Authority that issued the unique identifier — optional | MAY |
-| **Justification** |  |  |  |  |
-| `threshold_met` | `ubo[n].justification.threshold_met` | Array of Strings (Enum) | SHALL use values from Section 2.8.2 — at least one value required | MUST |
-| `ownership_percentage` | `ubo[n].justification.ownership_percentage` | Decimal (0–100) | Total direct/indirect ownership percentage — optional | MAY |
-| `voting_rights_percentage` | `ubo[n].justification.voting_rights_percentage` | Decimal (0–100) | Total direct/indirect voting rights percentage — optional | MAY |
+| **Data Identifier** | **Attribute Identifier** | **Encoding Format** | **Reference / Notes**                                                                               | **Disclosable** |
+| --- | --- | --- |-----------------------------------------------------------------------------------------------------| --- |
+| `ubo` | `ubo` | Array [UBO] | SHALL contain at least one UBO entry                                                                | MUST |
+| `jurisdiction` | `ubo[n].jurisdiction` | String (ISO 3166-1 alpha-2) | Jurisdiction of the subject entity — SHALL be non-empty                                             | MUST |
+| **Person** |  |  |                                                                                                     |  |
+| `first_name` | `ubo[n].person.first_name` | String | First name(s) of the natural person — SHALL be non-empty                                            | MUST |
+| `surname` | `ubo[n].person.surname` | String | Surname(s) of the natural person — SHALL be non-empty                                               | MUST |
+| `birth_date` | `ubo[n].person.birth_date` | String (ISO 8601 YYYY-MM-DD) | Date of birth — SHALL be in the past; optional                                                      | MAY |
+| **BirthPlace** |  |  |                                                                                                     |  |
+| `locality` | `ubo[n].birth_place.locality` | String | City or locality of birth — SHALL be non-empty                                                      | MUST |
+| `country` | `ubo[n].birth_place.country` | String (ISO 3166-1 alpha-2) | Country of birth — SHALL be non-empty                                                               | MUST |
+| `region` | `ubo[n].birth_place.region` | String | Region or state of birth — optional                                                                 | MAY |
+| **Citizenship** |  |  |                                                                                                     |  |
+| `citizenship` | `ubo[n].citizenship` | Array of Strings (ISO 3166-1 alpha-2) | Citizenship(s) — SHALL contain at least one entry                                                   | MUST |
+| **ResidentialAddress** |  |  |                                                                                                     |  |
+| `street` | `ubo[n].residential_address.street` | String | Street name — SHALL be non-empty                                                                    | MUST |
+| `house_number` | `ubo[n].residential_address.house_number` | String | House number — SHALL be non-empty                                                                   | MUST |
+| `locality` | `ubo[n].residential_address.locality` | String | City or locality — SHALL be non-empty                                                               | MUST |
+| `region` | `ubo[n].residential_address.region` | String | Region or state — SHALL be non-empty                                                                | MUST |
+| `postal_code` | `ubo[n].residential_address.postal_code` | String | Postal code — SHALL be non-empty                                                                    | MUST |
+| `country` | `ubo[n].residential_address.country` | String (ISO 3166-1 alpha-2) | Country — SHALL be non-empty                                                                        | MUST |
+| **ContactAddress** *(optional object)* |  |  |                                                                                                     |  |
+| `street` | `ubo[n].contact_address.street` | String | Street name of the contact address — optional                                                       | MAY |
+| `house_number` | `ubo[n].contact_address.house_number` | String | House number of the contact address — optional                                                      | MAY |
+| `locality` | `ubo[n].contact_address.locality` | String | Locality of the contact address — optional                                                          | MAY |
+| `region` | `ubo[n].contact_address.region` | String | Region of the contact address — optional                                                            | MAY |
+| `postal_code` | `ubo[n].contact_address.postal_code` | String | Postal code of the contact address — optional                                                       | MAY |
+| `country` | `ubo[n].contact_address.country` | String (ISO 3166-1 alpha-2) | Country of the contact address — optional                                                           | MAY |
+| **PersonIdentifier** |  |  |                                                                                                     |  |
+| `document_type` | `ubo[n].person_identifier.document_type` | String (Enum) | SHALL use values from Section 2.8.1                                                                 | MUST |
+| `document_number` | `ubo[n].person_identifier.document_number` | String | Document number as printed on the document — SHALL be non-empty                                     | MUST |
+| `issuing_country` | `ubo[n].person_identifier.issuing_country` | String (ISO 3166-1 alpha-2) | Country that issued the document — SHALL be non-empty                                               | MUST |
+| `expiry_date` | `ubo[n].person_identifier.expiry_date` | String (ISO 8601 YYYY-MM-DD) | Expiry date of the document                                                                         | MUST |
+| **PersonUniqueIdentifier** *(optional object)* |  |  |                                                                                                     |  |
+| `identifier_unique` | `ubo[n].person_unique_identifier.identifier_unique` | String | Unique identifier assigned by an authority — optional                                               | MAY |
+| `identifier_issuing_authority` | `ubo[n].person_unique_identifier.identifier_issuing_authority` | String | Authority that issued the unique identifier — optional                                              | MAY |
+| **Justification** |  |  |                                                                                                     |  |
+| `threshold_met` | `ubo[n].justification.threshold_met` | Array of Strings (Enum) | SHALL use values from Section 2.8.2 — at least one value required                                   | MUST |
+| `ownership_percentage` | `ubo[n].justification.ownership_percentage` | Decimal (0–100) | Total direct/indirect ownership percentage — optional                                               | MAY |
+| `voting_rights_percentage` | `ubo[n].justification.voting_rights_percentage` | Decimal (0–100) | Total direct/indirect voting rights percentage — optional                                           | MAY |
 | `control_details` | `ubo[n].justification.control_details` | String | Free text for other means of control — required if `threshold_met` includes `"control_other_means"` | MAY |
-| **Effective Date** |  |  |  |  |
-| `effective_date` | `ubo[n].effective_date` | String (ISO 8601 YYYY-MM-DD) | Date when UBO status became effective — SHALL be non-empty | MUST |
-| **Source** |  |  |  |  |
-| `id` | `ubo[n].source[m].id` | String | Unique source identifier — SHALL be non-empty | MUST |
-| `type` | `ubo[n].source[m].type` | String | Type of source — SHOULD use values from Section 2.8.5 | MUST |
-| `url` | `ubo[n].source[m].url` | URI | URI reference to source document — optional | MAY |
-| `data` | `ubo[n].source[m].data` | String (base64) | Base64-encoded source — required if `url` not publicly accessible | MAY |
-| **Metadata** |  |  |  |  |
-| `issuance_date` | `iat` | Number (Unix timestamp) | Date and time when the attestation was issued (ISO 8601); RFC 7519 | MUST NOT |
-| `expiry_date` | `exp` | Number (Unix timestamp) | Date and time when the attestation expires (ISO 8601); RFC 7519 | MUST NOT |
-| `issuing_entity` | `iss` | String (URI or DID) | Identifier of the competent institution that issued the attestation; RFC 7519 | MUST NOT |
-| `attestation_legal_category` | `attestation_legal_category` | String | One of "EAA" or "QEAA" as defined by eIDAS 2 | MUST NOT |
-| `vct` | `vct` | String | The vct definition | MUST NOT |
-| `cnf` | `cnf` | String | Cryptographic Key Binding | MUST NOT |
-| `schema_version` | `schema_version` | String | Version of the schema used; optional | MAY |
-| `trust_anchor_url` | `trust_anchor_url` | String (URI) | URL where the trust anchor for verifying this attestation can be retrieved; optional | MAY |
+| **Effective Date** |  |  |                                                                                                     |  |
+| `effective_date` | `ubo[n].effective_date` | String (ISO 8601 YYYY-MM-DD) | Date when UBO status became effective — SHALL be non-empty                                          | MUST |
+| **Source** |  |  |                                                                                                     |  |
+| `id` | `ubo[n].source[m].id` | String | Unique source identifier — SHALL be non-empty                                                       | MUST |
+| `type` | `ubo[n].source[m].type` | String | Type of source — SHOULD use values from Section 2.8.5                                               | MUST |
+| `url` | `ubo[n].source[m].url` | URI | URI reference to source document — optional                                                         | MAY |
+| `data` | `ubo[n].source[m].data` | String (base64) | Base64-encoded source — required if `url` not publicly accessible                                   | MAY |
+| **Metadata** |  |  |                                                                                                     |  |
+| `issuance_date` | `iat` | Number (Unix timestamp) | Date and time when the attestation was issued (ISO 8601); RFC 7519                                  | MUST NOT |
+| `expiry_date` | `exp` | Number (Unix timestamp) | Date and time when the attestation expires (ISO 8601); RFC 7519                                     | MUST NOT |
+| `issuing_entity` | `iss` | String (URI or DID) | Identifier of the competent institution that issued the attestation; RFC 7519                       | MUST NOT |
+| `attestation_legal_category` | `attestation_legal_category` | String | One of "S-EAA" or "QEAA" as defined by eIDAS 2                                                      | MUST NOT |
+| `vct` | `vct` | String | The vct definition                                                                                  | MUST NOT |
+| `cnf` | `cnf` | String | Cryptographic Key Binding                                                                           | MUST NOT |
+| `schema_version` | `schema_version` | String | Version of the schema used; optional                                                                | MAY |
+| `trust_anchor_url` | `trust_anchor_url` | String (URI) | URL where the trust anchor for verifying this attestation can be retrieved; optional                | MAY |
 
 **Notes:**
 
@@ -853,9 +857,9 @@ An attestation SHALL remain valid only while its underlying information is accur
 - Token Status List: The issuer must maintain an active IETF Token Status List (aligned with the Attestation Status List mechanism specified by the EU Commission).
 - Credential Metadata: The metadata status_list must be populated in every issued CompanyInfo attestation, referencing the status list URI and the credential's specific index.
 
-# 9. Request, Presentation and Verification
+## 9. Request, Presentation and Verification
 
-FIXED 
+FIXED
 To verify and validate a received presentation of an attestation of this type,
 the following steps SHALL be performed:
 
@@ -867,12 +871,12 @@ the following steps SHALL be performed:
     The Verifier **MUST** verify that the attestation is within its stated validity window. An attestation that has not yet taken effect or has already expired **SHOULD** be accepted, regardless of any other successful checks.
 4.  **Revocation Status Verification:**
     The Verifier **MUST** verify the real-time revocation status of the received attestation as described in Chapter 8, unless:
-    *   The attestation is explicitly defined as short-lived; or
-    *   The remaining lifetime of the attestation is below the designated revocation time threshold.
+*   The attestation is explicitly defined as short-lived; or
+*   The remaining lifetime of the attestation is below the designated revocation time threshold.
 5.  **Holder Wallet and Device Binding Verification:**
     Where the attestation is device-bound according to section 7.1, the Verifier **MUST** verify the Holder's presentation signature and the presentation's binding to achieve two critical security checks:
-    *   Ensure that the presenter has not submitted a copied or replayed attestation 
-    *   Validate that the presented attestation was issued to this exact presenting wallet instance.
+*   Ensure that the presenter has not submitted a copied or replayed attestation
+*   Validate that the presented attestation was issued to this exact presenting wallet instance.
 
 *Primary use cases:*
 - Bank KYC for Corporate Account Opening (per AMLR Articles 20-25)
@@ -881,12 +885,12 @@ the following steps SHALL be performed:
 - Regulatory Reporting for company (Transparency Register Cross-Reference)
 - Ongoing Monitoring (AMLR Article 25)
 
-## 9.1. Relying Party Role ( RP Instance - EUDI Wallet)
+### 9.1. Relying Party Role ( RP Instance - EUDI Wallet)
 
 [AUTHOR] Add obligations specific to this attestation type below. Do not edit the
 list above.
 
-## 9.2. EBW Relying Party Role ( EBW Wallet - EBW Wallet)
+### 9.2. EBW Relying Party Role ( EBW Wallet - EBW Wallet)
 
 Following the principle of mutual identification the verification in the **European Business Wallet (EBW)** ecosystem is designed as a mutual cryptographic process. Unlike traditional consumer wallet flows, EBW transactions must satisfy high-assurance, machine-to-machine (M2M) environments. Verification of EAAs is executed under two distinct conditions:
 
@@ -898,53 +902,53 @@ The system performs these verification steps to achieve three core business and 
 **Liability Allocation:** Fulfilling statutory due diligence to minimize operational risk and programmatically shift liability to the responsible party (Issuer or Holder).
 **Data Protection:** Safeguarding highly confidential corporate data (e.g., ultimate beneficial ownership, control structures) stored in the EBW against unauthorized harvest or access.
 
-## 9.2.1 Relying Party obligation during request
+#### 9.2.1 Relying Party obligation during request
 1.  **Include own identification and authorization data in presentation requests:**
-      When requesting non-public and therefore confidential data, the Relying Party **SHALL** include its own **EBWOID** and **BWUA** (using the `ebwoid` and `ebw_wallet_unit` format blocks in the `verifier_info` array of the Request Object) to allow the receiving Holder to:
-   *   Enforce automated consent and exchange policies based on the Verifier’s legal identity and verified platform integrity.
-   *   Ensure the request originates from a valid wallet instance rather than uncertified or spoofed software.
-   *   *Operational Constraint:* Requesters that do not present a valid EBWOID and BWUA **SHOULD NOT** receive confidential attestations.
+    When requesting non-public and therefore confidential data, the Relying Party **SHALL** include its own **EBWOID** and **BWUA** (using the `ebwoid` and `ebw_wallet_unit` format blocks in the `verifier_info` array of the Request Object) to allow the receiving Holder to:
+*   Enforce automated consent and exchange policies based on the Verifier’s legal identity and verified platform integrity.
+*   Ensure the request originates from a valid wallet instance rather than uncertified or spoofed software.
+*   *Operational Constraint:* Requesters that do not present a valid EBWOID and BWUA **SHOULD NOT** receive confidential attestations.
 2.  **Request Wallet Unit Attestations (BWUA):**
-       The Relying Party **SHOULD** include a request for the Holder’s Business Wallet Unit Attestation (BWUA)  to mitigate the risk of interacting with a revoked, compromised, or modified wallet instance.
+    The Relying Party **SHOULD** include a request for the Holder’s Business Wallet Unit Attestation (BWUA)  to mitigate the risk of interacting with a revoked, compromised, or modified wallet instance.
 3.  **Adhere to Data Minimization (Purpose Limitation):**
-       The Relying Party **SHALL** only request attributes that are strictly necessary to fulfill the stated business purpose of the transaction.
+    The Relying Party **SHALL** only request attributes that are strictly necessary to fulfill the stated business purpose of the transaction.
 4.  **Respect Trust Model Registration:**
-       Where the trust model for a requested attestation requires Relying Party registration, the RP **SHALL** only request attributes it is explicitly registered and authorized to request.
+    Where the trust model for a requested attestation requires Relying Party registration, the RP **SHALL** only request attributes it is explicitly registered and authorized to request.
 
-## 9.2.2. Holder and Relying Party obligation during verification
+#### 9.2.2. Holder and Relying Party obligation during verification
 
 To protect the Holder and Relying Party from processing fraudulent, tampered, or stolen attestations, they  **MUST** programmatically execute the following five verification steps on all received attestations. Holder and Relying Party performing the verification steps are called Verifier within the rest of this chapter. The Verifier can perform the steps only if the EBW supports the verification steps, therefore the EBW Wallet Provider **MUST** support the following verification steps with their EBW:
 
-### 9.2.2.1 Impact of Cryptographic Verification on Holder Liability
- The mandatory validation of incoming requests protects the Holder when operating in high-security, backend-to-backend environments:
+##### 9.2.2.1 Impact of Cryptographic Verification on Holder Liability
+The mandatory validation of incoming requests protects the Holder when operating in high-security, backend-to-backend environments:
 
- *   **Establishes Non-Repudiation (Defense Against Dispute):** By validating the signature of the Request Object against the public key attested inside the Relying Party's EBWOID, the Relying Party cannot later deny having initiated the transaction or requested the data. This protects the Holder from legal claims that they disclosed confidential business secrets without a valid, authorized request.
- *   **Protects Against Impersonation (Defense Against Data Breaches):** It cryptographically proves the request did not originate from a malicious actor who simply spoofed the Relying Party's public `client_id` or metadata. Because the transaction requires a signature generated by the private key securely held within the Relying Party's hardware wallet, the Holder is guaranteed they are communicating with the actual legal entity identified in the EBWOID.
- *   **Fulfills Statutory Due Diligence (Safe Harbor under GDPR):** Under data protection regulations, a corporate Holder has a legal duty to protect its confidential operational data. Executing these mandatory checks before releasing any data payload safe-harbors the Holder from charges of negligence or unauthorized data disclosure.
+*   **Establishes Non-Repudiation (Defense Against Dispute):** By validating the signature of the Request Object against the public key attested inside the Relying Party's EBWOID, the Relying Party cannot later deny having initiated the transaction or requested the data. This protects the Holder from legal claims that they disclosed confidential business secrets without a valid, authorized request.
+*   **Protects Against Impersonation (Defense Against Data Breaches):** It cryptographically proves the request did not originate from a malicious actor who simply spoofed the Relying Party's public `client_id` or metadata. Because the transaction requires a signature generated by the private key securely held within the Relying Party's hardware wallet, the Holder is guaranteed they are communicating with the actual legal entity identified in the EBWOID.
+*   **Fulfills Statutory Due Diligence (Safe Harbor under GDPR):** Under data protection regulations, a corporate Holder has a legal duty to protect its confidential operational data. Executing these mandatory checks before releasing any data payload safe-harbors the Holder from charges of negligence or unauthorized data disclosure.
  ---
 
- ### 9.2.2.2 Impact of Cryptographic Verification on Relying Party Liability
+##### 9.2.2.2 Impact of Cryptographic Verification on Relying Party Liability
 
- The execution of the mandatory cryptographic checks defined in this chapter directly determines the legal and liability posture of the Relying Party (RP). Under the European Business Wallet framework and eIDAS, performing these verifications shifts liability and protects the RP from negligence claims:
+The execution of the mandatory cryptographic checks defined in this chapter directly determines the legal and liability posture of the Relying Party (RP). Under the European Business Wallet framework and eIDAS, performing these verifications shifts liability and protects the RP from negligence claims:
 
- | Verification Check | Cryptographic Fact | Impact on Relying Party Liability |
+| Verification Check | Cryptographic Fact | Impact on Relying Party Liability |
  | :--- | :--- | :--- |
- | **Integrity & Issuer Auth (Steps 1 & 2)** | Proves data has not been modified; validates the cryptographic identity of the issuer. | **Transfers Data-Accuracy Liability to Issuer.** The RP is legally protected against errors or falsehoods in the received data. Liability shifts to the Attestation Provider under eIDAS2 or their published terms. |
- | **Temporal & Revocation (Steps 3 & 4)** | Proves the credential was actively valid and unrevoked at the exact moment of the transaction. | **Protects Against Fraud Claims.** Safe-harbors the RP from claims arising from the use of credentials that were valid in the past but have since expired or been revoked. |
- | **Device Binding & Presentation Signature (Step 5)** | Proves the holder has possession of the private key associated with the credential and actively authorized this specific session. | **Protects Against Identity Theft & Establishes Safe Harbor.** Explained in detail below. |
+| **Integrity & Issuer Auth (Steps 1 & 2)** | Proves data has not been modified; validates the cryptographic identity of the issuer. | **Transfers Data-Accuracy Liability to Issuer.** The RP is legally protected against errors or falsehoods in the received data. Liability shifts to the Attestation Provider under eIDAS2 or their published terms. |
+| **Temporal & Revocation (Steps 3 & 4)** | Proves the credential was actively valid and unrevoked at the exact moment of the transaction. | **Protects Against Fraud Claims.** Safe-harbors the RP from claims arising from the use of credentials that were valid in the past but have since expired or been revoked. |
+| **Device Binding & Presentation Signature (Step 5)** | Proves the holder has possession of the private key associated with the credential and actively authorized this specific session. | **Protects Against Identity Theft & Establishes Safe Harbor.** Explained in detail below. |
 
- #### **Defense Against Identity Theft (Shifts Burden of Proof)**
- By verifying the device binding (e.g., via the Key Binding JWT, matching `nonce` and `aud`), the RP proves that the presenter has real-time, hardware-backed control over the private key associated with the credential.
+#### **Defense Against Identity Theft (Shifts Burden of Proof)**
+By verifying the device binding (e.g., via the Key Binding JWT, matching `nonce` and `aud`), the RP proves that the presenter has real-time, hardware-backed control over the private key associated with the credential.
 
- If a malicious actor steals a copy of another company's EBWOID file, they **cannot** generate a valid binding signature without access to that specific wallet's private key. By verifying this binding, the RP completely protects itself from claims of *"failing to prevent obvious credential-sharing or identity theft,"* shifting the burden of proof entirely to the claimant.
+If a malicious actor steals a copy of another company's EBWOID file, they **cannot** generate a valid binding signature without access to that specific wallet's private key. By verifying this binding, the RP completely protects itself from claims of *"failing to prevent obvious credential-sharing or identity theft,"* shifting the burden of proof entirely to the claimant.
 
- #### **Safe Harbor for Data Access and Key Compromise**
- Under GDPR and eIDAS, if an RP discloses confidential data or executes a transaction based on a credential where device binding was fully and correctly verified, it is legally deemed to have fulfilled its due diligence. If it is later discovered that the Holder's private key was compromised at the time of the transaction, the liability shifts away from the RP to:
- *   The **Holder**, for failing to adequately secure and protect their private key/hardware device.
- *   The **Issuer**, if they were notified of the key compromise but failed to add the credential to their revocation list in a timely manner.
+#### **Safe Harbor for Data Access and Key Compromise**
+Under GDPR and eIDAS, if an RP discloses confidential data or executes a transaction based on a credential where device binding was fully and correctly verified, it is legally deemed to have fulfilled its due diligence. If it is later discovered that the Holder's private key was compromised at the time of the transaction, the liability shifts away from the RP to:
+*   The **Holder**, for failing to adequately secure and protect their private key/hardware device.
+*   The **Issuer**, if they were notified of the key compromise but failed to add the credential to their revocation list in a timely manner.
 
- #### **Eliminates Sole Negligence under eIDAS (Art 12a / 12b)**
- Under eIDAS Article 12a and 12b, a Relying Party has a duty of care to validate credentials. If an RP fails to verify the presentation signature and the corresponding trust chains, they are considered to have accepted an unauthenticated payload. In the event of a security breach or fraudulent transaction, the RP can be held **solely liable** due to technical negligence.
+#### **Eliminates Sole Negligence under eIDAS (Art 12a / 12b)**
+Under eIDAS Article 12a and 12b, a Relying Party has a duty of care to validate credentials. If an RP fails to verify the presentation signature and the corresponding trust chains, they are considered to have accepted an unauthenticated payload. In the event of a security breach or fraudulent transaction, the RP can be held **solely liable** due to technical negligence.
 
 ### 9.2 Presentation modes
 
@@ -1053,30 +1057,17 @@ Following successful cryptographic verification, the authorisation of the Provid
 
 **Trust anchor location**
 
-The attribute or metadata carrying the trust anchor location contains at least the
-URL at which a machine-readable version can be found or looked up. 
+The metadata carrying the trust anchor location contains at least the URL at
+which a machine-readable version can be found or looked up. The attribute named
+here SHALL be the same attribute declared in chapter 4.
 
 **Deployment profile**
 
-For QEAAs, trust is established through the X.509 Public Key Infrastructure (PKI) and the applicable Trust List of Licensees (TLOL).
-The issuer's certificate chain, including the intermediate certificate contained in the QEAA header, SHALL be validated up to a trusted root certificate. This validation SHALL be performed using the applicable TLOL, taking into account the trust list state applicable at the time of issuance.
+For the EBW deployment, UBO uses the EBWOID chaining model above.
 
-Successful certificate chain validation establishes that:
-- the issuer's certificate was recognized within the applicable trust framework;
-- the issuer's identity has been validated by the supervisory authority during inclusion in the TLOL; and
-- the issuer satisfies the trust requirements applicable to QEAAs.
-
-In addition, the Relying Party MAY apply further authorization checks based on its internal policies, such as maintaining a whitelist of accepted QEAA providers.
-
-For EAAs, trust is established through a cryptographic chain anchored in the Electronic Business Wallet Owner Identity Document (EBWOID).
-The EBWOID SHALL be included in the header of every EAA. During EBWOID issuance, the EBWOID provider verifies that the public key contained in the EBWOID is owned by the Electronic Business Wallet (EBW) owner.
-
-The Relying Party SHALL verify the EBWOID in accordance with the verification procedure defined in this Rulebook. Upon successful verification, the Relying Party obtains:
-- assurance that the EBWOID was issued by an authorized provider and is not self-issued;
-- the verified identity of the issuer, including its name and EUID (or another globally unique EBW owner identifier); and
-- the public key authorized to verify the EAA signature.
-
-Authorization of the issuer is subsequently determined in accordance with the Relying Party's internal policies. Such authorization MAY be based on locally maintained wallet configuration or on trusted jurisdiction- or domain-specific trust list services that identify issuers authorized for a particular type of EAA
+TODO: The source rulebook also contains QEAA/PKI trust material. Because this
+migration declares CompanyInfo as S-EAA, the QEAA branch is not treated as an
+active deployment path. Confirm whether a separate QEAA profile is required.
 
 ## 11 References
 

@@ -9,6 +9,7 @@ Category: EBWOID
 | Version | Date | Description |
 | --- | --- | --- |
 | 1.1.0 | 2026-09-11 | Restructured onto the generic WE BUILD attestation rulebook template (11 chapters). No normative content removed. |
+| 1.2.0 | 2026-12-09 | W3C VCDM withdrawn as a listed format; EBWOID is issued in SD-JWT VC only. Resolves the inconsistency recorded in chapter 5 ([wp4-pid-ebwoid-group#8](https://github.com/webuild-consortium/wp4-pid-ebwoid-group/issues/8)). |
 
 **Written against:** ARF version 3.0.0, WE BUILD template version 1.0 (generic)
 
@@ -66,7 +67,7 @@ Primary objectives:
 - Provide a cross‑border unique identifier for the EBW owner (In **WE BUILD** EUID where available, otherwise a similarly constructed, unique per issuer identifier. <CountryCode ISO 3166-1 alpha-2><Issuer-reference>.<unique identifier> e.g. SEBOLREG.123456789) and the official name of the EBW owner.
 - Serving as the activation and ownership attestation enabler for the EBW.
 - Support verification of issuer authenticity and attestation integrity based on the EBW proposal (Articles 8–9) and ARF trust requirements.
-- Enable consistent consumption in EBW and EUDI flows as Electronic Attestations of Attributes (QEAA/Pub-EAA) aligned with applicable implementing acts.
+- Enable consistent consumption in EBW and EUDI flows as Electronic Attestations of Attributes (QEAA/PuB-EAA) aligned with applicable implementing acts.
 
 ### 1.2 Document structure
 
@@ -149,10 +150,10 @@ category question recorded in section 2.2.
 
 | Requirement | Legacy ID | Applies | Satisfied in section | Note |
 | --- | --- | --- | --- | --- |
-| EW-DM-12-001 | ARB_01a | yes | 5 | W3C VCDM is named as a profiled format; no encoding is defined in this version |
+| EW-DM-12-001 | ARB_01a | no |  | EBWOID is not a non-qualified EAA; see section 2.2 |
 | EW-DM-12-002 | ARB_01b | yes | 5 | SD-JWT VC |
 | EW-DM-12-003 | ARB_02 | no |  | Proximity presentation is not in scope; mdoc is out of scope per section 5.2 |
-| EW-DM-12-005 | ARB_04 | no |  | No W3C VCDM encoding is defined in this version |
+| EW-DM-12-005 | ARB_04 | no |  | W3C VCDM is not a supported format, see chapter 5 |
 | EW-DM-12-006 | ARB_05 | yes | 5 | `vct` `uri:eu.ebw.oid.1` |
 | EW-DM-12-007 | ARB_06 | yes | 3 | Attributes defined independently of encoding |
 | EW-DM-12-008 | ARB_06a | no |  | No mdoc encoding is defined in this version |
@@ -181,7 +182,7 @@ encoding of each attribute per format is given in chapter 5.
 
 ### 3.1 Introduction
 
-The EBW Owner Identification Data (EBWOID) is a structured digital attribute designed to uniquely and verifiably identify economic operators and public sector bodies—within the EBW ecosystem in both national and cross‑border digital interactions. It encapsulates a claim (e.g. “This is the official name and unique identifier of the EBW owner”), metadata about the source of that claim (such as the registry or official record), and cryptographic assurances that validate the claim’s authenticity and issuer. EBWOIDs SHOULD be issued in SD‑JWT and/or W3C VCDM formats as Pub-EAAs/QEAAs.
+The EBW Owner Identification Data (EBWOID) is a structured digital attribute designed to uniquely and verifiably identify economic operators and public sector bodies—within the EBW ecosystem in both national and cross‑border digital interactions. It encapsulates a claim (e.g. “This is the official name and unique identifier of the EBW owner”), metadata about the source of that claim (such as the registry or official record), and cryptographic assurances that validate the claim’s authenticity and issuer. EBWOIDs are issued as PuB-EAAs/QEAAs in the SD-JWT VC format, as recorded in chapter 5.
 This chapter defines the legally required minimum attributes, as well as optional attributes.
 
 
@@ -230,10 +231,10 @@ Metadata describes the attestation rather than its subject.
 | --- | --- |
 | issuing_authority | Name of the administrative authority or qualified trust service provider that issued the EBWOID, or the ISO 3166‑1 alpha‑2 of the Member State where applicable. |
 | issuing_country | Alpha‑2 country code, as specified in ISO 3166‑1, of the country or territory of the provider of the EBWOID. |
-| attestation_legal_category | The type of attestation category. (Pub-EAA/QEAA) |
+| attestation_legal_category | The type of attestation category. (PuB-EAA/QEAA) |
 
 > **Legal category, TO AGREE.** The table above carries
-> `attestation_legal_category` with the values Pub-EAA or QEAA. Section 4.1 of the
+> `attestation_legal_category` with the values PuB-EAA or QEAA. Section 4.1 of the
 > generic template states that this attribute is superseded by the `category`
 > attribute of [ETSI TS 119 472-1] and SHALL NOT be used, and records the `category`
 > value for EBWOID as an open consortium decision. Two questions are therefore open
@@ -259,7 +260,7 @@ This Rulebook defines no conditional metadata.
 
 | Code list | Source | Extensible |
 | --- | --- | --- |
-| `attestation_legal_category` | `QEAA`, `PUB-EAA` as recorded in section 4.1 | no, and subject to the open question in section 4.1 |
+| `attestation_legal_category` | `QEAA`, `PuB-EAA` as recorded in section 4.1 | no, and subject to the open question in section 4.1 |
 | `issuing_country` | ISO 3166-1 alpha-2 | no, follows the source standard |
 | `status.type`, `status.status_purpose` | `status-list` and `revocation` respectively, as recorded in section 5.1 | no |
 
@@ -278,13 +279,8 @@ This Rulebook defines no conditional metadata.
 | --- | --- | --- | --- | --- |
 | ISO/IEC 18013-5 mdoc | no |  | [ISO/IEC 18013-5] | Out of scope, see section 5.2 |
 | SD-JWT VC | yes | `vct` `uri:eu.ebw.oid.1` | [SD-JWT VC] |  |
-| W3C VCDM | named, not specified |  | [W3C VCDM v2.0] | See the note below |
+| W3C VCDM | no |  | [W3C VCDM v2.0] | Out of scope |
 
-> **Inconsistency carried forward.** Sections 1.1 and 9.1 of this Rulebook state that
-> EBWOID is profiled for both SD-JWT VC and W3C VCDM, but no W3C VCDM encoding is
-> defined anywhere in the document. This was true of the previous version and has not
-> been resolved during restructuring. Either the encoding needs writing or the claim
-> needs withdrawing.
 
 ### 5.1 SD-JWT VC-based encoding
 
@@ -296,7 +292,7 @@ Claim names and disclosure policy (aligned with Chapter 2 attributes):
 | --- | --- | --- | --- |
 | id | id | string | Cross‑border unique identifier per EBW Article 9. In **WE BUILD** EUID where available, otherwise a similarly constructed, unique per issuer identifier. <CountryCode ISO 3166-1 alpha-2><Issuer-reference>.<unique identifier> e.g. `SE` +  `BOLREG` + `123456789` -> `SEBOLREG.123456789` |
 | name | name | string | Official name from relevant register or official record. |
-| attestation_legal_category | attestation_legal_category | string | The type of attestation category. Can be one of QEAA or PUB-EAA |
+| attestation_legal_category | attestation_legal_category | string | The type of attestation category. Can be one of QEAA or PuB-EAA |
 | expiry_date | date_of_expiry | string | Administrative expiry date given on ISO 8601-1 date format. YYYY‑MM‑DD |
 | issuing_authority | issuing_authority | string | Name of the administrative authority, Commission (for Union entities), or QTSP issuing the EAA/QEAA; or ISO 3166‑1 alpha‑2 where applicable. |
 | issuing_country | issuing_country | string | ISO 3166‑1 alpha‑2 code of the provider’s country/territory. |
@@ -341,7 +337,7 @@ Illustrative examples:
   "vct": "uri:eu.ebw.oid.1",
   "id": "NOFOR.123456789",
   "name": "Example AS",
-  "attestation_legal_category": "PUB-EAA",
+  "attestation_legal_category": "PuB-EAA",
   "issuing_authority": "Brønnøysundregistrene",
   "issuing_country": "NO",
   "date_of_expiry": "2026-12-31",
@@ -455,9 +451,9 @@ The EBWOID attestation serves diverse types of EBW owners across European digita
 - **Public sector body** — a Union entity, a national, state, regional or local authority, a body governed by public law or an association formed by one or several such entities or bodies, or a private entity mandated by at least one such entities, authorities, bodies or associations to provide public services, when acting under such a mandate.
 - **Economic operator** — any natural or legal person, or a group of such persons, including temporary associations of undertakings, acting in a commercial or professional capacity for purposes related to their trade, business, craft or profession
 
-EBWOID is profiled for **SD-JWT VC** and **W3C VCDM** because these formats:
-- Are mandated or recommended by the ARF and applicable implementing acts for electronic attestations of attributes.
-- Support selective disclosure (SD-JWT VC) and linked-data integrity (W3C VCDM), enabling both privacy and semantical presentations.
+EBWOID is profiled for **SD-JWT VC**, as recorded in chapter 5. SD-JWT VC is one of the
+formats the ARF and the applicable implementing acts set out for QEAAs and PuB-EAAs, and it is
+the WE BUILD baseline format for EBW attestations.
 
 Primary use cases:
 - Proving the legal identity of an organisation (holder) to a Relying Party in national and cross‑border digital online services.
@@ -511,7 +507,7 @@ from the previous version and needs an author decision.
 
 **Deployment profile**
 
-For EBWOID as a PUB-EAA/QEAA, Relying Parties SHALL verify the EBWOID using the issuer credential:
+For EBWOID as a PuB-EAA/QEAA, Relying Parties SHALL verify the EBWOID using the issuer credential:
 - Public‑body issuer certificate issued by a Qualified Trust Service Provider (QTSP) when provided by or on behalf of a public sector body responsible for an authentic source;
 - Qualified electronic attestation of attributes when provided by a QTSP; or
 - Commission issuance for Union entities (having the same legal effect per EBW Article 8(4)).
