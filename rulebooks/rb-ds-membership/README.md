@@ -25,7 +25,7 @@ Category: non-qualified EAA
 | 12 | 2026-10-07 | Re-applies versions 09 and 10, and the subsequent mapping note for `holderIdentifier`, onto the template structure of version 11: `termsOfUse` at credential level (Section 4.1.1); `onboardedBy` typed `OnboardingDetails`, identified by its own `id` and named by `platform`, with the optional `member` (Section 3.2.1); `holderIdentifier` withdrawn in favour of the repeatable `member.identifier`, with a mapping from the source attestation description (Section 3.1); IR-06 and IR-07 covering both places an identifier of the holder can appear; `KmgMid` in code list 4.4. Also corrects section cross-references left over from the pre-template numbering, removes a reference to a cardinality section that no longer exists, and aligns Section 9.1 with IR-05, which requires IRI rather than string comparison for `role` and `memberOf`. Section references in entries 01 to 10 refer to the numbering in force at the time. |
 | 13 | 2026-10-21 | Aligns the Rulebook with the generic WE BUILD attestation rulebook template. Fixed template text reproduced verbatim where it applies to a non-qualified EAA; schema-artefacts table added (Section 3.1); a selectively-disclosable column added to the attribute tables (Sections 3.2 to 3.4); template columns adopted for the code lists, integrity rules and conditional tables; protocol tables (Chapter 6), embedded disclosure policy table (Section 7.4), issuance policy and lifecycle content (Sections 7.2, 7.3), revocation grounds (Chapter 8) and a deployment profile (Chapter 10) added; terms table added (Section 1.4); reference list completed. Two template fixed texts are deliberately not reproduced, because they conflict with choices this Rulebook retains pending a decision of the rulebook quality assurance group: the `category` attribute of Section 4.1, and the Commission status lists of Chapter 8. No change to attributes, encodings, examples or schemas. |
 | 14 | 2026-10-21 | Aligns the Rulebook with revision #195 of the generic WE BUILD attestation rulebook template. Section 7.1 renamed Holder Key Binding at Issuance (Wallet Binding); Section 7.2 replaced by the new Issuance Policy text, with the parameters for this attestation type: authorised authentic sources, a maximum validity period of 12 months, and batch issuance not permitted; Chapter 8 states that revocation takes effect immediately on the issuer's trigger event; Chapter 9 restructured into Request, Presentation and Verification, with the EBW Relying Party role of Section 9.2 as the applicable one; Chapter 10 split into Sections 10.1 and 10.2. The legal category remains non-qualified EAA. Recorded deviation, pending a decision of the rulebook quality assurance group: attestation chaining through the Provider's EBWOID (Sections 7.2 and 10.2.1) is not yet adopted. |
-| 15 | 2026-10-21 | Adds Section 5.3.2, Semantic verification: the limits of JSON Schema for a JSON-LD credential, the advantages of validating the expanded graph with SHACL, and an example SHACL constraint. Republishes the SHACL shapes next to the JSON Schema in `data-schemas/jsonld/`, renumbered to the template section structure and extended to the status entry and identifier schemes the JSON Schema checks. Section 3.1 lists both as supporting artefacts. No change to attributes, encodings or examples. |
+| 15 | 2026-10-21 | Adds Section 5.3.2, Semantic verification: the limits of JSON Schema for a JSON-LD credential, the advantages of validating the expanded graph with SHACL, and an example SHACL constraint. Republishes the SHACL shapes next to the JSON Schema in `../../data-schemas/W3C-VC`, renumbered to the template section structure and extended to the status entry and identifier schemes the JSON Schema checks. Section 3.1 lists both as supporting artefacts. No change to attributes, encodings or examples. |
 
 **Written against:** ARF version 3.0.0, WE BUILD template version 1.0 (generic)
 
@@ -183,32 +183,32 @@ and point e through the validity metadata of each format (chapter 5).
 Every applicable requirement mapped to the section that satisfies it. Mark a
 requirement not applicable only with a stated reason. No blank rows at submission.
 
-| Requirement | Legacy ID | Applies | Satisfied in section | Note                                                                                             |
-| --- | --- |---------|----------------------|--------------------------------------------------------------------------------------------------|
-| EW-DM-12-001 | ARB_01a | yes     | 5.3                  | W3C VCDM is the primary format; permitted because this is a non-qualified EAA                    |
-| EW-DM-12-002 | ARB_01b | yes     | 5.1                  | SD-JWT VC following the HAIP profile, as an additional flow                                      |
-| EW-DM-12-003 | ARB_02 | no      |                      | Proximity presentation is not in scope; no mdoc encoding, see section 5.2                        |
-| EW-DM-12-005 | ARB_04 | yes     | 5.3                  | W3C VCDM v2.0 with the European Business Wallet Vocabulary context                               |
-| EW-DM-12-006 | ARB_05 | yes     | 5.1, 5.3             | Unique vct and credential type for this attestation type                                         |
-| EW-DM-12-007 | ARB_06 | yes     | 3                    | Attributes defined independently of encoding                                                     |
-| EW-DM-12-008 | ARB_06a | no      |                      | No mdoc encoding is defined                                                                      |
-| EW-DM-12-009 | ARB_06b | yes     | 5.1                  | SD-JWT VC claim naming                                                                           |
-| EW-DM-12-010 | ARB_07 | yes     | 3                    | Attributes taken from the European Business Wallet Vocabulary                                    |
-| EW-DM-12-012 | ARB_09 | yes     | 3, 4                 | Mandatory, optional and conditional stated per attribute                                         |
-| EW-DM-12-013 | ARB_10 | no      |                      | No domestic namespace is defined                                                                 |
-| EW-DM-12-014 | ARB_11 | no      |                      | Annex V and VII point a apply to QEAA and PuB-EAA                                                |
-| EW-DM-12-015 | ARB_12 | yes     | 4.1                  | EAA indication through `attestationLegalCategory`                                                |
-| EW-DM-12-016 / EW-DM-12-017 / EW-DM-12-018 | ARB_13 / ARB_14 / ARB_15 | yes     | 2.2, 5               | Point b through the issuer metadata of each format                                               |
-| EW-DM-12-019 / EW-DM-12-020 | ARB_16 / ARB_17 | yes     | 2.2, 3.2             | Point c, recommendation for non-qualified EAA, through the member attributes                     |
-| EW-DM-12-021 / EW-DM-12-022 | ARB_18 / ARB_19 | yes     | 2.2, 5               | Point e through the validity metadata of each format                                             |
-| EW-DM-12-023 / EW-DM-12-024 | ARB_20 / ARB_21 | yes     | 10                   | Trust anchor resolved from the issuer DID                                                        |
-| EW-DM-12-029 | ARB_25 | yes     | 4.1                  | Legal category attribute; see the note in section 4.1                                            |
-| EW-DM-12-030 | ARB_26 | yes     | 10                   | Trust anchor published through the issuer DID document                                           |
-| EW-DM-12-031 | ARB_27 | n.a.    |                      |                                                                                                  |
-| EW-DM-12-032 | ARB_28 | n.a.    |                      | attestation is bound to the decentralised identifier of the dataspace participant, see section 7.1 |
-| EW-DM-12-034 | ARB_30 | n.a.    |                      | membership credential is of type W3C VCDM2.0
-| EW-DM-12-035 | ARB_31 | n.a.    |                      | membership credential is of type W3C VCDM2.0                                          |
-| EW-DM-12-038 | ARB_34 | n.a.    | 7.1                  | attestation is bound to the decentralised identifier of the dataspace participant, see section 7.1                           |
+| Requirement | Legacy ID | Applies | Satisfied in section | Note |
+| --- | --- | --- | --- | --- |
+| EW-DM-12-001 | ARB_01a | yes | 5.3 | W3C VCDM is the primary format; permitted because this is a non-qualified EAA |
+| EW-DM-12-002 | ARB_01b | yes | 5.1 | SD-JWT VC following the HAIP profile, as an additional flow |
+| EW-DM-12-003 | ARB_02 | no |  | Proximity presentation is not in scope; no mdoc encoding, see section 5.2 |
+| EW-DM-12-005 | ARB_04 | yes | 5.3 | W3C VCDM v2.0 with the European Business Wallet Vocabulary context |
+| EW-DM-12-006 | ARB_05 | yes | 5.1, 5.3 | Unique vct and credential type for this attestation type |
+| EW-DM-12-007 | ARB_06 | yes | 3 | Attributes defined independently of encoding |
+| EW-DM-12-008 | ARB_06a | no |  | No mdoc encoding is defined |
+| EW-DM-12-009 | ARB_06b | yes | 5.1 | SD-JWT VC claim naming |
+| EW-DM-12-010 | ARB_07 | yes | 3 | Attributes taken from the European Business Wallet Vocabulary |
+| EW-DM-12-012 | ARB_09 | yes | 3, 4 | Mandatory, optional and conditional stated per attribute |
+| EW-DM-12-013 | ARB_10 | no |  | No domestic namespace is defined |
+| EW-DM-12-014 | ARB_11 | no |  | Annex V and VII point a apply to QEAA and PuB-EAA |
+| EW-DM-12-015 | ARB_12 | yes | 4.1 | EAA indication through `attestationLegalCategory` |
+| EW-DM-12-016 / EW-DM-12-017 / EW-DM-12-018 | ARB_13 / ARB_14 / ARB_15 | yes | 2.2, 5 | Point b through the issuer metadata of each format |
+| EW-DM-12-019 / EW-DM-12-020 | ARB_16 / ARB_17 | yes | 2.2, 3.2 | Point c, recommendation for non-qualified EAA, through the member attributes |
+| EW-DM-12-021 / EW-DM-12-022 | ARB_18 / ARB_19 | yes | 2.2, 5 | Point e through the validity metadata of each format |
+| EW-DM-12-023 / EW-DM-12-024 | ARB_20 / ARB_21 | yes | 10 | Trust anchor resolved from the issuer DID |
+| EW-DM-12-029 | ARB_25 | yes | 4.1 | Legal category attribute; see the note in section 4.1 |
+| EW-DM-12-030 | ARB_26 | yes | 10 | Trust anchor published through the issuer DID document |
+| EW-DM-12-031 | ARB_27 | no |  | The holder is a legal person identified through the EUBWOID; no PID verification, see section 7.1 |
+| EW-DM-12-032 | ARB_28 | no |  | `cryptographically_bound_to` is not used, see section 7.1 |
+| EW-DM-12-034 | ARB_30 | yes | 3.2, 3.3, 4.1, 4.2 | Selective disclosure stated per attribute; per claim for SD-JWT VC, ZKP-based for W3C VCDM |
+| EW-DM-12-035 | ARB_31 | no |  | No Claim Selective Disclosure Metadata document is used |
+| EW-DM-12-038 | ARB_34 | yes | 7.1 | Binding to the holder organisation's EU Business Wallet |
 
 ## 3 Attestation attributes
 
@@ -314,7 +314,7 @@ Selective Disclosure Metadata document is used (EW-DM-12-035).
 
 Supporting, non-normative artefacts: sample payloads for both formats
 ([`ds-membership-sd-jwt-sample.json`](../../data-schemas/sd-jwt/sample-data/ds-membership-sd-jwt-sample.json),
-[`ds-membership-jsonld-sample.json`](../../data-schemas/jsonld/sample-data/ds-membership-jsonld-sample.json)),
+[`ds-membership-jsonld-sample.json`](../../data-schemas/W3C-VC/sample-data/ds-membership-jsonld-sample.json)),
 and, for the W3C VCDM encoding, a JSON Schema and SHACL shapes described in Section 5.3.2.
 
 ### 3.2 Mandatory attributes
@@ -966,15 +966,12 @@ support ZKP-based selective disclosure.]*
 
 #### 5.3.2 Semantic verification
 
-A JSON-LD credential can be validated at two levels: the compacted JSON document as it is
-transmitted, and the RDF graph it expands to. Only the second captures what the credential means.
-This Rulebook publishes a supporting, non-normative artefact for each level:
+A JSON-LD credential can be validated at the RDF graph it expands to.
+This Rulebook publishes a supporting, non-normative artefact for comprehensive data graph validation:
 
-* [`ds-membership-jsonld.schema.json`](../../data-schemas/jsonld/ds-membership-jsonld.schema.json), a JSON
-  Schema for the compacted form;
-* [`../../data-schemas/jsonld/ds-membership-shacl.ttl`](../../data-schemas/jsonld/ds-membership-shacl.ttl), SHACL Core shapes
+* [`ds-membership-shacl.ttl`](../../data-schemas/W3C-VC/ds-membership-shacl.ttl), SHACL Core shapes
   for the expanded graph, with the companion
-  [`../../data-schemas/jsonld/ds-membership-shacl-sparql.ttl`](../../data-schemas/jsonld/ds-membership-shacl-sparql.ttl) for
+  [`ds-membership-shacl-sparql.ttl`](../../data-schemas/W3C-VC/ds-membership-shacl-sparql.ttl) for
   the one rule that needs SHACL-SPARQL (IR-06).
 
 The illustrative example in Section 5.3 conforms to both.
@@ -1085,9 +1082,23 @@ Rulebook does not profile these protocols beyond what is stated in the table.
 
 ### 7.1 Holder Key Binding at Issuance (Wallet Binding)
 
-This is a fundamental security requirement that prevents credential theft.
-The attestation is bound to the decentralised identifier of the dataspace participant, not to
-a natural person's device. For this purpose the issuer is embedding the decentralised identifier as credentialSubject.id into the VC.
+This is a fundamental security requirement that prevents credential theft and ensures an attestation is bound to a specific wallet.
+*   **What it is:** Where the attestation is device-bound (see table below), the Holder's wallet **MUST** perform a "proof-of-possession" challenge to prove it controls a specific private key. The Attestation Provider then embeds the corresponding public key into the attestation payload before signing it.
+*   **Why it matters:** This process creates a permanent, cryptographic link between the attestation and the Holder's wallet. During presentation (as described in Chapter 9), a Relying Party can then challenge the presenting wallet to prove it still controls that same private key. This verification step makes stolen or copied attestation files useless to a thief, as they will not have the required private key.
+
+| Field | Value | Source |
+| --- | --- | --- |
+| Device-bound | MAY | EW-DM-12-038 |
+| Cryptographically bound to | none | EW-DM-12-032 |
+| Relying Party must also verify a PID | no | EW-DM-12-031 |
+| Binding subject | legal person |  |
+
+The attestation is bound to an organisation (legal person) holding an EU Business Wallet, not to
+a natural person's device. The holder is identified through the EUBWOID and its EUID, not through a
+PID, so a Relying Party does not request and verify a PID (EW-DM-12-031), and the MVP requires no
+cryptographic binding: `cryptographically_bound_to` (EW-DM-12-032) is not included. If a future
+scenario requires binding to the EUBWOID, `cryptographically_bound_to` is to be added as optional
+metadata in section 4.2, with the corresponding attestation type or `vct` value.
 
 ### 7.2 Issuance Policy
 
