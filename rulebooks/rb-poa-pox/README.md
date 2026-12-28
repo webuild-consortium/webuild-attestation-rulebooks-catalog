@@ -396,8 +396,9 @@ This Rulebook adopts terminology defined by the European Digital Identity Regula
 
 | Term | Definition |
 | --- | --- |
+| Power of X | wider definition which includes all possible formats like PoA, PoR and PoE (might later also be extended to use for AI / AI Agents like PoAI)  |
 | Power of Representation (PoR) | This certifies a specific position or role held by the representative of a legal person, in accordance with the data entered in the official register authorised by each Member State. Therefore, this attestation certifies the performance of a position or function by a legal or natural person. For the purposes of this document, a position shall be understood to be an organic post with **unlimited representative capacity**, which may require the concurrence of several proxies of the same category such as Sole Administrators, Supportive Administrator, Joint Administrator or Board Member. |
-| Power of Attorney (PoA) | Confirms that an economic operator has granted legal representation authority to the holder, based on the information recorded in an official register approved by each Member State. This attestation therefore verifies that the individual (whether it is a natural person or a Legal Entity) is authorised to act as an attorney-in-fact. |
+| Power of Attorney (PoA) | Confirms that an economic operator has granted legal representation authority to the holder. This attestation therefore verifies that the individual (whether it is a natural person or a Legal Entity) is authorised to act as an attorney-in-fact. |
 | Principal | Entity granting authority. |
 | Position | specific position or role held by the representative of an economic operator, in accordance with the data entered in the official register authorised by each Member State. |
 | Attorney-in-Fact | Entity receiving delegated authority. |
@@ -410,7 +411,6 @@ This Rulebook adopts terminology defined by the European Digital Identity Regula
 | Validity | Time interval during which the PoR or PoA may be exercised. |
 | Revocation | Withdrawal of delegated authority. |
 | economic operator | wider definition which is either a natural person (also soletrader) or a legal entity |
-| Power of X | wider definition which includes all possible formats like PoA, PoR and PoE (might later also be extended to use for AI / AI Agents like PoAI)  |
 
 
 This document uses the terminology specified in Annex 1 of the ARF.
