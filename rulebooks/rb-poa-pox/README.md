@@ -643,14 +643,15 @@ A Power of X attestation SHALL be either a Power of Attorney or a Power of Repre
 
 In both cases, the attestation SHALL allow a Relying Party to determine:
 
-- who delegated authority;
-- who received authority;
 - which organization is represented;
-- which actions are authorized;
-- under which legal basis;
-- for which validity period;
-- under which restrictions;
-- whether the power and attributions remains valid.
+- who received authority;
+- Scope of the authority
+  - which actions are authorized;
+  - for which validity period;
+  - under which restrictions;
+- Legal basis
+  - who delegated authority;
+  - under which legal basis;
 
 The semantic model defined in this chapter SHALL remain independent of the chosen attestation format.
 
