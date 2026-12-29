@@ -843,8 +843,6 @@ This certifies a specific position or role held by the representative of a legal
 | --- | --- | --- | --- | --- |
 | *ProxyPosition.Position* | *TBD* | *In the event that the type of representation is organic / administrative position within the Economic Operator, indicate the type of position held by the proxy in relation to the faculty indicated in the power.* | *String* | *Sole Administrator* |
 | *ProxyPosition.InscriptionDate* | *TBD* | *Specific date of the inscription of the faculty in the authentic source that enables the attestation.* | *date-time or full-date as specified in RFC 3339* | *2020-07-08T10:30:21.000Z* |
-| *ProxyPosition.IssuingAuthority* | *TBD* | *Name of the authority that is issuing the attestation.* | *String* | *Cleverbase* |
-| *ProxyPosition.IssuingAuthorityType* | *TBD* | *Type of authority in accordance with the Trust Framework defined in the scope of eIDAS Regulation (QTSP, PubEAA, NQTSP)* | *Integer* | *0* |
 | *ProxyPosition.AuthenticSourceId* | *TBD* | *Identification information with regard the authentic source that has the power and faculties registered.* | *String* | *VATES-E81458556* |
 | *ProxyPosition.AuthenticSourceName* | *TBD* | *Name of the authentic source that has the power and faculties registered.* | *String* | *Registro Mercantil de Madrid* |
 | *ProxyPosition.IssuingCountry* | *TBD* | *Country where the attestation is being issued.* | *alpha-2 country code as specified in ISO 3166-1* | *ES* |
@@ -862,8 +860,6 @@ Representation powers authorise a person or entity to act on behalf of another i
 | *ProxyPowerScope.GrantDate* | *TBD* | *Specific date of the granting of the faculty in the authentic source that enables the attestation.* | *date-time or full-date as specified in RFC 3339* | *1990-07-08T10:30:21.000Z* |
 | *ProxyPowerScope.Limitation* | *TBD* | *Assessment of the existence of limitations on the scope of execution of the power.* | *Boolean* | *FALSE* |
 | *ProxyPowerScope.Faculty* | *TBD* | *Represent the inherent capacities that the power enables on the Proxy.* | *Integer* | *5* |
-| *ProxyPowerScope.IssuingAuthority* | *TBD* | *Name of the authority that is issuing the attestation.* | *String* | *Cleverbase* |
-| *ProxyPowerScope.IssuingAuthorityType* | *TBD* | *Type of authority in accordance with the Trust Framework defined in the scope of eIDAS Regulation (QTSP, PubEAA, NQTSP)* | *Integer* | *0* |
 | *ProxyPowerScope.IssuingCountry* | *TBD* | *Country where the attestation is being issued.* | *alpha-2 country code as specified in ISO 3166-1* | *ES* |
 | *ProxyPowerScope.AssuranceLevel* | *TBD* | *Level of assurance and confidence that should be given to a statement based on the origin of the information. Since this attestation relies on a Business Registry the assurance level is always High.* | *Integer* | *0* |
 
