@@ -150,7 +150,7 @@ Category: non-qualified EAA, QEAA or PuB-EAA, see section 3.1
 
 This rulebook provides a common conceptual and operational foundation for the use of Power of Attorney and Power of Representation within the WeBUILD ecosystem. It explains how legal representation of a company can be expressed, issued, presented, and verified in a digital context, enabling trusted business and public-sector processes across organizational and national boundaries.
 
-Power of Attorney refers to a legally granted authority by which an economic operator authorizes another to act on its behalf within a defined scope. Power of Representation dcertifies a specific position or role held by the representative within an organization to operate with unliminted capacity in a given transaction or process, based on law, internal governance, or delegated authority. In digital wallet-based ecosystems such as EUBW and EUDI, these concepts need to be represented in a machine-readable, verifiable, and selective-disclosure-friendly form so that relying parties can validate both the existence and the limits of the authority.
+Power of Attorney refers to a legally granted authority by which an economic operator authorizes another to act on its behalf within a defined scope. Power of Representation certifies a specific position or role held by the representative within an organization to operate with unliminted capacity in a given transaction or process, based on law, internal governance, or delegated authority. In digital wallet-based ecosystems such as EUBW and EUDI, these concepts need to be represented in a machine-readable, verifiable, and selective-disclosure-friendly form so that relying parties can validate both the existence and the limits of the authority.
 
 The rulebook aims to align legal meaning, technical implementation, and operational trust requirements. It supports interoperable issuance and presentation flows, consistent terminology, and reliable validation of representation claims in cross-border use cases such as business-to-government interactions, tax-related procedures, and other regulated transactions. By establishing shared rules and reference patterns, the rulebook helps create a scalable foundation for trustworthy digital representation in the European business wallet environment.
 
@@ -176,14 +176,13 @@ It defines:
 - revocation mechanisms;
 - encoding requirements for interoperable attestation formats.
 
-The Rulebook applies to Powers of X (PoA, PoR) issued for cross-border business interactions involving economic operators, public administrations and regulated service providers. The attestations of attributes described in this document MUST be supported by an authentic source, as defined in the eIDAS Regulation [CIR 2024/1183]. They shall be issued by a public sector body that is responsible for an authentic source or by a public sector body that is designated by the Member State to issue such attestations of attributes on behalf of the public sector bodies responsible for authentic sources in accordance with Article 45f and with Annex VI of the regulation. The issuer of the electronic attestation of attributes MAY choose not to validate the information with an authentic source in those cases where the subject of the attestation is not included in Annex VI of the eIDAS Regulation. Any attestation not supported by information provided by an authentic source MUST not be qualified according to eIDAS Regulation and ADRXXX.
+The Rulebook applies to Powers of X (PoA, PoR) issued for cross-border business interactions involving economic operators, public administrations and regulated service providers. The attestations of attributes described in this document CAN be supported by an authentic source, as defined in the eIDAS Regulation [CIR 2024/1183]. They shall be issued by a public sector body that is responsible for an authentic source or by a public sector body that is designated by the Member State to issue such attestations of attributes on behalf of the public sector bodies responsible for authentic sources in accordance with Article 45f and with Annex VI of the regulation. Some PoX can be self issued by the organisation itself if (local) laws don't require issuance by a Public Sector Body. The issuer of the electronic attestation of attributes MAY choose not to validate the information with an authentic source in those cases where the subject of the attestation is not included in Annex VI of the eIDAS Regulation. Any attestation not supported by information provided by an authentic source MUST not be qualified according to eIDAS Regulation and ADRXXX.
 
 #### Purpose
 
 The primary objective of this Rulebook is to establish a common interoperable model for representing delegated authority inside the European Digital Identity ecosystem.
 
-The objective of Power or X (PoX) is to provide legally valid and verifiable proof that an economic operator has the capacity to act on behalf of another, with clearly defined terms, scope, duration and limitations, based on the faculties and authority granted to them by holding an organic position within the entity (such as Sole Administrators, Supportive Administrator, Joint Administrator or Board Member) or by having a power of attorney to carry out (a) legal transaction(s). 
-
+he objective of Power or X (PoX) is to provide legally valid and verifiable proof that an economic operator or a natural person has the capacity to act on behalf of another, with clearly defined terms, scope, duration and limitations, based on the faculties and authority granted to them by holding an organic position within the entity (such as Sole Administrators, Supportive Administrator, Joint Administrator or Board Member) or by having a power of attorney to carry out (a) legal transaction(s). Relying parties may define what types of scope they accept and which parts of an PoX may render the PoX not usable for the service they provide. 
 The Rulebook enables organizations to digitally authorize individuals or other economic operators to perform legally binding actions on their behalf in B2B and B2G contecxts.
 Typical examples include:
 
@@ -198,7 +197,7 @@ The Rulebook ensures that delegated authority can be issued once and reused acro
 
 #### What real-world fact, entitlement, role, status, or capability the attestation expresses
 
-This attestation expresses that the holder (the attorney-in-fact in the case of PoA) has been legally authorized by the granter (the principal) to act on their behalf in specific or general legal, administrative, or business matters; or certifies a specific position or role of the holder within a company, in accordance with the data entered in the official register authorised by each Member State. It formally establishes the entitlement to represent the principal before third parties, including government authorities, courts, financial institutions, or business partners. The attestation confirms the capability to make binding declarations, sign documents, submit applications, receive payments, or perform other defined actions within the scope of the granted power.
+This attestation expresses that the holder (the attorney-in-fact in the case of PoA) has been legally authorized by the granter (the principal) to act on their behalf in specific or general legal, administrative, or business matters; or certifies a specific position or role of the holder within a company. Sometimes registered in accordance with the data entered in the official register authorised by each Member State. It formally establishes the entitlement to represent the principal before third parties, including government authorities, courts, financial institutions, or business partners. The attestation confirms the capability to make binding declarations, sign documents, submit applications, receive payments, or perform other defined actions within the scope of the granted power.
 
 #### Which issuers, holders, and relying parties are expected to use it
 
@@ -228,7 +227,7 @@ Legal Proceedings: representation against 3rd parties, public sector and other r
 > and actor terminology can be reused from the corresponding use-case attestation description and
 > refined here into rulebook language.
 >
-
+When the PoX contains any human-readable description in an attribute that may contain a limitation, it must a fixed text that is linked to a machine-readable attribute. Any other human-readable text will render the PoX invalid for automated processes. Human-readable text can be used for processes that involve manual validation like large contract signing, but not for accessing information on a portal or high volume signing processes. 
 
 #### Business Context
 
@@ -268,7 +267,7 @@ This Rulebook is intended for:
 
 #### Power of X within WE BUILD
 
-Within the WE BUILD ecosystem, **Power of X (PoX)** is the common semantic model used to describe the authority of a natural or legal person to act on behalf of a Economic Operator in a legally meaningful and verifiable manner.
+Within the WE BUILD ecosystem, **Power of X (PoX)** is the common semantic model used to describe the authority of a natural or legal person to act on behalf of an Economic Operator in a legally meaningful and verifiable manner.
 Rather than defining a separate attestation type, PoX provides a common representation framework for different forms of delegated or inherent authority. It establishes a shared conceptual model that can be specialized according to the legal origin of the authority.
 
 The WE BUILD PoX model currently specifies two authority models:
@@ -397,8 +396,9 @@ This Rulebook adopts terminology defined by the European Digital Identity Regula
 
 | Term | Definition |
 | --- | --- |
+| Power of X | wider definition which includes all possible formats like PoA, PoR and PoE (might later also be extended to use for AI / AI Agents like PoAI)  |
 | Power of Representation (PoR) | This certifies a specific position or role held by the representative of a legal person, in accordance with the data entered in the official register authorised by each Member State. Therefore, this attestation certifies the performance of a position or function by a legal or natural person. For the purposes of this document, a position shall be understood to be an organic post with **unlimited representative capacity**, which may require the concurrence of several proxies of the same category such as Sole Administrators, Supportive Administrator, Joint Administrator or Board Member. |
-| Power of Attorney (PoA) | Confirms that an economic operator has granted legal representation authority to the holder, based on the information recorded in an official register approved by each Member State. This attestation therefore verifies that the individual (whether it is a natural person or a Legal Entity) is authorised to act as an attorney-in-fact. |
+| Power of Attorney (PoA) | Confirms that an economic operator has granted legal representation authority to the holder. This attestation therefore verifies that the individual (whether it is a natural person or a Legal Entity) is authorised to act as an attorney-in-fact. |
 | Principal | Entity granting authority. |
 | Position | specific position or role held by the representative of an economic operator, in accordance with the data entered in the official register authorised by each Member State. |
 | Attorney-in-Fact | Entity receiving delegated authority. |
@@ -411,7 +411,6 @@ This Rulebook adopts terminology defined by the European Digital Identity Regula
 | Validity | Time interval during which the PoR or PoA may be exercised. |
 | Revocation | Withdrawal of delegated authority. |
 | economic operator | wider definition which is either a natural person (also soletrader) or a legal entity |
-| Power of X | wider definition which includes all possible formats like PoA, PoR and PoE (might later also be extended to use for AI / AI Agents like PoAI)  |
 
 
 This document uses the terminology specified in Annex 1 of the ARF.
@@ -644,14 +643,15 @@ A Power of X attestation SHALL be either a Power of Attorney or a Power of Repre
 
 In both cases, the attestation SHALL allow a Relying Party to determine:
 
-- who delegated authority;
-- who received authority;
 - which organization is represented;
-- which actions are authorized;
-- under which legal basis;
-- for which validity period;
-- under which restrictions;
-- whether the power and attributions remains valid.
+- who received authority;
+- Scope of the authority
+  - which actions are authorized;
+  - for which validity period;
+  - under which restrictions;
+- Legal basis
+  - who delegated authority;
+  - under which legal basis;
 
 The semantic model defined in this chapter SHALL remain independent of the chosen attestation format.
 
@@ -694,17 +694,6 @@ A Power of X attestation SHALL be either a Power of Attorney or a Power of Repre
 
 - A **Power of Attorney** SHALL express a legally valid delegation of authority from a **Principal** (the represented economic operator) to an **Attorney-in-Fact**.
 - A **Power of Representation** SHALL express the legal capacity of a **Position** held within the **Principal** (the represented economic operator), recorded in an authentic source.
-
-In both cases, the attestation SHALL allow a Relying Party to determine:
-
-- who delegated authority;
-- who received authority;
-- which economic operator is represented;
-- which actions are authorized;
-- under which legal basis;
-- for which validity period;
-- under which restrictions;
-- whether the power and attributuions remains valid.
 
 The semantic model defined in this chapter SHALL remain independent of the chosen attestation format.
 
@@ -843,8 +832,6 @@ This certifies a specific position or role held by the representative of a legal
 | --- | --- | --- | --- | --- |
 | *ProxyPosition.Position* | *TBD* | *In the event that the type of representation is organic / administrative position within the Economic Operator, indicate the type of position held by the proxy in relation to the faculty indicated in the power.* | *String* | *Sole Administrator* |
 | *ProxyPosition.InscriptionDate* | *TBD* | *Specific date of the inscription of the faculty in the authentic source that enables the attestation.* | *date-time or full-date as specified in RFC 3339* | *2020-07-08T10:30:21.000Z* |
-| *ProxyPosition.IssuingAuthority* | *TBD* | *Name of the authority that is issuing the attestation.* | *String* | *Cleverbase* |
-| *ProxyPosition.IssuingAuthorityType* | *TBD* | *Type of authority in accordance with the Trust Framework defined in the scope of eIDAS Regulation (QTSP, PubEAA, NQTSP)* | *Integer* | *0* |
 | *ProxyPosition.AuthenticSourceId* | *TBD* | *Identification information with regard the authentic source that has the power and faculties registered.* | *String* | *VATES-E81458556* |
 | *ProxyPosition.AuthenticSourceName* | *TBD* | *Name of the authentic source that has the power and faculties registered.* | *String* | *Registro Mercantil de Madrid* |
 | *ProxyPosition.IssuingCountry* | *TBD* | *Country where the attestation is being issued.* | *alpha-2 country code as specified in ISO 3166-1* | *ES* |
@@ -862,8 +849,6 @@ Representation powers authorise a person or entity to act on behalf of another i
 | *ProxyPowerScope.GrantDate* | *TBD* | *Specific date of the granting of the faculty in the authentic source that enables the attestation.* | *date-time or full-date as specified in RFC 3339* | *1990-07-08T10:30:21.000Z* |
 | *ProxyPowerScope.Limitation* | *TBD* | *Assessment of the existence of limitations on the scope of execution of the power.* | *Boolean* | *FALSE* |
 | *ProxyPowerScope.Faculty* | *TBD* | *Represent the inherent capacities that the power enables on the Proxy.* | *Integer* | *5* |
-| *ProxyPowerScope.IssuingAuthority* | *TBD* | *Name of the authority that is issuing the attestation.* | *String* | *Cleverbase* |
-| *ProxyPowerScope.IssuingAuthorityType* | *TBD* | *Type of authority in accordance with the Trust Framework defined in the scope of eIDAS Regulation (QTSP, PubEAA, NQTSP)* | *Integer* | *0* |
 | *ProxyPowerScope.IssuingCountry* | *TBD* | *Country where the attestation is being issued.* | *alpha-2 country code as specified in ISO 3166-1* | *ES* |
 | *ProxyPowerScope.AssuranceLevel* | *TBD* | *Level of assurance and confidence that should be given to a statement based on the origin of the information. Since this attestation relies on a Business Registry the assurance level is always High.* | *Integer* | *0* |
 
