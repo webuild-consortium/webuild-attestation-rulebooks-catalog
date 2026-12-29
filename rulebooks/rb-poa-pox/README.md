@@ -695,17 +695,6 @@ A Power of X attestation SHALL be either a Power of Attorney or a Power of Repre
 - A **Power of Attorney** SHALL express a legally valid delegation of authority from a **Principal** (the represented economic operator) to an **Attorney-in-Fact**.
 - A **Power of Representation** SHALL express the legal capacity of a **Position** held within the **Principal** (the represented economic operator), recorded in an authentic source.
 
-In both cases, the attestation SHALL allow a Relying Party to determine:
-
-- who delegated authority;
-- who received authority;
-- which economic operator is represented;
-- which actions are authorized;
-- under which legal basis;
-- for which validity period;
-- under which restrictions;
-- whether the power and attributuions remains valid.
-
 The semantic model defined in this chapter SHALL remain independent of the chosen attestation format.
 
 **Requirements for non-qualified EAA**
