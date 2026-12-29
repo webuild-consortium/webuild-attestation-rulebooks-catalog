@@ -10,6 +10,7 @@ Category: non-qualified EAA, QEAA or PuB-EAA, see section 3.1
 * Ignacio Ripoll
 * Iris Speiser
 * Marlene Urbschat
+* Miika Antila
 
 | Version | Date | Description |
 | --- | --- | --- |
@@ -26,6 +27,7 @@ Category: non-qualified EAA, QEAA or PuB-EAA, see section 3.1
 | 1.2 | 2026-11-06 | Content aligned with version 0.8. Values that version 1.1 added are replaced with the version 0.8 content, the removed sentences of the old section 1.2 are restored, and section references use the new chapter numbers. |
 | 1.3 | 2026-12-11 | Introduces new rulebook format |
 | 1.3.1 | 2026-12-11 | Fixed typos, added terminology |
+| 1.3.2 | 2026-12-17 |Added RepresentationTargets to restrict permitted represented economic operators, introduced DelegationOnly and NonDelegable constraint types, and added corresponding integrity rules (IR-21 and IR-22). |
 
 **Written against:** ARF version 3.0.0, WE BUILD template version 1.0 (generic)
 
@@ -899,6 +901,7 @@ This certifies the optional information regerding a specific scope and faculties
 | *ProxyPowerScope.ExpirationDate* | *TBD* | *Specific date of expiration of the power and the faculty it enables in the Proxy. The absence of this field implies that there is no expiration date.* | *date-time or full-date as specified in RFC 3339* | *2030-07-08T10:30:21.000Z* |
 | *ProxyPowerScope.Cardinality* | *TBD* | *Number of concurrent proxies with the same faculties required to carry out the operations referred to in the scope of execution of the power. If not included, it is assumed that only one Proxy is needed to perform the action.* | *Integer* | *3* |
 | *ProxyPowerScope.Constraints* | *TBD* | *In the cases where the Power is limited in its nature include the constraints. See Power.Constraints data structure. If not included, it is assumed that there are no constraints to be considered.* | *Json Object* | *See Constraints data structures below* |
+| *ProxyPowerScope.RepresentationTargets* | *TBD* | *An optional list of economic operators identified by their EBWOIDs that the Proxy is permitted to represent under this Power of Attorney. This list restricts the use of the granted authority and does not independently establish representation rights. Representation of a third-party economic operator additionally requires a separate valid authorization granted by that economic operator to the Represented Economic Operator. If the list is absent or empty, no additional restrictions on represented economic operators apply. The restriction also applies to the Represented Economic Operator itself. If the list is non-empty, the Proxy may represent the issuing company only if its EBWOID is included in the list.* | *Array of objects* | *[{"EBWOID":"FIPRH.7000000-6"}]* |
 | *ProxyPowerScope.GeographicalScope* | *TBD* | *Country where the attestation is enabled to be used. Exception is made for the case that the power is usable in the EU will use the labels “EU” that are not conformant with the ISO 3166-1. If not included, it is assumed that there are no limitations in this regard.* | *List of alpha-2 country code as specified in ISO 3166-1* | *DE,ES,NL* |
 | *ProxyPowerScope.IssuingRegion* | *TBD* | *Region of a specific country where the attestation is being issued.* | *alpha-2 region code as specified in ISO 3166-1* | *MD* |
 | *ProxyPowerScope.Grantor* | *TBD* | *The Grantor is the natural person that holds de PoR or PoA that entitles the empowerment of the subject.* | *Json Object* | *See Graantor data structures below* |
@@ -910,7 +913,11 @@ This certifies the optional information regerding a specific scope and faculties
 
 #### Domain 3.3.1 Constraints
 
-Operational restrictions on the use of power in accordance with its characteristics.
+Operational restrictions on the use of power in accordance with its characteristics. Constraints define additional conditions governing how a Power of Attorney may be exercised. They may restrict the permitted activities, the ability to delegate authority further, or the operational conditions under which the authority may be used.
+
+The DelegationOnly and NonDelegable constraint types have distinct meanings and must not be treated as equivalent. DelegationOnly permits authorization management but excludes ordinary representation activities, whereas NonDelegable permits direct exercise of the authority but prohibits further delegation.
+
+These two constraints should not be combined in the same Power of Attorney, as their combined effect would prevent both direct representation and further delegation.
 
 | **Data Identifier** | **Semantic Reference** | **Definition** | **Data type** | **Example value** |
 | --- | --- | --- | --- | --- |
@@ -991,7 +998,7 @@ Every attestation SHALL include at least the following metadata.
 | *ProxyPowerScope.Type* | *`0`,`1`,`2`* | *`0:Organic Representation` - Directors or board members authorized by company bylaws to represent a business,`1:Voluntary Representation` - Authorized by an individual or company to a third party (attorney-in-fact) for specific or general,`2:Apud Acta` - A type of representation granted via personal or electronic appearance before a public body* | *ISA Business Core Vocabullary* | *There are no extensions allowed for this field* |
 | *ProxyPowerScope.Limitation* | *`0 or False`, `1 or True`* | *`0 or False` - Unlimited, `1 or True` - Limited* | *-* | *There are no extensions allowed for this field* |
 | *ProxyPowerScope.Faculty* | *`GENERAL`,`TAX`, `PROCUREMENT`, `CONTRACT`, `FINANCIAL`, `BANKING`, `LEGAL`, `DATA`, `OTHER`* | *`GENERAL`: General Power of Attorney,`TAX`: Tax representation, `PROCUREMENT`: Procurement authority, `CONTRACT`: Contract signature, `FINANCIAL`: Financial transactions, `BANKING`: Banking authority, `LEGAL`: Legal representation, `DATA`: Trusted Data Sharing for Data Spaces, `OTHER`: Other delegation* | *-* | *This is an initial list based on Usecases within WeBuild consortium. Extensions MAY be adopted by the usecases based on their specifications* |
-| *ProxyPowerScope.Constraint.Type* | *`Economic`, `Operational`, `Other`* | *`Economic`: Economic limiting factors that modify the exercise of the power, such as the value of an acquisition, the value of an asset on which a transaction is being carried out, etc, `Operational`: reflects restrictions that must be taken into account when considering the execution of power, such as the concurrence of preconditions for certain operations, etc, `Other`: Any type of restriction that does not fit into the above categories* | *-* | *This is an initial list based on Usecases within WeBuild consortium. Extensions MAY be adopted by the usecases based on their specifications* |
+| *ProxyPowerScope.Constraint.Type* | *`Economic`, `Operational`, `DelegationOnly`, `NonDelegable`, `Other`* | *`Economic`: Economic limiting factors that modify the exercise of the power, such as the value of an acquisition, the value of an asset on which a transaction is being carried out, etc, `Operational`: reflects restrictions that must be taken into account when considering the execution of power, such as the concurrence of preconditions for certain operations, etc, `DelegationOnly`: Restricts the authority to managing and granting further authorizations within the scope of the original Power of Attorney. It does not permit the Proxy to perform business transactions or access services on behalf of the Represented Economic Operator, `NonDelegable`: Prohibits the Proxy from granting further authorizations based on this Power of Attorney. The Proxy may still exercise the granted authority directly, subject to its scope and other applicable restrictions, `Other`: Any type of restriction that does not fit into the above categories* | *-* | *This is an initial list based on Usecases within WeBuild consortium. Extensions MAY be adopted by the usecases based on their specifications* |
 
 ### 4.5 Integrity rules
 
@@ -1017,7 +1024,8 @@ Every attestation SHALL include at least the following metadata.
 | *IR-18* | *A power SHALL NOT authorize actions outside its defined scope* | *Based on business rules a Proxy is authorized to do a limited set of acctions according to risk and operational requirements* | *Verification* | *Reject action* |
 | *IR-19* | *Every attestation SHALL reference exactly one issuing authority* | *Operationaly there can not be a binding with more than one authority* | *Verification* | *Reject attestation* |
 | *IR-20* | *Every attestation SHALL contain exactly one unique attestation identifier* | *We need to ensure attestation uniqueness across the ecosystem* | *Issuance / Verification* | *Abort issuance / Reject attestation* |
-
+| *IR-21* | *If `RepresentationTargets` is present and non-empty, the Proxy SHALL only exercise the Power of Attorney in relation to economic operators whose EBWOIDs are included in the list. The presence of an economic operator in the list SHALL NOT independently establish representation rights.* | *To ensure that representation is limited to explicitly permitted economic operators without granting additional representation rights.* | *Issuance / Verification* | *Abort issuance / Reject authorization* |
+| *IR-22* | *A Power of Attorney containing `DelegationOnly` constraint SHALL NOT be used to authorize ordinary business transactions or service access. A Power of Attorney containing `NonDelegable` SHALL NOT be used as the basis for granting further authorizations.* | *	To ensure that restrictions on direct representation and further delegation are enforced correctly.* | *Issuance / Verification* | *Abort issuance / Reject unauthorized action* |
 
 ## 5 Formats
 
