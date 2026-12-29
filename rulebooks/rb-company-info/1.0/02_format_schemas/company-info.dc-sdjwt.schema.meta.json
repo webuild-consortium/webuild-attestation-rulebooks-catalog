@@ -5,7 +5,6 @@
     {
       "locale": "en-US",
       "name": "WeBuild Corporate Identity",
-      "rendering": { "backgroundColor": "#0B1F3F", "textColor": "#FFFFFF" }
     }
   ],
   "claims": [

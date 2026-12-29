@@ -1,0 +1,35 @@
+{
+  "credentials": [
+    {
+      "id": "authorised_signatories_credential",
+      "format": "dc+sd-jwt",
+      "meta": { "vct_values": ["eu.we-build:authorisedsignatories:1"] },
+      "claims": [
+        {"path": ["attestation_legal_category"], "values": ["EAA", "QEEAA"]},
+        {"path": ["legal_entity", "legal_person", "legal_person_name"]},
+        {"path": ["legal_entity", "legal_person", "legal_form_type"]},
+        {"path": ["legal_entity", "identifier", "euid"]},
+        {"path": ["legal_entity", "identifier", "lei"]},
+        {"path": ["legal_entity", "identifier", "tax"]},
+        {"path": ["signatories", "given_name"]},
+        {"path": ["signatories", "family_name"]},
+        {"path": ["signatories", "role"]},
+        {"path": ["signatories", "signing_limit"]},
+        {"path": ["signatories", "signing_power_type"]},
+        {"path": ["signatories", "status"]}
+      ],
+      "claim_sets": [
+        [
+          {"claim": "attestation_legal_category", "required": true},
+          {"claim": "signatories", "required": true},
+          {"claim": "signatories.given_name", "required": true},
+          {"claim": "signatories.family_name", "required": true},
+          {"claim": "signatories.role", "required": true},
+          {"claim": "signatories.signing_limit", "required": false},
+          {"claim": "signatories.signing_power_type", "required": true},
+          {"claim": "signatories.status", "required": false},
+          {"claim": "legal_entity.legal_person.legal_person_name", "required": true},
+          {"claim": "legal_entity.legal_person.legal_form_type", "required": true},
+          {"claim": "legal_entity.identifier.euid", "required": true},
+          {"claim": "legal_entity.identifier.tax", "required": false},
+          {"claim": "legal_entity.ident

@@ -1,0 +1,37 @@
+{
+  "credentials": [
+    {
+      "id": "contact_person_credential",
+      "format": "dc+sd-jwt",
+      "meta": { "vct_values": ["eu.we-build:contactperson:1"] },
+      "claims": [
+        {"path": ["attestation_legal_category"], "values": ["EAA", "QEEAA"]},
+        {"path": ["legal_entity", "legal_person", "legal_person_name"]},
+        {"path": ["legal_entity", "legal_person", "legal_form_type"]},
+        {"path": ["legal_entity", "identifier", "euid"]},
+        {"path": ["legal_entity", "identifier", "lei"]},
+        {"path": ["legal_entity", "identifier", "tax"]},
+        {"path": ["contact_person", "given_name"]},
+        {"path": ["contact_person", "family_name"]},
+        {"path": ["contact_person", "email"]},
+        {"path": ["contact_person", "phone"]},
+        {"path": ["contact_person", "role"]}
+      ],
+      "claim_sets": [
+        [
+          {"claim": "attestation_legal_category", "required": true},
+          {"claim": "contact_person.given_name", "required": true},
+          {"claim": "contact_person.family_name", "required": true},
+          {"claim": "contact_person.email", "required": true},
+          {"claim": "contact_person.role", "required": true},
+          {"claim": "contact_person.phone", "required": false},
+          {"claim": "legal_entity.legal_person.legal_person_name", "required": true},
+          {"claim": "legal_entity.legal_person.legal_form_type", "required": true},
+          {"claim": "legal_entity.identifier.euid", "required": true},
+          {"claim": "legal_entity.identifier.tax", "required": false},
+          {"claim": "legal_entity.identifier.lei", "required": false}
+        ]
+      ]
+    }
+  ]
+}

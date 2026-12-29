@@ -7,10 +7,10 @@
   "properties": {
     "vct": {
       "type": "string",
-      "const": "uri:eu.eudi.vat.3",
+      "const": "uri:eu.eudi.vat.4",
       "description": "Credential type identifier for an EUDI VAT ID Attestation.",
       "examples": [
-        "uri:eu.eudi.vat.3"
+        "uri:eu.eudi.vat.4"
       ]
     },
     "attestation_legal_category": {
@@ -358,9 +358,24 @@
             "NL"
           ]
         },
+        "country": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$",
+          "description": "ISO 3166-1 alpha-2 country code of the issuer.",
+          "examples": [
+            "NL"
+          ]
+        },
         "vat_id_authentic_source": {
           "type": "string",
           "description": "Authoritative source maintaining VAT registration information.",
+          "examples": [
+            "Ministerie van Financiën - Belastingdienst"
+          ]
+        },
+        "issuing_authority": {
+          "type": "string",
+          "description": "Issuing authority ",
           "examples": [
             "Ministerie van Financiën - Belastingdienst"
           ]
