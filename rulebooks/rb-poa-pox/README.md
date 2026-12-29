@@ -203,10 +203,17 @@ This attestation expresses that the holder (the attorney-in-fact in the case of 
 #### Which issuers, holders, and relying parties are expected to use it
 
 Role	Expected Actors
-- Issuers. In EUDI and EUBW context: Qualified Trust Service Providers (QTSPs) issuing digitally signed attestations with QES/QEAA. Economic operators wanting to attest authorizations to act on its behalf (self-issued). The attestation SHALL be issued by actors within the trust framework who are authorised to do so, whether they are a Trust Service Provider that has an agreement with the authentic source responsible for the data, a public sector body responsible for an authentic source, or an organisation acting on its behalf.
-- Holders.	The appointed attorney-in-fact (natural or legal person), who may be a family member, legal advisor, company representative, or professional agent (PoA) or a person having a position within the company that entitles unlimited representation capacities (PoR). The holder stores the attestation in their EUBW wallet.
-- Relying. Parties	Government agencies (e.g., courts, tax authorities, DPMA), financial institutions, notaries, businesses, or any third party requiring proof of representation authority before accepting actions taken by the holder.
-- Authentic Sources. Repository or system, held under the responsibility of a public sector body or private entity, that contains and provides attributes about a natural or legal person or object and that is considered to be a primary source of that information or recognised as authentic in accordance with Union or national law, including administrative practice;
+- Issuers. In EUDI and EUBW context:
+  - Qualified Trust Service Providers (QTSPs) issuing digitally signed attestations with QES/QEAA.
+  - Economic operators wanting to attest authorizations to act on its behalf (self-issued).
+  - Non-Qualified Trust Service Providers.
+  - The attestation SHALL be issued by actors within the trust framework who are authorised to do so, whether they are a Trust Service Provider that has an agreement with the authentic source responsible for the data, a public sector body responsible for an authentic source, or an organisation acting on its behalf.
+- Holders.	The appointed attorney-in-fact (natural or legal person), who may be a family member, legal advisor, company representative, or professional agent (PoA) or a person having a position within the company that entitles unlimited representation capacities (PoR). The holder stores the attestation in their EUBW or EUDI wallet.
+- Relying parties.	Government agencies (e.g., courts, tax authorities, DPMA), financial institutions, notaries, businesses, or any third party requiring proof of representation authority before accepting actions taken by the holder.
+- Authentic Sources. Repository or system, that contains and provides attributes about a natural or legal person or object and that is considered to be a primary source of that information or recognised as authentic in accordance with Union or national law, including administrative practice. The authentic source can be:
+  -    held under the responsibility of a public sector body
+  -    a third party private entity or
+  -    the economic operator itself.
 
 
 #### Which use case or user journey the attestation supports
