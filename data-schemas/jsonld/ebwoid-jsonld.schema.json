@@ -12,6 +12,10 @@
       "format": "uri",
       "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:.+"
     },
+    "did": {
+      "type": "string",
+      "pattern": "^did:[a-z0-9]+:.+"
+    },
     "legalIdentifier": {
       "description": "The unique identifier of the EBW owner as a JSON-LD typed literal whose datatype is the identifier scheme (Rulebook Section 5.3.2). The @type keyword may appear as its alias type.",
       "type": "object",
@@ -168,59 +172,66 @@
       "description": "Unique identifier of the credential."
     },
     "issuer": {
-      "description": "The EBWOID Provider, carrying issuing_authority and issuing_country. A bare URI is not sufficient.",
-      "type": "object",
-      "additionalProperties": true,
-      "properties": {
-        "id": {
-          "$ref": "#/$defs/uri"
+      "description": "The EBWOID Provider: its DID, or an object with that DID as id. The object carries issuing_authority and issuing_country (Rulebook Section 5.3.2).",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/did"
         },
-        "type": {
-          "anyOf": [
-            {
+        {
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/did"
+            },
+            "type": {
               "anyOf": [
                 {
-                  "const": "PublicSectorBody"
+                  "anyOf": [
+                    {
+                      "const": "PublicSectorBody"
+                    },
+                    {
+                      "type": "array",
+                      "contains": {
+                        "const": "PublicSectorBody"
+                      }
+                    }
+                  ]
                 },
                 {
-                  "type": "array",
-                  "contains": {
-                    "const": "PublicSectorBody"
-                  }
+                  "anyOf": [
+                    {
+                      "const": "EconomicOperator"
+                    },
+                    {
+                      "type": "array",
+                      "contains": {
+                        "const": "EconomicOperator"
+                      }
+                    }
+                  ]
                 }
               ]
             },
-            {
-              "anyOf": [
-                {
-                  "const": "EconomicOperator"
-                },
-                {
-                  "type": "array",
-                  "contains": {
-                    "const": "EconomicOperator"
-                  }
-                }
-              ]
+            "legalName": {
+              "description": "issuing_authority",
+              "type": "string",
+              "minLength": 1
+            },
+            "jurisdiction": {
+              "description": "issuing_country, an ISO 3166-1 alpha-2 code",
+              "type": "string",
+              "pattern": "^[A-Z]{2}$"
             }
+          },
+          "required": [
+            "id",
+            "type",
+            "legalName",
+            "jurisdiction"
           ]
-        },
-        "legalName": {
-          "description": "issuing_authority",
-          "type": "string",
-          "minLength": 1
-        },
-        "jurisdiction": {
-          "description": "issuing_country, an ISO 3166-1 alpha-2 code",
-          "type": "string",
-          "pattern": "^[A-Z]{2}$"
         }
-      },
-      "required": [
-        "id",
-        "type",
-        "legalName",
-        "jurisdiction"
       ]
     },
     "validFrom": {
@@ -249,8 +260,7 @@
       "properties": {
         "id": {
           "description": "A DID of the business wallet, expressing key binding.",
-          "type": "string",
-          "pattern": "^did:[a-z0-9]+:.+"
+          "$ref": "#/$defs/did"
         },
         "type": {
           "anyOf": [
@@ -276,6 +286,7 @@
         }
       },
       "required": [
+        "id",
         "type",
         "legalName",
         "legalIdentifier"

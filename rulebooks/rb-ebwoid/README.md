@@ -388,7 +388,7 @@ Rulebook defines none of its own.
 > PuB-EAA (section 2.2). ARF 3.0.0 also states that Wallet Units for legal persons were
 > removed from it in view of a separate business wallet. The format is offered on that
 > basis for European Business Wallets within WE BUILD and SHALL NOT be issued to or
-> requested from EUDI Wallets.‚
+> requested from EUDI Wallets.
 
 #### 5.3.1 Contexts and types
 
@@ -405,7 +405,7 @@ expansion. The following types SHALL therefore be declared:
 | --- | --- | --- |
 | the credential | `VerifiableCredential`, `ElectronicAttestationOfAttributes`, `EBWOID` | `attestationLegalCategory` and the VCDM properties |
 | `credentialSubject` | `EuropeanBusinessWalletOwner` | `legalName`, `legalIdentifier` |
-| `issuer` | DID of a `PublicSectorBody` where the Provider is a public sector body or the Commission, `EconomicOperator` where it is a QTSP |  |
+| `issuer` | `PublicSectorBody` where the Provider is a public sector body or the Commission, `EconomicOperator` where it is a QTSP. May be referenced by a DID. | `legalName`, `jurisdiction` |
 
 The attestation type is `EBWOID`, which expands to the type URI
 `https://w3id.org/ebwv#EBWOID`. It is the counterpart of the `vct` in section 5.1.
@@ -431,11 +431,16 @@ The following properties have no data identifier in chapters 3 and 4:
 
 | Property | Presence | Counterpart in section 5.1 | Notes |
 | --- | --- | --- | --- |
-| `issuer.id` | mandatory | `iss` | URL identifying the EBWOID Provider, see section 5.3.3. |
+| `issuer.id` | mandatory | `iss` | DID identifying the EBWOID Provider, see section 5.3.3. |
 | `validFrom` | mandatory | `iat` | Date and time from which the EBWOID is valid. |
 | `validUntil` | mandatory | `exp` | Technical expiry, as required by chapter 8. It does not express `expiry_date`. |
 | `credentialSubject.id` | mandatory | `cnf` | Key binding, see section 5.3.4. It is not the attribute `id`. |
 | `id` | mandatory | none | Identifier of the credential itself, a `urn:uuid:` URN. |
+
+`issuer` is either the DID of the EBWOID Provider or an object with that DID as its `id`.
+The object form carries `issuing_authority` and `issuing_country` as mapped above. Where
+`issuer` is the DID only, a Relying Party takes both from the issuer certificate (section
+5.3.3).
 
 #### 5.3.3 Proof and selective disclosure
 
@@ -460,7 +465,7 @@ possession of a key of that DID at issuance and at presentation. This is the cou
 `cnf` in section 5.1.
 
 The DID method is an open topic of [CS-019], section 9.4. The example uses `did:key`,
-because its verification methods can be expressed as the Multikey that [VC DI ECDSA]‚ defines
+because its verification methods can be expressed as the Multikey that [VC DI ECDSA] defines
 for `ecdsa-rdfc-2019`.
 
 #### 5.3.5 Credential status
@@ -477,7 +482,7 @@ the following members:
 
 #### 5.3.6 Example
 
-The example carries the same data as the example in section 5.1.2, `credentialSubject.id` expresses the same public key as `cnf` there.
+The example carries the same data as the example in section 5.1.2. `credentialSubject.id` expresses the same public key as `cnf` there.
 
 ```json
 {
