@@ -42,6 +42,8 @@ GitHub editor is enough.
 Contributions are welcome. [`CONTRIBUTING.md`](CONTRIBUTING.md) covers how to make a
 change, what the automatic checks do, and how a change gets reviewed.
 
+Each rulebook has named owners to assign on issues and pull requests: see [`OWNERS.md`](OWNERS.md).
+
 ## Funding
 
 ![Co-funded by the European Union](https://github.com/webuild-consortium/architecture/raw/main/images/EUFunded.png)
