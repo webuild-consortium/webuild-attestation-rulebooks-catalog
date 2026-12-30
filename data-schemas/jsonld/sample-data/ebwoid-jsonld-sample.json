@@ -1,0 +1,45 @@
+{
+  "@context": [
+    "https://www.w3.org/ns/credentials/v2",
+    "https://w3id.org/ebwv/v0.1"
+  ],
+  "type": [
+    "VerifiableCredential",
+    "ElectronicAttestationOfAttributes",
+    "EBWOID"
+  ],
+  "id": "urn:uuid:f0adc5fe-3558-40f8-b1e2-97713ec44dff",
+  "issuer": {
+    "id": "did:web:issuer.example.no",
+    "type": "PublicSectorBody",
+    "legalName": "Brønnøysundregistrene",
+    "jurisdiction": "NO"
+  },
+  "validFrom": "2026-12-31T00:00:00Z",
+  "validUntil": "2027-12-31T00:00:00Z",
+  "attestationLegalCategory": "PuB-EAA",
+  "credentialStatus": {
+    "id": "https://issuer.example.no/status/1#42",
+    "type": "BitstringStatusListEntry",
+    "statusPurpose": "revocation",
+    "statusListIndex": "42",
+    "statusListCredential": "https://issuer.example.no/status/1"
+  },
+  "credentialSubject": {
+    "id": "did:key:zDnaeg1FtPE9A5ZBGQU1LnwX4s7UNTCbKZL4NYLURZ6cPkksV",
+    "type": "EuropeanBusinessWalletOwner",
+    "legalName": "Example AS",
+    "legalIdentifier": {
+      "type": "Euid",
+      "@value": "NOFOR.123456789"
+    }
+  },
+  "proof": {
+    "type": "DataIntegrityProof",
+    "cryptosuite": "ecdsa-rdfc-2019",
+    "created": "2026-12-31T00:00:00Z",
+    "verificationMethod": "did:web:issuer.example.no#key-1",
+    "proofPurpose": "assertionMethod",
+    "proofValue": "zk3CYmt4syJN7SzAsztwK9g9Qh6HN2qNiuicsaU4LC4stV7DYTVtqFx4CHC8GdMbL1kBWM3WMQJqBBbiqSkAAa3s"
+  }
+}
