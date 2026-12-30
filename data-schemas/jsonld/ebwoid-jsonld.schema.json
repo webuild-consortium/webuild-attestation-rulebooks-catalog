@@ -1,0 +1,339 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://webuildconsortium.eu/schemas/ebwoid-jsonld.json",
+  "title": "WE BUILD - European Business Wallet Owner Identification Data (EBWOID) - W3C VCDM (JSON-LD) credential",
+  "description": "Schema for the compacted JSON-LD form of an EBWOID in the W3C VCDM v2.0 encoding, as defined in the rb-ebwoid Rulebook (Section 5.3). It checks structure, presence, types and values. It does not perform JSON-LD processing, so it cannot detect a term that is silently dropped on expansion, and it cannot express that validUntil is later than validFrom or that credentialStatus is required when that period exceeds 24 hours.",
+  "type": "object",
+  "version": "1.0.0",
+  "additionalProperties": true,
+  "$defs": {
+    "uri": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:.+"
+    },
+    "did": {
+      "type": "string",
+      "pattern": "^did:[a-z0-9]+:.+"
+    },
+    "legalIdentifier": {
+      "description": "The unique identifier of the EBW owner as a JSON-LD typed literal whose datatype is the identifier scheme (Rulebook Section 5.3.2). The @type keyword may appear as its alias type.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "@type": {
+          "$ref": "#/$defs/identifierScheme"
+        },
+        "type": {
+          "$ref": "#/$defs/identifierScheme"
+        },
+        "@value": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "@value"
+      ],
+      "oneOf": [
+        {
+          "required": [
+            "@type"
+          ]
+        },
+        {
+          "required": [
+            "type"
+          ]
+        }
+      ],
+      "allOf": [
+        {
+          "if": {
+            "anyOf": [
+              {
+                "required": [
+                  "@type"
+                ],
+                "properties": {
+                  "@type": {
+                    "const": "Euid"
+                  }
+                }
+              },
+              {
+                "required": [
+                  "type"
+                ],
+                "properties": {
+                  "type": {
+                    "const": "Euid"
+                  }
+                }
+              }
+            ]
+          },
+          "then": {
+            "properties": {
+              "@value": {
+                "pattern": "^[A-Z]{2}[A-Z0-9]+\\.[A-Za-z0-9]"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "identifierScheme": {
+      "enum": [
+        "Euid",
+        "PublicSectorBodyId"
+      ]
+    },
+    "bitstringStatusListEntry": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/uri"
+        },
+        "type": {
+          "const": "BitstringStatusListEntry"
+        },
+        "statusPurpose": {
+          "const": "revocation"
+        },
+        "statusListIndex": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)$",
+          "description": "Zero-based index into the status list, as a string of decimal digits."
+        },
+        "statusListCredential": {
+          "$ref": "#/$defs/uri",
+          "description": "URL of the status list credential."
+        }
+      },
+      "required": [
+        "type",
+        "statusPurpose",
+        "statusListIndex",
+        "statusListCredential"
+      ]
+    }
+  },
+  "properties": {
+    "@context": {
+      "description": "The VCDM v2 context first, then the European Business Wallet Vocabulary context. No other contexts are used.",
+      "type": "array",
+      "prefixItems": [
+        {
+          "const": "https://www.w3.org/ns/credentials/v2"
+        },
+        {
+          "const": "https://w3id.org/ebwv/v0.1"
+        }
+      ],
+      "minItems": 2,
+      "items": false
+    },
+    "type": {
+      "description": "SHALL include all three types. EuropeanBusinessWalletOwner types the credential subject, never the credential.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "allOf": [
+        {
+          "contains": {
+            "const": "VerifiableCredential"
+          }
+        },
+        {
+          "contains": {
+            "const": "ElectronicAttestationOfAttributes"
+          }
+        },
+        {
+          "contains": {
+            "const": "EBWOID"
+          }
+        },
+        {
+          "not": {
+            "contains": {
+              "const": "EuropeanBusinessWalletOwner"
+            }
+          }
+        }
+      ]
+    },
+    "id": {
+      "$ref": "#/$defs/uri",
+      "description": "Unique identifier of the credential."
+    },
+    "issuer": {
+      "description": "The EBWOID Provider: its DID, or an object with that DID as id. The object carries issuing_authority and issuing_country (Rulebook Section 5.3.2).",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/did"
+        },
+        {
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/did"
+            },
+            "type": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "const": "PublicSectorBody"
+                    },
+                    {
+                      "type": "array",
+                      "contains": {
+                        "const": "PublicSectorBody"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "anyOf": [
+                    {
+                      "const": "EconomicOperator"
+                    },
+                    {
+                      "type": "array",
+                      "contains": {
+                        "const": "EconomicOperator"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "legalName": {
+              "description": "issuing_authority",
+              "type": "string",
+              "minLength": 1
+            },
+            "jurisdiction": {
+              "description": "issuing_country, an ISO 3166-1 alpha-2 code",
+              "type": "string",
+              "pattern": "^[A-Z]{2}$"
+            }
+          },
+          "required": [
+            "id",
+            "type",
+            "legalName",
+            "jurisdiction"
+          ]
+        }
+      ]
+    },
+    "validFrom": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "validUntil": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "attestationLegalCategory": {
+      "description": "attestation_legal_category (Rulebook Section 4.1).",
+      "enum": [
+        "QEAA",
+        "PuB-EAA"
+      ]
+    },
+    "credentialStatus": {
+      "description": "Required when the technical validity period exceeds 24 hours (Rulebook Section 5.3.5); not checkable by JSON Schema.",
+      "$ref": "#/$defs/bitstringStatusListEntry"
+    },
+    "credentialSubject": {
+      "description": "Exactly one credential subject, the EBW owner.",
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "id": {
+          "description": "A DID of the business wallet, expressing key binding.",
+          "$ref": "#/$defs/did"
+        },
+        "type": {
+          "anyOf": [
+            {
+              "const": "EuropeanBusinessWalletOwner"
+            },
+            {
+              "type": "array",
+              "contains": {
+                "const": "EuropeanBusinessWalletOwner"
+              }
+            }
+          ]
+        },
+        "legalName": {
+          "description": "legal_name",
+          "type": "string",
+          "minLength": 1
+        },
+        "legalIdentifier": {
+          "description": "id",
+          "$ref": "#/$defs/legalIdentifier"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "legalName",
+        "legalIdentifier"
+      ]
+    },
+    "proof": {
+      "description": "The Data Integrity proof (Rulebook Section 5.3.3). Absent from the credential before it is secured.",
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "type": {
+          "const": "DataIntegrityProof"
+        },
+        "cryptosuite": {
+          "const": "ecdsa-rdfc-2019"
+        },
+        "proofPurpose": {
+          "const": "assertionMethod"
+        },
+        "verificationMethod": {
+          "$ref": "#/$defs/uri"
+        },
+        "created": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "proofValue": {
+          "type": "string",
+          "pattern": "^z"
+        }
+      },
+      "required": [
+        "type",
+        "cryptosuite",
+        "proofPurpose",
+        "verificationMethod",
+        "proofValue"
+      ]
+    }
+  },
+  "required": [
+    "@context",
+    "type",
+    "issuer",
+    "validFrom",
+    "validUntil",
+    "attestationLegalCategory",
+    "credentialSubject"
+  ]
+}
