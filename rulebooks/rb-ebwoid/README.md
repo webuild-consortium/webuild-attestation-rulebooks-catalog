@@ -500,10 +500,7 @@ matches the trust model the authors describe in the deployment profile below.
 The attribute or metadata carrying the trust anchor location contains at least the
 URL at which a machine-readable version can be found or looked up.
 
-Coherence check: the attribute named here is `trust_anchor`, declared in section 4.2.
-Note that step 4 of the verification sequence below refers to `trust_list_location`,
-which is not defined anywhere in this Rulebook. That inconsistency is carried forward
-from the previous version and needs an author decision.
+In this Rulebook, this is the `trust_anchor` metadata attribute declared in section 4.2.
 
 **Deployment profile**
 
@@ -517,7 +514,7 @@ Verification steps:
 1) Verify the SD‑JWT VC signature over the EBWOID using the issuer certificate.
 2) Build and validate the certificate chain from the issuer certificate to a QTSP trust anchor listed in the appropriate Trusted List.
 3) Validate certificate status (validity, revocation) per eIDAS trust list rules.
-4) Use the `trust_list_location` metadata to discover the appropriate Trusted List or machine‑readable pointer.
+4) Use the `trust_anchor` metadata to discover the appropriate Trusted List or machine‑readable pointer.
 
 Issuers MAY use intermediate signing certificates. RPs SHALL handle such chains. The trust model is equivalent to Annex VII for PuB‑EAA.
 
